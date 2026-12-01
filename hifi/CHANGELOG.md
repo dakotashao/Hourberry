@@ -117,3 +117,124 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 列表行图标规则统一（参考 Instagram）：只有点进去会开新页面的行才有图标，开关和单选的行不放；同一组要么每行都有，要么都没有。通知设置页现在全部没有图标，之前只有 Time to leave 和 Morning recap 有。
 - 兴趣还是只能从列表里选（同 Tinder / Bumble）。More 里搜不到时显示 “No match for …” 和 Suggest it：点了只是把这个词提交给我们（toast 提示），不会加进自己的兴趣；搜索框清空，列表回来。
 - 以上提交：`689433a`。
+- 兴趣图标：30 个兴趣各一个小物件图标（+ taco），Dakota 矢量化，整理在 Figma final screens「兴趣图标 · 整理好的」section，导出为 assets/in-<兴趣>.png（240×240）。按 28px 实测过，8 个太复杂的（Food、Cooking、Climbing、Beach、Parks、Board games、Study、Thrifting）用了简化版。
+- 朋友主页 You two 的 “Both into” 那一行，图标换成第一个共同兴趣的图标（以前写死是 taco）；没有共同兴趣就不显示这一行。
+- Go-to spot 和 Usually down for 两个徽章的大插画换成通用版：草莓靠着爱心定位针挥手 / 树莓比赞旁边两个对话泡泡，不再画具体的 taco。徽章墙上的 taco 小图标换成矢量化版本。
+- 朋友主页的舞台也用淡到白色的地面渐变（之前是实心地面）。
+- Background 去掉 Bubbles、Hearts、Dots 三个；朋友们原来用这三个的改成 Picnic、Space、Beach、Snow、Underwater、Pixel、Desert。
+- 编辑页预览收起变矮时，地面左右两边缺一块：背景图改成铺满宽度（cover），两边不再露出天空。
+- Chocolate 皮肤自带一道奶油色的嘴，跟选的 Mouth 叠在一起；现在去掉皮肤自带的那道，只显示选的嘴。
+- Climbing 图标换成岩壁 + 4 个彩色岩点（Dakota 选的），暂时用 GPT 原图，待矢量化。
+- 舞台地面颜色加深（白天也看得出地面），只在最底下一小段淡成白色，地面颜色露得更多。
+- 地面渐变再调柔一点：颜色保留在上半段，往下慢慢过渡到白色，介于前两版之间。
+- Plan 页（Details）顶部跟局卡片统一：去掉那排人头 + HOST，换成同一块卡片头（host 留言气泡 → host 跑步果子 → “Noor is hosting” → 原因 → 胶囊 “2 going · 3 seats left”）。点胶囊展开所有人列表（点人看个人；自己发的局最后一行 Invite someone）。
+
+## 11/25 · 跟 core 同步（4b9dc8c，RULES §7 / §13 / §28）
+- People 页去掉分组筛选标签；分组在朋友个人页的 Groups 里加减。
+- 列表行的标题和第二行只占一行，太长用 “…”。
+- Recap 第三版：插画 → 三格数据（berries / new / together）→ Who was there 一行 → Plan again → Save place / Chat。去掉 How was it、New to you、Also there。插画保留 hi-fi 的屋顶夜景。
+- Who was there 弹层：新认识的排前面，每行脸 · 名字 · New / Friend · Add（没加的才有）· 小芽；第一次打开冒 “Want more of this?” 气泡。
+- 小芽：Planted / Growing，加好友后自动长大，Close friends 不显示；种了的人的局排前面。小芽在 hi-fi 里是绿色。
+- 个人页分朋友 / 非朋友：非朋友只有 Add，头部写 Met at…，没有分组和 Hide when I’m free，底部只有 Block / Report；私人设置里加 “Give X a sprout”。
+- 局卡片和 Plan 页的 Everyone going 名单每行可点进个人页；群聊里别人的头像可点，26 → 30。
+- Groups 改名 Lists（Dakota 定）并单独成页：People 搜索框下面一行 “Lists · Close friends, Climbing ›” → Lists 页（每个列表写名字、前三个人和人数；Close friends 带锁、排第一、不能删；右上 + 新建）→ 点进一个列表：名字可直接改、“Add people” 搜索加人、红色减号移出、底部 Delete list。New list 弹层：名字 + 搜索 + 已选的人排一行（带 ×）+ Suggested + All friends，按钮 “Create list · N”，没名字或没人时是灰的。个人页、Who sees you 里的 “Groups” 也改叫 Lists。RULES.md 还写的是 groups，需要另外同步。
+- Lists 改成“先看、再编辑”（iOS 提醒事项 / 通讯录列表的做法）：Lists 页右上 Edit → 每个列表前面红色减号可删（Close friends 没有，可 Undo），最后一行 + New list，Done 退出。点一个列表先是“查看”：只显示这个列表里的朋友（有空的排前面，点人进个人页），相当于按列表筛选；右上 Edit 才进入编辑：改名、搜索加人、减号移出、Delete list。
+- 地图上点局（11/25，Dakota 让先改了试）：点气泡不再先在抽屉里出一行，直接从底部升起这个局的卡片，先到半屏；地图不变暗，平滑移动，让这个局正好在卡片上面那块地图的正中间（离太远就放大到街道这一级，只放大不缩小）。Join 一直贴在卡片底部。往上滑卡片或点顶部小横条，卡片展开到全部。点地图空白处收回，气泡取消选中。抽屉列表里点一个局，也是同样的效果。Join 后直接进 Plan 页（本来就是）。RULES §16 那条 11/24 规则还没改。
+- 在家办的局（11/25，Dakota 定 C 方案）：New plan 选地点的弹层，搜索框改成 “Search a place or address”，下面第一行是 Current location。搜索输入以数字开头时，结果最上面多一行 “Address”（不是店）。选中地址（或 Current location）才多一步：门牌（Apt, unit, floor）、Getting in（Text me / Ring the bell / Door’s open / Code）、Parking（Street / Driveway / None nearby），都能跳过，按 “Use this place” 回到那一句话。New plan 底部那行小字变成 “Address shows after they join · Text me when here”。发出去以后这个局算在家办的：标题 “X at Trevor’s”，别人加入前只看到区域，Getting in 和 Parking 写进 Meet at 下面。自己的 Plan 页 Meet at 下面多一个 “Edit how to get in”，改完群聊里留一条 “You updated how to get in”。公共场所不变，什么都不多问。没做单独的 Details / Good to know 区块；费用、带什么写进 Note。RULES.md §9 “到场信息”还没改（这里不碰 RULES.md）。
+- 地图搜索能搜地址（11/26，Dakota 确认）：搜索框提示改成 “Places, plans, addresses”。打字时最上面先出提示列表：数字开头出一条 Address；名字对得上的地点（不管在不在视野、在哪一层）；存过的地址。下面才是原来按类别筛的 “N taco plans”。点地址：地图移过去插一个房子图标的点，抽屉里出地址卡，样式跟地点卡一样（标题 · 小字 · Plan here 主按钮 · 两个方块 Directions / Save · Details 里的 Address + Copy）。地址卡上不显示这里有没有局，也没有 Want to go（会泄露谁家在哪）。Save 先起名字（Home / Work / 自己写），只有自己看得到；存好后卡片标题变成名字，Save 变 Saved。存过的地址出现在 New plan 选地点的 Saved 最前面。地址卡上点 Plan here：先出补充卡（门牌 / 进门 / 停车），再进 New plan，做什么默认 “Hang out”。Nearby 没做。
+- 地址卡打开时，地图上把这个地址附近的店也标出来（不管在 Plans 层还是 Spots 层），用原来的地点气泡，模拟真实地图底图上的店名；点一个直接换成那家店的地点卡。关掉地址卡就消失。没做 Nearby 列表。（11/26）
+- 整条搜索 / 地址 / 附近的店流程跑了一遍并修正（11/26）：
+  - 从地址卡点附近的店，卡片左上角变成返回箭头，点了回到地址卡（原来是直接关掉，地址卡丢了）；点地图上那个地址的点也能回去。从这家店再点附近另一家店，返回还是回到地址。直接点地图上的店（不是从地址过去的）还是 ×，跟以前一样。
+  - 在店卡上点 Plan here 再关掉 New plan，回到这张店卡，返回箭头还在。
+  - 地址卡点 Plan here：后面那句话一开始就显示这个地址（原来补充卡后面先露出 Sonoratown）。
+  - Directions 在地址卡上也打开跟店一样的 “Open in Apple Maps / Google Maps / Copy address” 弹层（原来只是一条提示）。
+  - 自己在家办的局：Plan 页 Meet at 写 “Your place”，进门那行写 “People text you when they’re here”；距离用地址卡上的距离（原来算成 2.7 mi，地址卡写 1.1 mi）。
+  - 取消搜索、换 Plans / Spots、换 tab 时清掉返回记录（原来取消搜索后地图上还留着地址和附近的店）。
+- 自己的局在地图上一直是单独一个 pin（11/27，Dakota：不要 “Your plan here tonight” 这种字，自己的局用特殊标记的 pin）：用原来已有的 mine 样式（黑色描边，写 “Your …”）。搜索筛选时也不会被藏掉；不会被合进 “2 plans” 圆块；压在别的 pin 上面。在自家地址发了局，打开这个地址时不再另外画小房子的点，局的 pin 就是标记。Home 抽屉列表里自己的局第二行写 “You’re hosting · 1.1 mi”（原来写自己名字 Trevor）。地址卡本身还是不显示任何局。
+- 地图上的合并块（“4 plans” / “3 spots”）从黑底白字改成白底黑字，跟普通 pin 同一套（11/30，Dakota 选 B）；黑色留给“你的局”。Spots 合并块去掉头像后面的 “+N”（会被读成多一个地点，而且掉到了第二行），只放最多两个头像；单个地点 pin 上的 “+7” 保留。
+
+## 2026-11-30 · 视觉规范第一批（STYLE-SPEC.md）
+- 分段选择器统一成 Plans 页那种：Plan 页 Details / Chat 的轨道从 `--g2` 改成 `--g1`；Home 时段 1 hr / 2 hr 从圆角 9、#EEEEF0 改成圆角 12、`--g1`，滑块圆角 9，选中 600。
+- 卡片圆角统一 16：Home 列表行（20）、地图小预览（18）、地点行 / 选择行 / 提示条等（14）。
+- 灰色：`--g1` #F3F3F7 → #F2F2F7，`--g2` #E8E8ED → #E5E5EA；去掉写死的 #E8E8ED、#EEEEF0。
+- 红色统一 iOS 系统红 #FF383C（`--red`），替换 #E0262F、#D70015、#FF3B30。
+- 字重：17 号的行标题、按钮、导航标题 650 / 700 → 600；sheet 标题和卡片标题 800 → 700；其余 650 一律 600。
+- 可见变化：按钮和标题稍微轻一点；chip 字变窄，“What are you doing?” 的 chip 从三行变两行，sheet 变矮；Home 时段选择器变成 Plans 页的样子；红色更亮一点。
+- 验证：28 个页面 + 29 个弹层前后截图对比，没有坏掉的布局；测试脚本报的 4 个错误改之前就有（跳转辅助函数的问题）。
+
+## 2026-12-01 · 规范 K2
+- 新变量 `--faint` #AEAEB2：不能点的按钮文字、输入框占位字（原来是浏览器默认灰，偏深，像已经填好的内容）、过去的日期。
+
+## 2026-12-01 · 规范 K3：快开始的时间
+- 地图 pin 上快开始的计划（开始前 30 分钟到开始后 15 分钟），时间从蓝字 “7:00 PM” 改成小胶囊 “in 20 min” / “Now”。
+- 浅紫底 #DCD9FA、深紫字 #3E34BD、600；选中的 pin 上用实心主色白字。去掉 iOS 蓝 #007AFF / #64A8FF。
+- 选项预览页（实心紫 / 中间 / 浅紫底 + 现在的蓝字、黑色粗字）单独放在 artifact “Starting Soon Options”，原型里没有选项开关。
+
+## 2026-12-01 · 选中的 pin：主果子跳出来
+- 选中的 pin 不再变黑底：保持白底、阴影加深；左边的方块小人往下压一下、跳起来，在空中换成主果子（run-*.png），脚从身体下面长出来，落地压扁、回弹，地上出现影子。约 0.6s。
+- 取消选中 / 换到别的 pin：脚收回、缩回方块，方块小人落回 pin，pin 收窄。约 0.25s。只在“新选中”时跳一次，重新渲染不会重播。系统开了减少动态效果时直接切换。
+- 修了一个老问题：卡片开着时点地图上别的 pin，以前会先关卡片；现在直接换到那个 pin。
+- 预览页（主色底 / 果子跳出来 / 落点 / 路线）单独放在 artifact “Selected Pin Ideas”。
+- 选中的 pin 底色换成主人果子的浅色（草莓粉、蓝莓紫、黑莓灰紫…，`HTP`），和下面卡片顶部同一个色相，深一档；切换时有 0.25s 渐变。
+- 去掉果子脚下的影子（图本身也带一块灰影子，叠起来像 bug）：新做了 `assets/runp-*.png`，是 run 图去掉底部影子、裁掉空白的版本，只给 pin 用。
+- 果子放进固定的 54×56 格子、底部对齐：金果子带翅膀比较宽，会自动缩小，不再伸到文字上。
+- 选中的 pin 底色改成统一的主色浅底 `--accent-soft`（不再按主人果子换颜色）；选中 pin 上的“快开始”胶囊改成实心主色白字，免得和底色混在一起。
+
+## 2026-12-01 · 规范 F5：15 号字
+- 15 号只留给小按钮、chip、分段选择器（iOS 也有这一档）。正文和说明文字从 15 改成 16：设置行右边的值、个人页简介、计划时间行、聊天气泡、Lists 行、Free till、提示卡标题等。
+- 验证：28 页 + 29 弹层前后截图对比，只有字大 1 号，没有折行或挤坏。
+
+## 2026-12-01 · 规范 R1：弹层顶部圆角 32 → 24
+- 所有 sheet、Home 抽屉、底部弹窗顶部圆角改成 24。
+
+## 2026-12-01 · 规范 R2：输入框圆角 14 → 12
+- 名字输入框、Note 框统一 12，和分段选择器一样。聊天输入条不变（胶囊）。
+- Plan 卡里的地点行（套在白卡里的灰块）圆角 16 → 12；里面的 Directions 按钮和提示条按钮改成胶囊。
+
+## 2026-12-01 · 规范 S1：列表行内边距
+- Home 计划列表行上下 14 → 12；Lists 行、Note 框、选择行左右 14 → 16。装内容的卡片保持四周 16。
+- Figma 同步：radius 变量写明用途（sheet 24 / card 16 / control 12）；文字样式 HB/Big 改 26、新增 HB/Control 15；新组件 Soon pill、Text field、List row。
+
+## 2026-12-01 · 规范 S2 / S3
+- S2：设置、个人页的行最小高度保持 52，不改。
+- S3：48 处 gap 6 改成 8（按钮、pin、chip 里图标和文字的间距，标签之间）。键盘按键不动。前后截图对比，只是略宽一点，没有折行。
+
+## 2026-12-01 · 规范 B5：tab 选中
+- 选中的 tab 从主色浅底改成半透明灰底，图标和字保持主色（Gentler / iOS 26 的做法）。
+
+## 2026-12-01 · 规范 A1：头像 5 档
+- 头像尺寸从 12 种收成 22 / 32 / 44 / 56 / 96：`fc()` 里加 `avSnap`，传进来的尺寸吸附到最近一档（18、20、26 → 22；28、30、36 → 32；40 → 44）。前后截图对比，没有挤坏的地方。
+
+## 2026-12-01 · 规范 B1–B3：控件高度
+- 小按钮统一 40（原来 36 / 40 混着）；页面顶部的圆形图标按钮（返回、⋯、设置）40 → 44，跟地图顶部一致；chip 34 / 33 → 36。
+
+## 2026-12-01 · Spots 聚合点：地点图标在前
+- Spots 图层的聚合点改成方案 B：前面叠最多 3 个地点类型图标（白色方块），后面“N spots”，想去的朋友头像变成右上角的小角标。Plans 图层的聚合点不变（人在前）。
+
+## 2026-12-01 · 启动页 C2
+- 启动页换成方案 C2：品牌紫的手写字（Figma W02，`assets/wordmark.png`）果冻一样弹出来，蓝莓从上面掉到 h 顶上，把整个字压得一弹一弹，收腿、眨眼。原来的五颗果子聚成一串 + “Hourberry” 字去掉，“Got an hour? Make it ours!” 保留。停留时间 2.0s → 2.8s。减少动态效果时直接静止显示。
+
+## 2026-12-01 · 地点流程搬进原型（替换补充信息卡）
+- 去掉选地址后弹出的“Apt / Getting in / Parking”补充卡：在 Make plan 里选地址直接用。
+- Make plan 里点地址 / pin：弹出菜单——直接用地址 / My place / A friend’s place（选 Lena、Jess、Kai）/ Name it…（pin 还能选 7 个图标）/ Change place…。标题跟着变（“Hang out at Trevor’s / Lena’s / the rooftop”）。
+- 底部开关“Only people who join see the address / spot”：地址默认开，pin 默认关；下面写加入前朋友看到什么。
+- 长按地图空白处放一个 Dropped pin，卡片有 Plan here / Directions / Save，详情写“Where: Near …”。
+- Plan 页 Meet at：主人看到“+ Add arrival note / Edit arrival note”；到达说明 sheet 有快捷词、Home 的话可以勾“Use for every plan at Home”；保存后聊天里一条系统消息。
+- 有人第一次加入时聊天里出现一次提醒卡“Tell people how to find you?”（加了说明后自动消失；不算未读）。
+- 第一次在 My place 发 plan，2.7 秒后 toast 问“Save … as Home?”。toast 的按钮文字可以自定义（原来只有 Undo）。
+- RULES.md 第 8、12 节同步。
+- 测试：三个场景（My place + 到达说明 + 存 Home / 朋友家 / 长按 pin + 起名 + 图标 + 编辑回填）全部走通，无报错。
+
+## 2026-12-01 · 样式大整理
+- 两个 `<style>`（底稿 + 11/10 Gentler 层 + v3 + 11/16 地图层 + hifi 层）合成一个，顺序不变。
+- 最上面是唯一的 `:root` token 块（23 个变量，值跟 STYLE-SPEC.md / Figma 一致），后面一段“组件索引”注释写每个组件对应哪些选择器。
+- 删掉 211 条整条没用的规则、222 个没用的选择器（class 在 HTML / JS 里一次都没出现）；合并 51 条重复定义的规则，去掉 303 条被后面覆盖、永远不生效的声明。CSS 118KB → 96KB。
+- 写死的颜色里，跟 token 完全相同的换成 `var(--…)`（#1c1c1e、#4a3fd8、#e5e5ea、#d1d1d6、#aeaeb2 等）。
+- 验证：28 页 + 29 弹层前后截图逐像素对比，只有动画相位和抗锯齿的个位数像素差，看起来没有变化；地点流程、选中 pin（五种果子）、启动页、长按放 pin 都重新跑过，无报错。
+- 以后改样式直接改 index.html 里这一个 `<style>`，scratchpad 里的 hifi.css / inject.py 不再用。
+- 还没做完的：CSS 里还有 19 种字号、28 种圆角、229 处写死的颜色（地图插画、角标、果子配色、各种小标签）。规范定的值已经覆盖在主要组件上，这些剩下的要一个个判断，改了会有可见变化，所以没有自动替换；Expo 里按组件重写时直接用 tokens。
+
+## 2026-12-01 · 启动页文案
+- 启动页下面那行从 “Got an hour? Make it ours!” 改成 “Free time is sweeter together.”（Dakota：开屏文案必须是这句）。RULES.md 第 12 节同步。
+- Figma Plan pin：底部小尖角原来是转了 45° 的方块，没对准中间，看起来像凹进去的缺口；换成居中的小三角，颜色跟 pin 一样。
+- 撤回启动页 C2：Dakota 还没看过 C2 就被我放进原型了。Loading 换回原来五颗果子聚成一串的动画，停留 2.0s；只保留新文案 “Free time is sweeter together.”。C2 等她在预览页选完再说。

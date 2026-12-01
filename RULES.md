@@ -71,6 +71,11 @@
 - ✅ Bingo 只算 Want to go，私人收藏不会被看到。
 - ✅ 从截图存地点：搜索 → 相机图标。
 - ✅ Plan here 要带上这个地点进 Make a plan。
+- ✅ 地址和落点（12/1）：搜索可以直接搜街道地址；长按地图空白处可以放一个 pin（没名字的地方）。两者都能 Save、Plan here。
+- ✅ Make a plan 里点地址 / pin 可以改叫法：直接用地址 / My place / 朋友家（选人）/ 自己起名（pin 还能选图标）。系统不猜地址是不是住宅。
+- ✅ 底部开关“Only people who join see the address / spot”：地址默认开，pin 默认关，公共场所没有这个开关。开着时加入前只看到区域。
+- ✅ 到达说明：发出去以后主人在 Plan 页 Meet at 下面加（快捷词：Text me when here、Buzz apt、Street parking、Side gate），只有加入的人看得到；第一次有人加入时聊天里提醒主人一次；加了或改了会在聊天里留一条系统消息。
+- ✅ 第一次在 My place 发 plan 后问一句“存成 Home 吗？”；Home 的到达说明可以勾“以后在 Home 的 plan 都用这个”。
 
 ## 9a. 地图和 Discover 的分工
 - ⬜ 地图：公开的局（On the map），被允许的朋友都看得到，自己逛。
@@ -140,7 +145,7 @@
 - ⬜ 地图上每个人一条线连到目的地，一眼看出谁快到了、谁会迟到（老师 Nov 4 主动提的）。
 
 ## 12. 加载页
-- ⬜ 几颗果子聚成一串小点，下面写 "Got an hour? Make it ours."
+- ⬜ 几颗果子聚成一串小点，下面写 "Free time is sweeter together."（12/1：开屏文案必须是这句；动画方案还在选）
 
 ## 13. People 页（还没做）
 - ⬜ Close friends 置顶；其他人有空的排前面，再按最近一起出去的时间排；每个人只出现一次。
