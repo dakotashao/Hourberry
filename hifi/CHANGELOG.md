@@ -238,3 +238,7 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 启动页下面那行从 “Got an hour? Make it ours!” 改成 “Free time is sweeter together.”（Dakota：开屏文案必须是这句）。RULES.md 第 12 节同步。
 - Figma Plan pin：底部小尖角原来是转了 45° 的方块，没对准中间，看起来像凹进去的缺口；换成居中的小三角，颜色跟 pin 一样。
 - 撤回启动页 C2：Dakota 还没看过 C2 就被我放进原型了。Loading 换回原来五颗果子聚成一串的动画，停留 2.0s；只保留新文案 “Free time is sweeter together.”。C2 等她在预览页选完再说。
+
+
+## 2026-12-01 · 提交
+- 11/30–12/1 以上所有改动提交为 2bbe2ee，推到 main。
