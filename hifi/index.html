@@ -51,14 +51,26 @@ input,textarea{font:inherit;color:inherit}
 .nav .side.r{justify-content:flex-end}
 .circ{width:40px;height:40px;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;flex:none}
 .h1{line-height:1.1}
-.lab{color:var(--mute);text-transform:uppercase;margin:22px 0 8px}
+.lab{color:var(--mute);text-transform:uppercase;margin:24px 0 8px}
+/* 页面骨架（12/1，见 STYLE-SPEC「页面骨架」）：头部一行 52–100，内容从头部下面 8 开始；第一块不再带自己的上边距 */
+.view>.nav:not([style*="absolute"])+.scroll{padding-top:8px}
+.view>.nav:not([style*="absolute"])+.scroll>:first-child{margin-top:0!important}
+.grp:not(:first-child){margin-top:24px}
+.lab+*{margin-top:0!important}
+*+p.foot{margin-top:8px!important}
+.inv+.vcard,.tiles3+.grp{margin-top:24px}
+.scroll>p+.btn{margin-top:24px}
+p.small.et{margin-top:8px}
+/* 标题区（大标题+说明、搜索框、分段）→ 第一块 16；标题→说明 4 */
+.scroll>.h1+p.small{margin-top:4px!important}
+.scroll>.h1+p.small+*,.scroll>.srch+*,.scroll>.pseg+*,.scroll>.dcseg+*,.scroll>.dcseg+.lab,.scroll>.srch+.lab,.scroll>.pseg+.lab{margin-top:16px!important}
 .small{font-size:13px;color:var(--mute);line-height:1.4}
 .btn{height:52px;border-radius:26px;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 .btn.sm{font-size:15px;width:auto;padding:0 16px}
 .btn.t{height:40px}
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;width:100%}
 .row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.row .tx b{font-size:16px;font-weight:600}
+.row .tx b{font-size:17px;font-weight:600}
 .row .tx small{font-size:13px;color:var(--mute)}
 .card{background:var(--g1);border-radius:16px;padding:12px 16px;width:100%}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:#fff}
@@ -119,9 +131,9 @@ input,textarea{font:inherit;color:inherit}
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;background:var(--g1);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
 .res{display:flex;align-items:center;gap:12px;padding:12px 0;width:100%}
-.res .ic{width:40px;height:40px;border-radius:12px;background:var(--g1);display:flex;align-items:center;justify-content:center;flex:none}
+.res .ic{width:44px;height:44px;border-radius:12px;background:var(--g1);display:flex;align-items:center;justify-content:center;flex:none}
 .res .tx{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
-.res .tx b{font-size:15px}
+.res .tx b{font-size:17px;font-weight:600}
 .res .tx small{font-size:13px;color:var(--mute)}
 .tag{font-size:11px;font-weight:800;background:var(--g1);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .tag.k{color:#fff}
@@ -132,7 +144,18 @@ input,textarea{font:inherit;color:inherit}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:41;max-height:92%;display:flex;flex-direction:column;animation:up .28s cubic-bezier(.2,.8,.2,1)}
 .sheet .scroll{padding-bottom:34px}
 .sheet h2{font-size:22px;font-weight:800;padding-right:48px}
-.sx{position:absolute;right:14px;top:14px;width:34px;height:34px;z-index:2}
+/* sheet 骨架（12/1）：标题→说明 4；标题（或说明）→第一块 16；块和块：同组 8、不同组 24；最后一块→主按钮 24；两个按钮叠着 8 */
+.sheet .scroll>h2{margin:0}
+.sheet .scroll>h2+p.small{margin-top:4px!important}
+.sheet .scroll>h2+:not(p.small),.sheet .scroll>h2+p.small+*{margin-top:16px!important}
+.sheet .scroll>:not(.btn)+.btn:not(.sm):last-child,.sheet .scroll>:not(.btn)+.btn:not(.sm):has(+.btn:last-child){margin-top:24px!important}
+.sheet .tin+*{margin-top:8px!important}
+.meet+.sbox{margin-top:24px!important}
+.sheet .scroll>.btn+.btn{margin-top:8px!important}
+.sheet .scroll>.selrow:last-of-type{margin-bottom:0}
+.fsum+.grp{margin-top:24px}
+.tin+.crow,.tin+.foot,.tin+.srch{margin-top:8px}
+.sx{position:absolute;right:16px;top:20px;width:34px;height:34px;z-index:2}
 .modal{position:absolute;left:24px;right:24px;top:50%;transform:translate(0,-50%);background:#fff;border-radius:24px;padding:24px;z-index:41;display:flex;flex-direction:column;gap:12px;animation:fade .2s}
 .modal h3{font-size:22px}
 @keyframes up{from{transform:translateY(100%)}}
@@ -140,12 +163,12 @@ input,textarea{font:inherit;color:inherit}
 .segc{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
 .segc button{font-size:15px;position:relative;z-index:1;text-align:center}
 .segc .thumb{position:absolute;background:#fff}
-.fsum{font-size:15px;color:var(--mute);margin:10px 2px 0}
+.fsum{font-size:15px;color:var(--mute);margin:8px 0 0}
 .fsum b{color:var(--ink)}
 .grp{overflow:hidden}
 .grp .cell{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:16px}
 .grp .cell .v{color:var(--mute)}
-.foot{font-size:13px;color:var(--mute);margin:6px 16px 0}
+.foot{font-size:13px;color:var(--mute);margin:8px 16px 0}
 .fsw{width:51px;height:31px;border-radius:16px;background:#e3e3e6;position:relative;flex:none}
 .fsw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:left .2s}
 .fsw.on{background:var(--free)}
@@ -261,11 +284,11 @@ input,textarea{font:inherit;color:inherit}
 .drawer .scroll{padding-bottom:110px}
 .grab i{width:36px;background:var(--g2)}
 .toast{background:var(--ink)}
-.cta{margin:4px 0 4px}
+.cta{margin:0}
 .btn.disc{flex:1}
 .btn.disc .cnt{min-width:22px;height:22px;border-radius:11px;background:rgba(255,255,255,.22);font-size:13px;line-height:22px;padding:0 6px;text-align:center;margin-left:2px}
 .btn.mk{width:auto;flex:none;padding:0 16px;background:var(--g1);color:var(--ink);font-size:16px;font-weight:600;gap:8px}
-.gh{margin:24px 2px 10px}
+.gh{margin:24px 0 12px}
 .gh b{font-size:22px;letter-spacing:-.3px}
 .hrow{display:flex;align-items:center;gap:12px;width:100%;background:var(--g1);border-radius:20px;margin-bottom:8px}
 .hrow .fc i{box-shadow:0 0 0 2px var(--g1)}
@@ -357,7 +380,7 @@ input,textarea{font:inherit;color:inherit}
 .svm svg{width:13px;height:13px;vertical-align:-1px}
 .res .ic.soc{background:none;width:auto;min-width:40px}
 .soct{color:var(--ink);font-weight:600}
-.srh{margin:2px 0 10px}
+.srh{margin:24px 0 12px}
 .srh .pvt{font-size:26px}
 .tag.k{background:var(--ink)}
 .mbg{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -368,12 +391,12 @@ input,textarea{font:inherit;color:inherit}
 .pvh{margin:0 0 16px}
 .fcard{padding:12px 16px;margin:0 0 8px;border-radius:16px}
 .gf{flex-direction:column;border-radius:16px;padding:16px}
-#dscroll .gh{margin:32px 0 12px}
+#dscroll .gh{margin:24px 0 12px}
 #dscroll .dt{padding:12px 0}
 .hrs{padding:4px 0 12px;position:relative}
 .mchips{position:absolute;left:16px;right:72px;top:108px;z-index:20}
 .mchips .fchip{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shf),var(--hair)}
-.crow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
+.crow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0}
 .crow::-webkit-scrollbar{display:none}
 .crow .fchip{flex:none}
 .hrow,.res{isolation:isolate}
@@ -416,10 +439,10 @@ input,textarea{font:inherit;color:inherit}
 .segc.three{grid-template-columns:repeat(3,1fr)}
 .mkbar{position:absolute;left:0;right:0;bottom:0;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);padding:12px 16px 34px;display:flex;flex-direction:column;gap:8px}
 .mkbar .small{font-size:13px;text-align:center}
-.tin{width:100%;height:48px;border-radius:12px;background:var(--g1);border:0;outline:0;padding:0 16px;font-size:17px;margin-top:12px}
+.tin{display:block;width:100%;height:48px;border-radius:12px;background:var(--g1);border:0;outline:0;padding:0 16px;font-size:17px;margin-top:8px}
 .inv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:16px;font-size:15px;font-weight:600}
 .inv small{width:100%;font-size:13px;color:var(--mute);font-weight:400}
-.lchips{position:sticky;top:-2px;z-index:30;background:#fff;margin:12px -16px 0;padding:6px 16px 4px}
+.lchips{position:sticky;top:0;z-index:30;background:#fff;margin:12px -16px 0;padding:0 16px}
 .fchip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:17px;background:var(--g1);font-size:15px;font-weight:600}
 .fchip.on{background:var(--ink);color:#fff}
 .mtop .seg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
@@ -436,9 +459,9 @@ input,textarea{font:inherit;color:inherit}
 .grp .cell .ct small{font-size:13px;color:var(--mute)}
 .grp .cell .v{display:flex;align-items:center;gap:4px;font-size:16px;max-width:55%;text-align:right}
 .grp .cell.red{color:var(--red)}
-.set .lab{margin:32px 0 12px}
-.set .grp+.grp{margin-top:16px}
-.set>p.small+.grp{margin-top:16px}
+.set .lab{margin:24px 0 8px}
+.set .grp+.grp{margin-top:24px}
+.set>p.small+.grp{margin-top:24px}
 .ahead{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}
 .ahead b{font-size:22px;font-weight:800;margin-top:10px}
 .ahead small{color:var(--mute);font-size:15px}
@@ -532,14 +555,14 @@ input,textarea{font:inherit;color:inherit}
 .icard{background:var(--g1);border-radius:16px;padding:16px;margin-bottom:8px}
 .icard .ib,.urow .ub{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
 .icard .tx,.urow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.icard .tx b,.urow .tx b{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.icard .tx b,.urow .tx b{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
 .icard .tx small,.urow .tx small{font-size:13px;color:var(--mute)}
 .ia{display:flex;gap:4px;margin-top:12px;padding-left:44px}
 .ia .btn.sm{height:36px;font-size:15px}
 .urow{padding:12px 0}
 .urow .ia{margin-top:8px}
 .chg{color:var(--ink);font-weight:600}
-.empty2{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border-radius:16px;padding:28px 16px;margin-top:12px}
+.empty2{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border-radius:16px;padding:32px 16px;margin-top:24px}
 .empty2 .btn{margin-top:8px}
 .qr{display:grid;grid-template-columns:repeat(7,18px);gap:4px;padding:16px;background:#fff;border-radius:16px}
 .qr i{width:18px;height:18px;border-radius:4px;background:var(--g1)}
@@ -587,7 +610,7 @@ input,textarea{font:inherit;color:inherit}
 .stats b.z{color:var(--g3)}
 .stats b{font-size:26px;font-weight:800;font-family:ui-rounded,system-ui}
 .stats small{font-size:13px;color:var(--mute)}
-.mkcard{display:flex;align-items:center;gap:12px;background:var(--g1);border-radius:16px;padding:16px;margin-top:16px}
+.mkcard{display:flex;align-items:center;gap:12px;background:var(--g1);border-radius:16px;padding:16px;margin-top:24px}
 .mkcard .tx{flex:1;display:flex;flex-direction:column;gap:4px}
 .mkcard b{font-size:16px}
 .mkcard small{font-size:13px;color:var(--mute)}
@@ -673,15 +696,15 @@ input,textarea{font:inherit;color:inherit}
 .pk{background:var(--canvas)!important}
 .pk .vcard{background:#fff}
 .badge{background:var(--red)!important;color:#fff!important}
-.selrow{border-radius:16px;margin:6px 0;background:#fff;box-shadow:inset 0 0 0 1px var(--g2)}
+.selrow{border-radius:16px;margin:0 0 8px;background:#fff;box-shadow:inset 0 0 0 1px var(--g2)}
 .selrow.on{box-shadow:inset 0 0 0 2px var(--ink)}
 .selrow .ring{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--g3);flex:none;display:grid;place-items:center}
 .selrow.on .ring{background:var(--ink);box-shadow:none;color:#fff}
-.dcseg{display:flex;margin:14px 0 4px}
+.dcseg{display:flex;margin:16px 0 0}
 .dcseg button{flex:1;font-size:15px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px}
 .dcseg button.on{background:#fff;color:var(--ink)}
 .cantlink{display:block;margin:28px auto 0;color:var(--red);font-weight:600;font-size:15px;padding:10px}
-.srch{display:flex;align-items:center;gap:8px;height:44px;border-radius:12px;background:var(--g1);padding:0 12px;margin:8px 0 4px;color:var(--mute)}
+.srch{display:flex;align-items:center;gap:8px;height:44px;border-radius:12px;background:var(--g1);padding:0 12px;margin:0 0 8px;color:var(--mute)}
 .srch input{border:0;background:transparent;font:inherit;font-size:16px;flex:1;outline:none;color:var(--ink)}
 .moreinv{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;border-radius:16px;background:var(--g1);padding:0 16px;font-weight:600;font-size:15px;margin-top:8px}
 .picker button.off{color:var(--g3)!important}
@@ -917,7 +940,7 @@ svg.hbq{width:100%;height:100%;display:block;overflow:visible}
 .vplace .ic{background:none;width:24px}
 .vplace .go{background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:4px}
 .vsave.on{background:var(--accent);color:#fff}
-.bq1{width:40px;height:40px;display:block;flex:none}
+.bq1{width:44px;height:44px;display:block;flex:none}
 .vtt{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .vsave{background:var(--g1);flex:none;color:var(--ink)}
 .pk{background:var(--canvas)}
@@ -940,7 +963,7 @@ svg.hbq{width:100%;height:100%;display:block;overflow:visible}
 .ia2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-left:0}
 .ia2 .btn.sm{width:100%;height:36px;font-size:15px;padding:0 12px;font-weight:600}
 .ia2 .btn.s{background:#fff;padding:0 12px}
-.urow .ub .bq1{width:36px;height:36px}
+.urow .ub .bq1{width:44px;height:44px}
 .empty2{background:none}
 
 /* chats (C01–C03) */
@@ -1006,7 +1029,7 @@ img.art{display:block;user-select:none;-webkit-user-drag:none}
 
 .bsq{display:inline-block;flex:none}
 .bprev3{border-radius:16px;place-items:center;margin-top:4px}
-.btabs2{display:flex;gap:4px;margin:16px 0 12px}
+.btabs2{display:flex;gap:4px;margin:16px 0 8px}
 .btabs2::-webkit-scrollbar{display:none}
 .btabs2 button{flex:none;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink);background:var(--g1)}
 .btabs2 button.on{background:var(--accent-tint);color:var(--accent)}
@@ -1307,11 +1330,11 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 .hrow .m b,.urow .tx b,.row .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hrow .m small,.urow .tx small,.row .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mav{flex:none;display:flex}
-.rsts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.rsts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
 .rsts div{background:var(--g1);border-radius:16px;padding:12px;text-align:center}
 .rsts b{display:block;font-size:26px;font-weight:800}
 .rsts small{font-size:13px;color:var(--mute)}
-.rwho{display:flex;align-items:center;gap:12px;width:100%;background:var(--g1);border-radius:16px;padding:12px 16px;margin-top:12px;text-align:left}
+.rwho{display:flex;align-items:center;gap:12px;width:100%;background:var(--g1);border-radius:16px;padding:12px 16px;margin-top:8px;text-align:left}
 .rwho .tx{flex:1;min-width:0}
 .rwho .tx b{display:block;font-size:15px}
 .rwho .tx small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1858,11 +1881,11 @@ function homeBody(){const fT=S.free;
  const first=k=>PL[k].s<=NOW+1.5;
  const o=k=>offOf(PL[k]),nj=ks.filter(k=>!S.joined[k]);
  const g=[["You’re going",mine,1],["Tonight",nj.filter(k=>o(k)===0)],[dLong(1),nj.filter(k=>o(k)===1)],["This week",nj.filter(k=>o(k)>=2&&o(k)<=6),1],["Later",nj.filter(k=>o(k)>=7),1]];
- if(S.fresh&&!g.some(x=>x[1].length))return cta+flt+`<div class="empty2" style="margin-top:16px">${illoSpot("empty-nearby")}<b>No plans near you yet</b><span class="small">Start one, or add friends to see theirs.</span><div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" data-a="make">Make a plan</button><button class="btn s sm" style="background:#fff" data-a="apg:addp">Add people</button></div></div>`;
+ if(S.fresh&&!g.some(x=>x[1].length))return cta+flt+`<div class="empty2">${illoSpot("empty-nearby")}<b>No plans near you yet</b><span class="small">Start one, or add friends to see theirs.</span><div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" data-a="make">Make a plan</button><button class="btn s sm" style="background:#fff" data-a="apg:addp">Add people</button></div></div>`;
  if(!g.some(x=>x[1].length))return cta+flt+`<div class="empty" style="margin-top:10px"><b>${S.filter==="now"?"Nothing starting in the next hour":S.filter==="tonight"?"Nothing else tonight":"No plans near you yet"}</b><span class="small">Start one and friends who are free get a ping.</span><button class="btn sm" style="margin-top:6px" data-a="make">Make a plan</button>${S.filter!=="any"?`<button class="btn t" data-a="setfilter:any">Show any time</button>`:""}</div>`;
  return cta+flt+g.filter(x=>x[1].length).map(([t,a,multi])=>{return `<div class="gh"><b>${t}</b></div>`+a.sort((x,y)=>offOf(PL[x])-offOf(PL[y])||PL[x].s-PL[y].s).map(k=>prow(k,multi&&offOf(PL[k])>0)).join("")}).join("")}
 function searchBody(){const sr=S.search,hits=searchHits(),spots=S.layer==="spots";
- if(!hits)return `<div class="lab" style="margin-top:6px">Browse</div><div class="cats">${["Coffee","Tacos","Karaoke","Bakery","Park","Hike","Climbing","Dumplings"].map(c=>`<button data-a="try:${c}">${c}</button>`).join("")}</div><div class="lab">Recent</div>`+[["Leo’s Taqueria","Tacos · 0.5 mi"],["Kensho Coffee","Coffee · 0.4 mi"]].map(([n,s])=>`<button class="res" data-a="place:${n}"><span class="ic">${I.clock}</span><span class="tx"><b>${n}</b><small>${s}</small></span></button>`).join("");
+ if(!hits)return `<div class="lab">Browse</div><div class="cats">${["Coffee","Tacos","Karaoke","Bakery","Park","Hike","Climbing","Dumplings"].map(c=>`<button data-a="try:${c}">${c}</button>`).join("")}</div><div class="lab">Recent</div>`+[["Leo’s Taqueria","Tacos · 0.5 mi"],["Kensho Coffee","Coffee · 0.4 mi"]].map(([n,s])=>`<button class="res" data-a="place:${n}"><span class="ic">${I.clock}</span><span class="tx"><b>${n}</b><small>${s}</small></span></button>`).join("");
  const q0=sr.q.trim(),ql=q0.toLowerCase(),sugA=/^\d/.test(q0)?`<button class="res" data-a="adrsel:${esc(titleAddr(q0))}"><span class="ic">${I.home}</span><span class="tx"><b>${esc(titleAddr(q0))}</b><small>Address · Pasadena · 1.1 mi</small></span></button>`:"",
   sugS=Object.values(S.sadr||{}).filter(a=>(a.lab+" "+a.n).toLowerCase().includes(ql)).map(a=>`<button class="res" data-a="place:${esc(a.lab)}"><span class="ic">${I.home}</span><span class="tx"><b>${esc(a.lab)}</b><small>${esc(a.n)}</small></span></button>`).join(""),
   sugP=ql.length>=2?PLACES.filter(p=>p.n.toLowerCase().split(/[\s’']+/).some(w=>w.startsWith(ql))||p.n.toLowerCase().startsWith(ql)).slice(0,3).map(p=>`<button class="res" data-a="place:${p.n}"><span class="ic">${I.pin}</span><span class="tx"><b>${p.n}</b><small>${p.k} · ${p.mi}</small></span></button>`).join(""):"";
@@ -1905,7 +1928,7 @@ function chips(){if(S.layer==="spots")return `<div class="crow">${SCAT.map(([k,l
  return `<div class="crow"><span class="dwrap"><button class="fchip ${(S.dist||"5 mi")!=="5 mi"?"on":""}" data-a="distpop" aria-haspopup="menu" aria-expanded="${!!S.distPop}">${(S.dist||"5 mi")==="Anywhere"?"Anywhere":"Within "+(S.dist||"5 mi")} ${I.chev}</button>${S.distPop?`<button class="dcatch" data-a="distpop" aria-label="Close"></button><div class="pop dpop2" role="menu">${["1 mi","5 mi","15 mi","Anywhere"].map(x=>`<button role="menuitemradio" aria-checked="${(S.dist||"5 mi")===x}" data-a="setdist:${x}"><i>${(S.dist||"5 mi")===x?I.check||"✓":""}</i>${x==="Anywhere"?x:"Within "+x}</button>`).join("")}</div>`:""}</span></div>`}
 const chipsInList=()=>true;/* 11/11: filter always sits at the top of the drawer, never on the map */
 function spotsBody(){const L=PLACES.filter(spotOk).sort((a,b)=>((b.wf||[]).length+(b.wfMore||0))-((a.wf||[]).length+(a.wfMore||0))||far(a)-far(b));const lab=(SCAT.find(x=>x[0]===S.scat)||[,"Spots near you"])[1];
- return (chipsInList()?`<div class="lchips">${chips()}</div>`:"")+`<div class="srh" style="margin-top:4px"><p class="small">${S.scat?"Spots":"Friends’ picks first"}</p><h2 class="pvt">${L.length} ${S.scat==="saved"?"saved":S.scat==="friends"?"spots friends want":S.scat==="top"?"top picks":S.scat?lab.toLowerCase()+" spots":"spots near you"}</h2></div>`+(L.length?L.map(placeRow).join(""):`<p class="small" style="padding:8px 0">${S.scat==="saved"?"Places you save show up here. Only you can see them.":"Nothing here yet."}</p>`)}
+ return (chipsInList()?`<div class="lchips">${chips()}</div>`:"")+`<div class="srh"><p class="small">${S.scat?"Spots":"Friends’ picks first"}</p><h2 class="pvt">${L.length} ${S.scat==="saved"?"saved":S.scat==="friends"?"spots friends want":S.scat==="top"?"top picks":S.scat?lab.toLowerCase()+" spots":"spots near you"}</h2></div>`+(L.length?L.map(placeRow).join(""):`<p class="small et">${S.scat==="saved"?"Places you save show up here. Only you can see them.":"Nothing here yet."}</p>`)}
 const TAB={map:TAB_map,plans:()=>TAB_plans3(),chats:TAB_chats,people:TAB_people};
 /* ---------- plans tab ---------- */
 function newItems(){return invList().map(k=>({k}))}
@@ -1918,9 +1941,9 @@ function TAB_plans(){const tab=S.plansTab==="past"?"past":"up",inv=invList().sor
  const days=[...new Set(ks.map(k=>PL[k].day))];
  const up=ks.length?days.map(d=>`<div class="lab">${d===0?"Tonight":dLong(d)}</div>`+ks.filter(k=>PL[k].day===d).map(row).join("")).join(""):`<div class="empty2">${illoSpot("empty-plans")}<b>Nothing coming up</b><span class="small">Plans you join or start show up here.</span><button class="btn s sm" data-a="tab:map">Find a plan</button></div>`;
  const pq=(S.pastQ||"").toLowerCase(),pIdx=PAST.map((a,i)=>i).filter(i=>!(S.pastHid||{})[i]).filter(i=>!pq||(PAST[i].t+" "+PAST[i].ppl.map(k=>P[k].n).join(" ")+" "+PAST[i].place).toLowerCase().includes(pq)),months=[...new Set(pIdx.map(i=>PAST[i].m||"This month"))];
- const past=pIdx.length?months.map(mo=>`<div class="lab">${mo}</div>`+pIdx.filter(i=>(PAST[i].m||"This month")===mo).map(i=>{const a=PAST[i];return `<div class="urow" data-past="${i}"><button class="ub" data-a="apg:pastp:${i}">${bunchSq(a.ppl.slice(0,3))}<span class="tx"><b>${a.t}</b><small>${a.sub}</small></span><span class="ctime">${a.d}</span></button></div>`}).join("")).join(""):`<p class="small" style="padding:16px 0">No past plans match “${esc(S.pastQ||"")}”.</p>`;
- return `<div class="view"><div class="nav" style="padding-top:56px"><span style="font-size:30px;font-weight:800;flex:1">Plans</span><button class="circ dark" data-a="make" aria-label="Make a plan">${I.plus}</button></div><div class="scroll" style="padding-bottom:110px">
- ${inv.length?`<div class="lab" style="margin-top:4px">Invites · ${inv.length}</div>${inv.slice(0,2).map(icard).join("")}${inv.length>2?`<button class="moreinv" data-a="apg:ainv">${inv.length-2} more invites ${I.chr}</button>`:""}`:""}
+ const past=pIdx.length?months.map(mo=>`<div class="lab">${mo}</div>`+pIdx.filter(i=>(PAST[i].m||"This month")===mo).map(i=>{const a=PAST[i];return `<div class="urow" data-past="${i}"><button class="ub" data-a="apg:pastp:${i}">${bunchSq(a.ppl.slice(0,3))}<span class="tx"><b>${a.t}</b><small>${a.sub}</small></span><span class="ctime">${a.d}</span></button></div>`}).join("")).join(""):`<p class="small et">No past plans match “${esc(S.pastQ||"")}”.</p>`;
+ return `<div class="view"><div class="nav lg"><span class="h1" style="flex:1">Plans</span><button class="circ dark" data-a="make" aria-label="Make a plan">${I.plus}</button></div><div class="scroll" style="padding-bottom:110px">
+ ${inv.length?`<div class="lab">Invites · ${inv.length}</div>${inv.slice(0,2).map(icard).join("")}${inv.length>2?`<button class="moreinv" data-a="apg:ainv">${inv.length-2} more invites ${I.chr}</button>`:""}`:""}
  <div class="seg2" style="margin-top:${inv.length?24:4}px">${[["up","Upcoming"],["past","Past"]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-a="ptab:${k}">${l}</button>`).join("")}</div>
  ${tab==="up"?up:`<label class="srch">${I.search}<input id="pastq" value="${esc(S.pastQ||"")}" placeholder="Search past plans or people" aria-label="Search past plans"></label><div>${past}</div>`}</div></div>`}
 /* 11/18 Plans v2: one timeline. Invites sit on their day (like Apple Invites / Partiful), filter chips All / Invited / Going / Hosting, week strip that opens into a month. */
@@ -1944,8 +1967,8 @@ function TAB_plans2(){const tab=S.plansTab==="past"?"past":"up",inv=invList(),f=
   cal=`<div class="cmonth">${WK.map(w=>`<span class="cw">${w[0]}</span>`).join("")}${"<span></span>".repeat(lead)}${Array.from({length:dim},(_,i)=>{const d=off0+i;if(d<0)return `<span class="cday past"><b>${i+1}</b></span>`;const dt=dAt(d);return `<button class="cday ${S.pday===d?"on":""} ${d===0?"today":""}" data-a="pday:${d}"><b>${dt.getDate()}</b>${dot(d)}</button>`}).join("")}</div>`}
  const chips=[["all","All"],["inv","Invited"+(inv.length?" "+inv.length:"")],["go","Going"],["host","Hosting"]];
  const pq=(S.pastQ||"").toLowerCase(),pIdx=PAST.map((a,i)=>i).filter(i=>!(S.pastHid||{})[i]).filter(i=>!pq||(PAST[i].t+" "+PAST[i].ppl.map(k=>P[k].n).join(" ")+" "+PAST[i].place).toLowerCase().includes(pq)),months=[...new Set(pIdx.map(i=>PAST[i].m||"This month"))];
- const past=pIdx.length?months.map(mo=>`<div class="lab">${mo}</div>`+pIdx.filter(i=>(PAST[i].m||"This month")===mo).map(i=>{const a=PAST[i];return `<div class="urow" data-past="${i}"><button class="ub" data-a="apg:pastp:${i}">${bunchSq(a.ppl.slice(0,3))}<span class="tx"><b>${a.t}</b><small>${a.sub}</small></span><span class="ctime">${a.d}</span></button></div>`}).join("")).join(""):`<p class="small" style="padding:16px 0">No past plans match “${esc(S.pastQ||"")}”.</p>`;
- return `<div class="view"><div class="nav" style="padding-top:56px"><span style="font-size:30px;font-weight:800;flex:1">Plans</span><button class="circ dark" data-a="make" aria-label="Make a plan">${I.plus}</button></div><div class="scroll" style="padding-bottom:110px">
+ const past=pIdx.length?months.map(mo=>`<div class="lab">${mo}</div>`+pIdx.filter(i=>(PAST[i].m||"This month")===mo).map(i=>{const a=PAST[i];return `<div class="urow" data-past="${i}"><button class="ub" data-a="apg:pastp:${i}">${bunchSq(a.ppl.slice(0,3))}<span class="tx"><b>${a.t}</b><small>${a.sub}</small></span><span class="ctime">${a.d}</span></button></div>`}).join("")).join(""):`<p class="small et">No past plans match “${esc(S.pastQ||"")}”.</p>`;
+ return `<div class="view"><div class="nav lg"><span class="h1" style="flex:1">Plans</span><button class="circ dark" data-a="make" aria-label="Make a plan">${I.plus}</button></div><div class="scroll" style="padding-bottom:110px">
  <div class="pseg" role="tablist">${[["up","Upcoming"],["past","Past"]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?"on":""}" data-a="ptab:${k}">${l}</button>`).join("")}</div>
  ${tab==="up"?`<div class="pcal"><div class="pchead"><b>${S.pmonth?MON[BASE.getMonth()]+" "+BASE.getFullYear():"This week"}</b><button class="cmore" data-a="pmonth">${S.pmonth?"Week":"Month"} ${I.chev}</button></div>${cal}</div>
  <div class="wchips pchips">${chips.map(([k,l])=>`<button class="${f===k?"on":""}" data-a="pf2:${k}">${l}</button>`).join("")}</div>
@@ -1960,21 +1983,21 @@ function TAB_plans3(){const tab=S.plansTab==="past"?"past":"up",inv=invList().so
  const row=k=>{const p=PL[k],iv=isInv(k);return `<div class="urow"><button class="ub" data-a="${iv?"plan":"page"}:${k}">${bunchSq(ppl3(p))}<span class="tx"><b>${p.t}</b><small>${status(k)}</small></span><span class="ctime">${hm(p.s)}</span></button>${iv?`<div class="ia"><button class="btn sm" data-a="take:${k}">Join</button><button class="btn t sm" data-a="invno:${k}">Not this time</button></div>`:""}</div>`};
  const days=[...new Set(all.map(k=>PL[k].day))];
  const icard=k=>{const p=PL[k];return `<div class="icard ic2"><button class="ib" data-a="${inv.length>1?"apg:ainv":"plan:"+k}"><span class="iav">${P[p.host].i}</span><span class="tx"><b>${p.t}</b><small>${P[p.host].n} · ${p.day?dShort(p.day):"Tonight"} ${hm(p.s)} · ${miOf(p)}</small></span></button><div class="ia2"><button class="btn sm" data-a="take:${k}">Join</button><button class="btn s sm" data-a="invno:${k}">Not this time</button></div></div>`};
- const box=!inv.length?"":`<div class="lab" style="margin-top:18px">Invites · ${inv.length}</div>`+(inv.length===1?icard(inv[0]):`<div class="istack ${inv.length>2?"three":""}">${icard(inv[0])}<span class="ig1"></span>${inv.length>2?`<span class="ig2"></span>`:""}</div><button class="imore" data-a="apg:ainv">${inv.length-1} more ${I.chr}</button>`);
- const list=all.length?days.map(d=>`<div class="lab">${d===0?"Tonight":dLong(d)}</div>`+all.filter(k=>PL[k].day===d).map(row).join("")).join(""):(inv.length?`<p class="small" style="padding:14px 0">Nothing else coming up.</p>`:`<div class="empty2">${illoSpot("empty-plans")}<b>Nothing coming up</b><span class="small">Plans you join or start show up here.</span><button class="btn s sm" data-a="tab:map">Find a plan</button></div>`);
+ const box=!inv.length?"":`<div class="lab">Invites · ${inv.length}</div>`+(inv.length===1?icard(inv[0]):`<div class="istack ${inv.length>2?"three":""}">${icard(inv[0])}<span class="ig1"></span>${inv.length>2?`<span class="ig2"></span>`:""}</div><button class="imore" data-a="apg:ainv">${inv.length-1} more ${I.chr}</button>`);
+ const list=all.length?days.map(d=>`<div class="lab">${d===0?"Tonight":dLong(d)}</div>`+all.filter(k=>PL[k].day===d).map(row).join("")).join(""):(inv.length?`<p class="small et">Nothing else coming up.</p>`:`<div class="empty2">${illoSpot("empty-plans")}<b>Nothing coming up</b><span class="small">Plans you join or start show up here.</span><button class="btn s sm" data-a="tab:map">Find a plan</button></div>`);
  const pq=(S.pastQ||"").toLowerCase(),pIdx=PAST.map((a,i)=>i).filter(i=>!(S.pastHid||{})[i]).filter(i=>!pq||(PAST[i].t+" "+PAST[i].ppl.map(k=>P[k].n).join(" ")+" "+PAST[i].place).toLowerCase().includes(pq)),months=[...new Set(pIdx.map(i=>PAST[i].m||"This month"))];
- const past=pIdx.length?months.map(mo=>`<div class="lab">${mo}</div>`+pIdx.filter(i=>(PAST[i].m||"This month")===mo).map(i=>{const a=PAST[i];return `<div class="urow" data-past="${i}"><button class="ub" data-a="apg:pastp:${i}">${bunchSq(a.ppl.slice(0,3))}<span class="tx"><b>${a.t}</b><small>${a.sub}</small></span><span class="ctime">${a.d}</span></button></div>`}).join("")).join(""):`<p class="small" style="padding:16px 0">No past plans match “${esc(S.pastQ||"")}”.</p>`;
- return `<div class="view"><div class="nav" style="padding-top:56px"><span class="h1" style="flex:1">Plans</span><button class="circ dark" data-a="make" aria-label="Make a plan">${I.plus}</button></div><div class="scroll" style="padding-bottom:110px">
+ const past=pIdx.length?months.map(mo=>`<div class="lab">${mo}</div>`+pIdx.filter(i=>(PAST[i].m||"This month")===mo).map(i=>{const a=PAST[i];return `<div class="urow" data-past="${i}"><button class="ub" data-a="apg:pastp:${i}">${bunchSq(a.ppl.slice(0,3))}<span class="tx"><b>${a.t}</b><small>${a.sub}</small></span><span class="ctime">${a.d}</span></button></div>`}).join("")).join(""):`<p class="small et">No past plans match “${esc(S.pastQ||"")}”.</p>`;
+ return `<div class="view"><div class="nav lg"><span class="h1" style="flex:1">Plans</span><button class="circ dark" data-a="make" aria-label="Make a plan">${I.plus}</button></div><div class="scroll" style="padding-bottom:110px">
  <div class="pseg" role="tablist">${[["up","Upcoming"],["past","Past"]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?"on":""}" data-a="ptab:${k}">${l}</button>`).join("")}</div>
  ${tab==="up"?box/* 11/25: Upcoming / Past on top, invites only under Upcoming */+list:`<label class="srch" style="margin-top:12px">${I.search}<input id="pastq" value="${esc(S.pastQ||"")}" placeholder="Search past plans or people" aria-label="Search past plans"></label><div>${past}</div>`}</div></div>`}
 /* ---------- people tab ---------- */
 /* 11/18 groups are filter chips on top (WhatsApp Lists / Telegram folders): tap = filter, Edit = the same group page */
 function TAB_people(){const G=S.pgrp&&S.groups.find(g=>g.id===S.pgrp);if(!G)S.pgrp=null;const all0=friendsList().filter(k=>!(S.rel&&S.rel[k]==="blocked")),all=G?all0.filter(k=>G.m.includes(k)):all0,fr=all.filter(k=>P[k].free).sort((a,b)=>(P[b].close?1:0)-(P[a].close?1:0)),rest=all.filter(k=>!P[k].free).sort((a,b)=>(P[b].close?1:0)-(P[a].close?1:0));
- return `<div class="view"><div class="nav" style="padding-top:56px"><span style="font-size:30px;font-weight:800;flex:1">People</span><button class="btn sm" data-a="apg:addp">Add</button></div><div class="scroll" style="padding-bottom:110px"><label class="srch">${I.search}<input placeholder="Search friends or @username" aria-label="Search friends"></label>
+ return `<div class="view"><div class="nav lg"><span class="h1" style="flex:1">People</span><button class="btn sm" data-a="apg:addp">Add</button></div><div class="scroll" style="padding-bottom:110px"><label class="srch">${I.search}<input placeholder="Search friends or @username" aria-label="Search friends"></label>
  ${all0.length?`<button class="lrow" data-a="apg:lists"><b>Lists</b><span>${S.groups.map(g=>esc(g.n)).join(", ")}</span>${I.chr}</button>`:""}
- ${G?`<div class="pgh"><span>${all.length} ${all.length===1?"person":"people"} · only you see this group</span><button data-a="apg:grp:${G.id}">Edit</button></div>${all.length?all.map(pRow).join(""):`<p class="small" style="padding:12px 0">No one in ${esc(G.n)} yet.</p>`}`:!all.length?`<div class="empty2">${illoSpot("empty-people")}<b>Your bunch is empty</b><span class="small">Add people you’ve met. Hold phones together, scan a code, or send a link.</span><button class="btn sm" data-a="apg:addp">Add people</button></div>`:`
- ${fr.length?`<div class="lab" style="margin-top:4px">Free now</div>${fr.map(pRow).join("")}`:""}
- ${rest.length?`<div class="lab" ${fr.length?"":`style="margin-top:4px"`}>Everyone</div>${rest.map(pRow).join("")}`:""}`}
+ ${G?`<div class="pgh"><span>${all.length} ${all.length===1?"person":"people"} · only you see this group</span><button data-a="apg:grp:${G.id}">Edit</button></div>${all.length?all.map(pRow).join(""):`<p class="small et">No one in ${esc(G.n)} yet.</p>`}`:!all.length?`<div class="empty2">${illoSpot("empty-people")}<b>Your bunch is empty</b><span class="small">Add people you’ve met. Hold phones together, scan a code, or send a link.</span><button class="btn sm" data-a="apg:addp">Add people</button></div>`:`
+ ${fr.length?`<div class="lab">Free now</div>${fr.map(pRow).join("")}`:""}
+ ${rest.length?`<div class="lab">Everyone</div>${rest.map(pRow).join("")}`:""}`}
  </div></div>`}
 const pRow=k=>`<button class="row" data-a="person:${k}">${fc([k],44)}<span class="tx"><b>${P[k].n}</b><small>${pStatus(k)}</small></span>${P[k].free?`<span class="dot" style="background:#34c759"></span>`:""}</button>`;
 /* ---------- picks ---------- */
@@ -2050,7 +2073,7 @@ const SCR={
   ${mine&&(S.reqs[k]||[]).length?`<div class="lab">Wants to join · ${S.reqs[k].length}</div>${S.reqs[k].map(id=>`<div class="row">${fc([id],44)}<span class="tx"><b>${P[id].n}</b><small>${P[id].fof?"Friend of "+P[id].fof:P[id].rel}</small></span><button class="btn sm" data-a="racc:${k}:${id}">Accept</button><button class="btn t sm" data-a="rdec:${k}:${id}">Decline</button></div>`).join("")}`:""}
   ${p.closed?`<div class="inv"><span>No new people can join</span><small>You stopped new joins</small></div>`:""}
   <div class="vcard insheet pgcard" style="--ht:${HT(p.host)};margin-top:16px"><div class="vhero">${p.notes[0]?`<span class="vnote"><b>${P[p.notes[0][0]].n}</b> ${esc(p.notes[0][1])}</span>`:""}${bunch(k,false,"sheet")}</div></div>
-  ${S.allppl===k?`<div class="grp" style="margin-top:8px">${everyone.map(id=>`<button class="cell" data-a="${id==="mia"?"account":"person:"+id}"><span style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">${fc([id],32)}<span class="ct">${id==="mia"?"You":P[id].n}${id===p.host?"<small>Host</small>":""}</span></span><span class="v">${I.chr}</span></button>`).join("")}${mine&&!p.closed&&p.seats>p.ppl.length?`<button class="cell" data-a="sharelink"><span class="ct">Invite someone<small>${p.seats-p.ppl.length} seat${p.seats-p.ppl.length===1?"":"s"} open</small></span><span class="v">${I.chr}</span></button>`:""}</div>`:""}
+  ${S.allppl===k?`<div class="grp">${everyone.map(id=>`<button class="cell" data-a="${id==="mia"?"account":"person:"+id}"><span style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">${fc([id],32)}<span class="ct">${id==="mia"?"You":P[id].n}${id===p.host?"<small>Host</small>":""}</span></span><span class="v">${I.chr}</span></button>`).join("")}${mine&&!p.closed&&p.seats>p.ppl.length?`<button class="cell" data-a="sharelink"><span class="ct">Invite someone<small>${p.seats-p.ppl.length} seat${p.seats-p.ppl.length===1?"":"s"} open</small></span><span class="v">${I.chr}</span></button>`:""}</div>`:""}
   <div class="lab">Meet at</div><div class="meet"><span class="tx"><b>${p.mine&&p.ad&&p.who==="me"?"Your place":p.place}</b><small>${p.addr} · ${miOf(p)}${p.mine&&p.ad&&p.hide?" · only people who join see this":""}</small>${p.getting.map(g=>`<small class="gtl">${gIcon(g)}${esc(g)}</small>`).join("")}${p.ad&&p.note?`<button class="anrow" ${p.mine?`data-a="anote:${k}"`:""}>${I.pin}<span>${esc(p.note)}</span></button>`:""}${p.mine&&p.ad?`<button class="lnk" data-a="anote:${k}">${p.note?"Edit arrival note":"+ Add arrival note"}</button>`:""}</span><button class="btn sm" data-a="dir:${k}">${I.dir}Directions</button></div>
   ${soon?`<div class="lab">On the way</div><div class="omap"><i class="r" style="left:-10px;right:-10px;top:90px;height:12px"></i><i class="r" style="top:-10px;bottom:-10px;left:200px;width:12px"></i>
    <svg style="position:absolute;inset:0" width="358" height="190" aria-hidden="true"><path d="M40 160 L205 95" stroke="#4a3fd8" stroke-width="3" stroke-linecap="round"/><path d="M320 40 L205 95" stroke="#4a3fd8" stroke-width="3" stroke-linecap="round"/>${S.shareLoc&&S.shareLoc[k]?`<path d="M300 170 L205 95" stroke="#4a3fd8" stroke-width="3"/>`:""}</svg>
@@ -2058,8 +2081,8 @@ const SCR={
    <span style="position:absolute;left:24px;top:146px">${fc([p.host],28)}</span><span class="small" style="position:absolute;left:56px;top:150px;color:var(--ink);font-weight:700">here</span>
    ${p.ppl.filter(x=>x!==p.host).length?`<span style="position:absolute;left:306px;top:26px">${fc([p.ppl.filter(x=>x!==p.host)[0]],28)}</span><span class="small" style="position:absolute;left:250px;top:58px;color:var(--ink);font-weight:700">8 min · late?</span>`:""}
    ${S.shareLoc&&S.shareLoc[k]?`<span style="position:absolute;left:290px;top:160px">${fc(["mia"],28)}</span>`:""}</div>
-  <div class="grp" style="margin-top:8px"><button class="cell" data-a="shareloc:${k}"><span class="ct">Share my location on the way<small>Only this plan sees it. Off when you arrive.</small></span><span class="sw ${S.shareLoc&&S.shareLoc[k]?"on":""}"></span></button></div>`:""}
-  <div class="grp" style="margin-top:32px"><button class="cell" data-a="chat:${k}"><span class="ct">Chat<small style="${unread?"color:var(--ink);font-weight:600":""}">${lastm?(lastm[0]==="mia"?"You":P[lastm[0]].n)+": "+esc(lastm[1]):"Say hi to everyone"}</small></span>${nun?`<span class="badge" style="position:static;margin-right:6px">${nun}</span>`:""}<span class="v">${I.chr}</span></button></div>
+  <div class="grp"><button class="cell" data-a="shareloc:${k}"><span class="ct">Share my location on the way<small>Only this plan sees it. Off when you arrive.</small></span><span class="sw ${S.shareLoc&&S.shareLoc[k]?"on":""}"></span></button></div>`:""}
+  <div class="grp"><button class="cell" data-a="chat:${k}"><span class="ct">Chat<small style="${unread?"color:var(--ink);font-weight:600":""}">${lastm?(lastm[0]==="mia"?"You":P[lastm[0]].n)+": "+esc(lastm[1]):"Say hi to everyone"}</small></span>${nun?`<span class="badge" style="position:static;margin-right:6px">${nun}</span>`:""}<span class="v">${I.chr}</span></button></div>
   ${mine?`<p class="foot" style="margin:8px 0 0">Tap someone above to remove them from your plan.</p>`:""}
   ${S.joined[k]&&!mine?`<button class="cantlink" data-a="cant:${k}">Can’t make it</button>`:""}
   </div></div>`},
@@ -2089,18 +2112,18 @@ const SCR={
   const rc=(k,t,red)=>`<button class="cell ${red?"red":""}" data-a="${r===k?"unrel:"+id:"rel:"+id+":"+k}"><span class="ct">${t}</span><span class="v">${r===k?"On":""}</span></button>`;
   const isF=friendsList().includes(id),met=ARCH.find(x=>(x.newp||[]).includes(id))||(past.length?past[past.length-1][0]:null),metTx=met?`Met at ${met.t} · ${(met.date||met.d).split(", ").pop()}`:p.fof?"Friends with "+p.fof:"";
   return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1></h1><div class="side r"></div></div><div class="scroll set">
-  ${(()=>{const L=FLOOK[id]||{top:0,bg:0};return `<div class="fhero" style="${HSTAGE(PB[id]||"blue",L.bg,1)}">${berrySVG(Object.assign({shape:PB[id]||"blue"},L),118)}</div>`})()}<div class="ahead" style="margin-top:12px"><b>${p.n}</b><small>@${p.n.toLowerCase()}${!isF?(metTx&&r!=="blocked"?" · "+metTx:""):`${r==="blocked"?"":" · "}${r==="blocked"?"":p.free?`<span class="dot" style="background:#34c759;display:inline-block;margin:0 4px 1px 0;vertical-align:middle"></span>`:""}${r==="blocked"?"":pStatus(id)}`}</small></div>
+  ${(()=>{const L=FLOOK[id]||{top:0,bg:0};return `<div class="fhero" style="${HSTAGE(PB[id]||"blue",L.bg,1)}">${berrySVG(Object.assign({shape:PB[id]||"blue"},L),118)}</div>`})()}<div class="ahead" style="margin-top:16px"><b>${p.n}</b><small>@${p.n.toLowerCase()}${!isF?(metTx&&r!=="blocked"?" · "+metTx:""):`${r==="blocked"?"":" · "}${r==="blocked"?"":p.free?`<span class="dot" style="background:#34c759;display:inline-block;margin:0 4px 1px 0;vertical-align:middle"></span>`:""}${r==="blocked"?"":pStatus(id)}`}</small></div>
   ${r?`<div class="card" style="margin-top:16px"><b>${RELN[r]}</b><p class="small">${RELD[r].replace(/%/g,p.n)}</p></div>`:""}
   ${r==="blocked"?"":isF?`<div style="display:flex;gap:8px;margin-top:24px"><button class="btn s" data-a="dm:${id}">${I.msg}Message</button><button class="btn" data-a="make:${id}">${I.plus}Make a plan</button></div>`:`<div style="display:flex;margin-top:20px"><button class="btn" data-a="addp:${id}">${I.plus}Add</button></div>`}
   <div class="lab">Note</div><div class="grp">${cell(note?esc(note):`<span style="color:var(--mute)">Add a note so you remember ${p.n}</span>`,"sheet:note:"+id,{noch:1,v:note?"Edit":""})}</div><p class="foot" style="margin:6px 0 0">Only you see this.</p>
   ${isF?`<div class="lab">Lists</div><div class="crow" style="flex-wrap:wrap">${gs.map(g=>`<button class="fchip ${g.m.includes(id)?"on":""}" data-a="ingrp:${g.id}:${id}">${g.m.includes(id)?I.check:""}${g.n}</button>`).join("")}<button class="fchip" data-a="sheet:newgrp:${id}">${I.plus}New</button></div>
   <p class="foot" style="margin:8px 0 0">${p.n} won’t know which lists they’re in.</p>`:""}
   ${youTwo(id)}
-  ${isF||!isClose(id)?`<div class="grp" style="margin-top:32px">${isF?`<button class="cell" data-a="hidefree:${id}"><span class="ct">Hide when I’m free<small>${p.n} won’t see it, and won’t know.</small></span><span class="sw ${S.hide[id]?"on":""}"></span></button>`:""}${isClose(id)?"":`<div class="cell sprcell"><span class="ct">Give ${p.n} a sprout<small>Only you’ll know.</small></span><span class="sprw">${sprBtn(id)}</span></div>`}</div>`:""}
-  <div class="grp" style="margin-top:16px">${isF?rc("muted","Mute")+rc("restricted","Restrict")+rc("removed","Remove friend"):""}${r==="blocked"?rc("blocked","Block",1):`<button class="cell red" data-a="blockask:${id}"><span class="ct">Block</span><span class="v"></span></button>`}<button class="cell red" data-a="repperson:${id}"><span class="ct">Report ${p.n}</span></button></div>
+  ${isF||!isClose(id)?`<div class="grp">${isF?`<button class="cell" data-a="hidefree:${id}"><span class="ct">Hide when I’m free<small>${p.n} won’t see it, and won’t know.</small></span><span class="sw ${S.hide[id]?"on":""}"></span></button>`:""}${isClose(id)?"":`<div class="cell sprcell"><span class="ct">Give ${p.n} a sprout<small>Only you’ll know.</small></span><span class="sprw">${sprBtn(id)}</span></div>`}</div>`:""}
+  <div class="grp">${isF?rc("muted","Mute")+rc("restricted","Restrict")+rc("removed","Remove friend"):""}${r==="blocked"?rc("blocked","Block",1):`<button class="cell red" data-a="blockask:${id}"><span class="ct">Block</span><span class="v"></span></button>`}<button class="cell red" data-a="repperson:${id}"><span class="ct">Report ${p.n}</span></button></div>
   <p class="foot" style="margin:6px 0 0">${r?RELD[r].replace(/%/g,p.n):!isF?"":"Mute: no pings about their plans. Restrict: their messages don’t reach you. Neither is shown to them."}</p>
   </div></div>`},
- stub({t}){return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1>${t}</h1><div class="side r"></div></div><div class="scroll"><div class="card" style="text-align:center;padding:30px"><b>${t}</b><p class="small" style="margin-top:6px">Next step: building this flow.</p></div></div></div>`}
+ stub({t}){return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1>${t}</h1><div class="side r"></div></div><div class="scroll"><div class="card" style="text-align:center;padding:30px"><b>${t}</b><p class="small" style="margin-top:4px">Next step: building this flow.</p></div></div></div>`}
 };
 /* ---------- sheets ---------- */
 const RELN={muted:"Muted",removed:"Not friends",restricted:"Restricted",blocked:"Blocked"},RELD={muted:"No pings about %’s plans. % doesn’t know.",removed:"% wasn’t notified.",restricted:"Only you know. Messages from % don’t reach you.",blocked:"% can’t message or add you."};
@@ -2116,11 +2139,11 @@ const SH={
    time:()=>BT().filter(w=>w.d.length).map(w=>row(w.t==="eve"?BTI.moon:BTI.sun,btDays(w.d),BTT[w.t][1],"sheet:btime")).join(""),
    want:()=>PLACES.filter(pl=>S.want&&S.want[pl.n]).map(pl=>row(catIcon(pl.k),pl.n,pl.k+" · "+pl.mi,"wantopen:"+pl.n)).join(""),
    host:()=>hosting.length?hosting.map(([x,p])=>row(planIcon(p),"Hosting now: "+esc(p.t),hm(p.s)+" · "+left(x)+" open","page:"+x)).join(""):"",
-   connector:()=>`<div class="lab" style="margin-top:4px">Only you see the names</div>${[["noor","theo","Zine fair"],["sam","lena","Rooftop hang"],["kai","priya","Coffee on Lake"]].map(([a,b,w])=>`<div class="row">${fc([a,b],36)}<span class="tx"><b>${P[a].n} & ${P[b].n}</b><small>Met at ${w}</small></span></div>`).join("")}`}[k];
+   connector:()=>`<div class="lab">Only you see the names</div>${[["noor","theo","Zine fair"],["sam","lena","Rooftop hang"],["kai","priya","Coffee on Lake"]].map(([a,b,w])=>`<div class="row">${fc([a,b],36)}<span class="tx"><b>${P[a].n} & ${P[b].n}</b><small>Met at ${w}</small></span></div>`).join("")}`}[k];
   return `<div class="grab"><i></i></div><div class="scroll"><div class="bpage">${BICO[k]?`<img class="bemb" src="/hifi/assets/bd-${k}.png" alt="" draggable="false">`:`<div class="emb">${IC[k]||""}</div>`}<small class="bl">${B[0]}</small><h2>${esc(B[1]())}</h2><p class="small">${why}</p></div>${extra?`<div style="margin-top:16px">${extra()}</div>`:""}<p class="foot" style="margin:18px 0 0;text-align:center">${k==="connector"?"Friends see the number, not the names.":"Friends see this when they tap the badge."}</p></div>`},
- btime(){const L=BT();return `<div class="grab"><i></i></div><div class="scroll"><h2>Best time to catch me</h2><p class="small" style="margin-top:4px">Friends see this on your profile.</p>${L.map((w,i)=>`<div class="btw"><div class="lab" style="margin:18px 0 8px;display:flex;justify-content:space-between"><span>Time ${i+1}</span>${L.length>1?`<button data-a="btdel:${i}" style="font-size:13px;font-weight:600;color:var(--mute)">Remove</button>`:""}</div><div class="crow bdays" style="display:flex;gap:8px">${DN.map((d,j)=>`<button class="chip ichip ${w.d.includes(j)?"on":""}" data-a="btday:${i}:${j}" aria-pressed="${w.d.includes(j)}">${d}</button>`).join("")}</div><div class="crow" style="flex-wrap:wrap;margin-top:8px">${Object.entries(BTT).map(([t,[n,sub]])=>`<button class="chip ichip ${w.t===t?"on":""}" data-a="bttime:${i}:${t}" aria-pressed="${w.t===t}">${t==="eve"?sub:n}</button>`).join("")}</div></div>`).join("")}${L.length<3?`<button class="btn s" data-a="btadd" style="margin-top:18px;width:100%">${I.plus}Add another time</button>`:""}<button class="btn" data-a="sheet:bdetail:time" style="margin-top:10px;width:100%">Done</button></div>`},
+ btime(){const L=BT();return `<div class="grab"><i></i></div><div class="scroll"><h2>Best time to catch me</h2><p class="small" style="margin-top:4px">Friends see this on your profile.</p>${L.map((w,i)=>`<div class="btw"><div class="lab" style="display:flex;justify-content:space-between"><span>Time ${i+1}</span>${L.length>1?`<button data-a="btdel:${i}" style="font-size:13px;font-weight:600;color:var(--mute)">Remove</button>`:""}</div><div class="crow bdays" style="display:flex;gap:8px">${DN.map((d,j)=>`<button class="chip ichip ${w.d.includes(j)?"on":""}" data-a="btday:${i}:${j}" aria-pressed="${w.d.includes(j)}">${d}</button>`).join("")}</div><div class="crow" style="flex-wrap:wrap;margin-top:8px">${Object.entries(BTT).map(([t,[n,sub]])=>`<button class="chip ichip ${w.t===t?"on":""}" data-a="bttime:${i}:${t}" aria-pressed="${w.t===t}">${t==="eve"?sub:n}</button>`).join("")}</div></div>`).join("")}${L.length<3?`<button class="btn s" data-a="btadd" style="margin-top:18px;width:100%">${I.plus}Add another time</button>`:""}<button class="btn" data-a="sheet:bdetail:time" style="margin-top:10px;width:100%">Done</button></div>`},
  badge({k}){const i=+k,cur=(S.badges||[])[i],used=(S.badges||[]).filter((x,j)=>x&&j!==i);return `<div class="grab"><i></i></div><div class="scroll"><h2>Show on your profile</h2><p class="small" style="margin:4px 0 12px">Friends see this. Pick one, or show nothing here.</p><div class="grp">${Object.entries(BADGES).map(([b,[l,f]])=>{const dis=used.includes(b);return `<button class="cell" data-a="setbadge:${i}:${b}" ${dis?"disabled":""}><span class="ct">${l[0].toUpperCase()+l.slice(1)}<small>${dis?"Already shown":"Yours: "+f()}</small></span><span class="ck ${cur===b?"on":""}">${cur===b?I.check:""}</span></button>`}).join("")}<button class="cell" data-a="setbadge:${i}:none"><span class="ct">Don’t show anything here</span><span class="ck ${!cur?"on":""}">${!cur?I.check:""}</span></button></div></div>`},
- dist(){const L=["1 mi","5 mi","15 mi","Anywhere"],cur=S.dist||"5 mi";return `<div class="grab"><i></i></div><div class="scroll"><h2>How far</h2>${L.map(x=>`<button class="row selrow ${cur===x?"on":""}" data-a="setdist:${x}" aria-pressed="${cur===x}"><span class="tx"><b>${x==="Anywhere"?x:"Within "+x}</b>${x==="5 mi"?"<small>Default</small>":""}</span><span class="ring">${cur===x?"✓":""}</span></button>`).join("")}<p class="small" style="margin-top:6px">Friends farther away still show in People, never on your map.</p></div>`},
+ dist(){const L=["1 mi","5 mi","15 mi","Anywhere"],cur=S.dist||"5 mi";return `<div class="grab"><i></i></div><div class="scroll"><h2>How far</h2>${L.map(x=>`<button class="row selrow ${cur===x?"on":""}" data-a="setdist:${x}" aria-pressed="${cur===x}"><span class="tx"><b>${x==="Anywhere"?x:"Within "+x}</b>${x==="5 mi"?"<small>Default</small>":""}</span><span class="ring">${cur===x?"✓":""}</span></button>`).join("")}<p class="small" style="margin-top:4px">Friends farther away still show in People, never on your map.</p></div>`},
  adrname(){const L=["Home","Work"];return `<div class="grab"><i></i></div><div class="scroll"><h2>Save this address</h2><p class="small" style="margin-top:4px">Only you can see it.</p><div class="crow" style="flex-wrap:wrap;margin-top:14px">${L.map(x=>`<button class="fchip" data-a="adrname:${x}">${x}</button>`).join("")}</div><input class="tin" id="adrlab" placeholder="Or type a name, like Lena’s place" maxlength="30" autocomplete="off" style="margin-top:12px"><button class="btn" style="margin-top:16px" data-a="adrname:">Save</button></div>`},
  anote({k}){const p=PL[k];if(!p)return "";const ins=p.isPin?["North side","Look for the red blanket","Text me when here"]:["Text me when here","Buzz apt ","Street parking","Side gate"],home=p.who==="me"&&S.sadr&&S.sadr.Home&&S.sadr.Home.n===p.ad.n;
   return `<div class="grab"><i></i></div><div class="scroll"><h2>Arrival note</h2><p class="small" style="margin-top:4px">Only people in the plan see it.</p><div class="nb2" style="margin-top:14px"><textarea id="antx" rows="3" maxlength="140" placeholder="${p.isPin?"Like “north side, look for the red blanket”":"Like “buzz apt 3B, street parking”"}">${esc(S.anDraft!=null?S.anDraft:p.note||"")}</textarea></div><div class="crow" style="flex-wrap:wrap;margin-top:10px">${ins.map(x=>`<button class="fchip" data-a="anins:${x}">${x.trim()}</button>`).join("")}</div>${home?`<button class="anck" data-a="anhome" role="checkbox" aria-checked="${S.anHome!==false}"><i class="${S.anHome!==false?"on":""}">${S.anHome!==false?I.check:""}</i>Use for every plan at Home</button>`:""}<button class="btn" style="margin-top:20px" data-a="ansave">Save</button></div>`},
@@ -2134,7 +2157,7 @@ const SH={
   const row=p=>`<button class="res" data-a="mkwhereset:${p.n}"><span class="ic">${S.mk.place===p.n?I.check:I.pin}</span><span class="tx"><b>${p.n}</b><small>${p.spon?"Sponsored · ":""}${(p.wf||[]).length?wantTx(p)+" · ":p.k+" · "}${p.mi}</small></span></button>`;
   const grp=(t,a)=>a.length?`<div class="lab">${t}</div>`+a.map(row).join(""):"";
   let body;
-  if(q){const adr=/^\d/.test(q)?`<button class="res" data-a="mkaddr:${esc(titleAddr(S.mkq))}"><span class="ic">${I.home}</span><span class="tx"><b>${esc(titleAddr(S.mkq))}</b><small>Address · Pasadena</small></span></button>`:"";const hit=PLACES.filter(p=>(p.n+" "+p.k+" "+p.tags).toLowerCase().includes(q.replace(/s$/,""))).sort((a,b)=>far(a)-far(b));body=adr+(hit.length?grp(hit.length+" place"+(hit.length>1?"s":""),hit):adr?"":`<p class="small" style="padding:16px 0">Nothing called “${esc(S.mkq)}” nearby.</p>`)}
+  if(q){const adr=/^\d/.test(q)?`<button class="res" data-a="mkaddr:${esc(titleAddr(S.mkq))}"><span class="ic">${I.home}</span><span class="tx"><b>${esc(titleAddr(S.mkq))}</b><small>Address · Pasadena</small></span></button>`:"";const hit=PLACES.filter(p=>(p.n+" "+p.k+" "+p.tags).toLowerCase().includes(q.replace(/s$/,""))).sort((a,b)=>far(a)-far(b));body=adr+(hit.length?grp(hit.length+" place"+(hit.length>1?"s":""),hit):adr?"":`<p class="small et">Nothing called “${esc(S.mkq)}” nearby.</p>`)}
   else{const saved=PLACES.filter(p=>(S.saveP&&S.saveP[p.n])||iWant(p.n)),rec=S.recent.map(n=>PLACES.find(p=>p.n===n)).filter(p=>p&&!saved.includes(p)),fr=PLACES.filter(p=>!saved.includes(p)&&!rec.includes(p)&&(p.wf||[]).length);
    const sva=Object.values(S.sadr||{}).map(a=>`<button class="res" data-a="mkaddr:saved|${esc(a.lab)}"><span class="ic">${I.home}</span><span class="tx"><b>${esc(a.lab)}</b><small>${esc(a.n)}</small></span></button>`).join("");body=`<button class="res" data-a="mkaddr:cur"><span class="ic" style="background:var(--acc-l,#efedfd);color:var(--acc,#4a3fd8)">${I.loc}</span><span class="tx"><b>Current location</b><small>Near 215 S Madison Ave</small></span></button>`+(sva?`<div class="lab">Saved</div>`+sva+saved.map(row).join(""):grp("Saved",saved))+grp("Recently viewed",rec)+grp("Friends want to go",fr)}
   const cur=mkPl();
@@ -2162,26 +2185,26 @@ const SH={
   return `<div class="grab"><i></i></div><div class="scroll"><h2>${me?"How long are you free?":"How much time do you have?"}</h2>
   <div class="segc" role="radiogroup" aria-label="How long" style="margin-top:14px"><span class="thumb" style="transform:translateX(${idx*100}%)"></span>${[[60,"1 hr"],[120,"2 hr"],[180,"3 hr"],["u","Until…"]].map(([v,l])=>`<button role="radio" aria-checked="${m===v}" class="${m===v?"on":""}" data-a="fd:${v}">${l}</button>`).join("")}</div>
   <p class="fsum" id="fsum">${fSum()}</p>
-  ${u?`<div class="grp"><button class="cell" data-a="fall" role="switch" aria-checked="${!!S.fall}"><span class="ct">All ${nightWord()}<small>${nightWord()==="night"?"Till 3 AM. Friends see “free tonight.”":"Till 10 PM. Friends see “free today.”"}</small></span><span class="fsw ${S.fall?"on":""}"></span></button></div>${S.fall?"":`<div class="grp" style="margin-top:8px"><div class="picker"><span class="band"></span><div class="col" id="cH" aria-label="Hour"></div><div class="col" id="cM" aria-label="Minute"></div><div class="col" id="cA" aria-label="AM or PM"></div></div></div>`}`:""}
+  ${u?`<div class="grp"><button class="cell" data-a="fall" role="switch" aria-checked="${!!S.fall}"><span class="ct">All ${nightWord()}<small>${nightWord()==="night"?"Till 3 AM. Friends see “free tonight.”":"Till 10 PM. Friends see “free today.”"}</small></span><span class="fsw ${S.fall?"on":""}"></span></button></div>${S.fall?"":`<div class="grp"><div class="picker"><span class="band"></span><div class="col" id="cH" aria-label="Hour"></div><div class="col" id="cM" aria-label="Minute"></div><div class="col" id="cA" aria-label="AM or PM"></div></div></div>`}`:""}
   ${me?`<div class="grp"><button class="cell" data-a="apg:awho"><span>Visible to</span><span class="v">${whoTx()} ›</span></button></div><p class="foot">Friends see you’re free and until when.</p>`:""}
   <button class="btn" style="margin-top:16px" data-a="go:${me?"me":"disc"}">${me?(S.meFree?"Update":"Show I’m free"):"See plans"}</button>${me&&S.meFree?`<button class="btn t" style="width:100%;margin-top:4px;color:var(--mute)" data-a="endfree">I’m not free</button>`:""}</div>`},
- filter(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Show plans</h2>${[["now","Now","Starting within the hour"],["tonight","Tonight",""],["week","This week",""],["any","Any time","Everything coming up"]].map(([k,l,s])=>`<button class="row selrow ${S.filter===k?"on":""}" data-a="setfilter:${k}" aria-pressed="${S.filter===k}"><span class="tx"><b>${l}</b>${s?`<small>${s}</small>`:""}</span><span class="ring">${S.filter===k?"✓":""}</span></button>`).join("")}<p class="small" style="margin-top:6px">Applies to the map and the list.</p></div>`},
+ filter(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Show plans</h2>${[["now","Now","Starting within the hour"],["tonight","Tonight",""],["week","This week",""],["any","Any time","Everything coming up"]].map(([k,l,s])=>`<button class="row selrow ${S.filter===k?"on":""}" data-a="setfilter:${k}" aria-pressed="${S.filter===k}"><span class="tx"><b>${l}</b>${s?`<small>${s}</small>`:""}</span><span class="ring">${S.filter===k?"✓":""}</span></button>`).join("")}<p class="small" style="margin-top:4px">Applies to the map and the list.</p></div>`},
  card({k}){const p=PL[k],o=[p.host].concat(byClose(p.ppl.filter(x=>x!==p.host)));const L=left(k),askFirst=p.home&&P[p.host].fof;
   return `<div class="grab"><i></i></div><div class="scroll" style="padding-top:2px">${vcard(k,false,"sheet")}
   ${S.allppl===k?`<div class="gh"><b>Everyone going · ${o.length}</b></div>`+o.map(id=>id==="mia"?`<div class="row" style="padding:8px 0">${fc([id],40)}<span class="tx"><b style="font-size:15px">${P[id].n}${id===p.host?" · host":""}</b><small>${P[id].rel}</small></span></div>`:`<button class="row" style="padding:8px 0" data-a="person:${id}">${fc([id],40)}<span class="tx"><b style="font-size:15px">${P[id].n}${id===p.host?" · host":""}</b><small>${P[id].rel}</small></span>${I.chr}</button>`).join(""):""}
-  ${p.home&&!S.joined[k]||!p.getting.length?"":`<div class="lab" style="margin-top:20px">Good to know</div><div class="gtk">${p.getting.map(g=>`<div>${gIcon(g)}<span>${esc(g)}</span></div>`).join("")}</div>`}
+  ${p.home&&!S.joined[k]||!p.getting.length?"":`<div class="lab">Good to know</div><div class="gtk">${p.getting.map(g=>`<div>${gIcon(g)}<span>${esc(g)}</span></div>`).join("")}</div>`}
   <div class="jbar">${S.joined[k]?`<button class="btn" style="margin-top:16px" data-a="page:${k}">Open plan</button>`:S.pending[k]?`<button class="btn" disabled style="margin-top:16px">Waiting for ${P[p.host].n}</button>`:`${S.inv[k]?`<div class="ia2" style="margin-top:16px"><button class="btn" data-a="take:${k}">${askFirst?"Ask to join":L<=0?"Join waitlist":"Join"}</button><button class="btn s" data-a="invno:${k}">Not this time</button></div>`:`<button class="btn" style="margin-top:16px" data-a="take:${k}">${askFirst?"Ask to join":L<=0?"Join waitlist":"Join"}</button>`}${askFirst?`<p class="small" style="margin-top:8px;text-align:center">${P[p.host].n} hasn’t met you yet, so ${P[p.host].n} says yes first. You’ll get the address then.</p>`:""}`}</div></div>`},
- pmore({k}){const p=PL[k];return `<div class="grab"><i></i></div><div class="scroll"><h2>${p.t}</h2>${p.mine?`<p class="small" style="margin:2px 0 0">You’re the host</p><div class="grp" style="margin-top:16px">${cell("Edit plan","hedit:"+k,{sub:"Time, place or seats. Everyone gets a heads-up."})}<button class="cell" data-a="hclose:${k}"><span class="ct">Stop new people joining<small>People already in stay in</small></span><span class="sw ${p.closed?"on":""}"></span></button>${cell("Who can join","sheet:hjoin:"+k,{v:p.askAll?"Ask me first":"Friends join, others ask"})}</div><div class="grp" style="margin-top:16px">${cell("Call it off","hoff:"+k,{red:1,noch:1})}</div>`:`<div class="grp" style="margin-top:16px">${cell("Can’t make it","cant:"+k,{sub:"Gives your seat back. No one gets a ping.",noch:1})}</div>`}<div class="grp" style="margin-top:16px">${cell("Add to calendar","cal",{noch:1})}${p.mine?"":cell("Report this plan","sheet:rep:plan|"+k,{red:1,noch:1})}</div></div>`},
- hjoin({k}){const p=PL[k];const o=(v,t,d)=>`<button class="cell" data-a="hjoinset:${k}:${v}"><span class="ct">${t}<small>${d}</small></span><span class="ck ${(!!p.askAll)===(v==="ask")?"on":""}">${(!!p.askAll)===(v==="ask")?I.check:""}</span></button>`;return `<div class="grab"><i></i></div><div class="scroll"><h2>Who can join</h2><div class="grp" style="margin-top:12px">${o("auto","Friends join, others ask","Your friends take a seat right away. Friends of friends ask you first.")}${o("ask","Ask me first","Everyone asks. You accept or decline each person.")}</div></div>`},
+ pmore({k}){const p=PL[k];return `<div class="grab"><i></i></div><div class="scroll"><h2>${p.t}</h2>${p.mine?`<p class="small" style="margin:2px 0 0">You’re the host</p><div class="grp">${cell("Edit plan","hedit:"+k,{sub:"Time, place or seats. Everyone gets a heads-up."})}<button class="cell" data-a="hclose:${k}"><span class="ct">Stop new people joining<small>People already in stay in</small></span><span class="sw ${p.closed?"on":""}"></span></button>${cell("Who can join","sheet:hjoin:"+k,{v:p.askAll?"Ask me first":"Friends join, others ask"})}</div><div class="grp">${cell("Call it off","hoff:"+k,{red:1,noch:1})}</div>`:`<div class="grp">${cell("Can’t make it","cant:"+k,{sub:"Gives your seat back. No one gets a ping.",noch:1})}</div>`}<div class="grp">${cell("Add to calendar","cal",{noch:1})}${p.mine?"":cell("Report this plan","sheet:rep:plan|"+k,{red:1,noch:1})}</div></div>`},
+ hjoin({k}){const p=PL[k];const o=(v,t,d)=>`<button class="cell" data-a="hjoinset:${k}:${v}"><span class="ct">${t}<small>${d}</small></span><span class="ck ${(!!p.askAll)===(v==="ask")?"on":""}">${(!!p.askAll)===(v==="ask")?I.check:""}</span></button>`;return `<div class="grab"><i></i></div><div class="scroll"><h2>Who can join</h2><div class="grp">${o("auto","Friends join, others ask","Your friends take a seat right away. Friends of friends ask you first.")}${o("ask","Ask me first","Everyone asks. You accept or decline each person.")}</div></div>`},
  pperson({k}){const [pk,id]=k.split("|"),p=PL[pk],me=id==="mia",host=p.host===id;if(me)return `<div class="grab"><i></i></div><div class="scroll" style="text-align:center">${berryAv(72)}<h2 style="margin-top:8px">You</h2><p class="small">${p.mine?"You’re the host":"You’re going"}</p></div>`;
   return `<div class="grab"><i></i></div><div class="scroll"><div style="display:flex;align-items:center;gap:12px">${fc([id],56)}<span><h2 style="margin:0">${P[id].n}</h2><p class="small">${host?"Host":"Going"} · ${P[id].fof?"friend of "+P[id].fof:"your friend"}</p></span></div>
   <div style="display:flex;gap:8px;margin-top:16px"><button class="btn s" data-a="dm:${id}">Message</button><button class="btn s" data-a="person:${id}">Profile</button></div>
-  ${p.mine&&!host?`<div class="grp" style="margin-top:16px">${cell("Remove from plan","hrm:"+pk+":"+id,{red:1,noch:1,sub:"Only you can do this, as the host"})}</div>`:""}
+  ${p.mine&&!host?`<div class="grp">${cell("Remove from plan","hrm:"+pk+":"+id,{red:1,noch:1,sub:"Only you can do this, as the host"})}</div>`:""}
   <div class="grp" style="margin-top:${p.mine&&!host?8:16}px">${cell("Report "+P[id].n,"sheet:rep:person|"+pk+"|"+id,{red:1,noch:1,sub:"About how they acted"})}</div></div>`},
  rep({k}){const [type,pk,id]=k.split("|"),p=PL[pk],who=type==="person";const R=who?["Made me feel unsafe","Harassment or rude messages","Fake profile","Spam or selling","Something else"]:["Not what it says it is","Unsafe place or activity","Spam, selling or ads","Something else"];const sel=S.repR;
   return `<div class="grab"><i></i></div><div class="scroll"><h2>${who?"Report "+P[id].n:"Report this plan"}</h2><p class="small" style="margin-top:4px">${who?"About a person: how they acted, here or in chat.":"About the plan itself: what it says, where it is."} ${who?P[id].n:P[p.host].n} won’t know you reported.</p>
-  <div class="grp" style="margin-top:16px">${R.map(r=>`<button class="cell" data-a="repr:${r}"><span class="ct">${r}</span><span class="ck ${sel===r?"on":""}">${sel===r?I.check:""}</span></button>`).join("")}</div>
-  ${who?`<div class="grp" style="margin-top:16px"><button class="cell" data-a="repblock"><span class="ct">Also block ${P[id].n}<small>They can’t message you, add you or see your plans</small></span><span class="sw ${S.repBlock?"on":""}"></span></button></div>`:""}
+  <div class="grp">${R.map(r=>`<button class="cell" data-a="repr:${r}"><span class="ct">${r}</span><span class="ck ${sel===r?"on":""}">${sel===r?I.check:""}</span></button>`).join("")}</div>
+  ${who?`<div class="grp"><button class="cell" data-a="repblock"><span class="ct">Also block ${P[id].n}<small>They can’t message you, add you or see your plans</small></span><span class="sw ${S.repBlock?"on":""}"></span></button></div>`:""}
   <button class="btn" style="margin-top:20px" ${sel?"":"disabled"} data-a="repsend:${k}">Send report</button></div>`},
  add(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Add people</h2>${[["Squeeze in","Shake phones together to add each other"],["From contacts","See who’s already here"],["Share invite link","Text it, post it"]].map(([t,s])=>`<button class="row" data-a="stub:${t}"><span class="tx"><b>${t}</b><small>${s}</small></span></button>`).join("")}</div>`},
  place({n}){const pl=PLACES.find(p=>p.n===n),w=S.want&&S.want[n];return `<div class="grab"><i></i></div><div class="scroll">${pl.spon?`<span class="tag">Sponsored</span>`:pl.top?`<span class="tag">Top pick</span>`:""}<h2 style="margin-top:8px">${pl.n}</h2><p class="small">${pl.k} · ${pl.mi}</p><p class="small" style="margin-top:4px">${pl.why}</p><div style="height:110px;border-radius:16px;background:var(--g2);margin:12px 0"></div><div style="display:flex;gap:8px"><button class="btn ${w?"":"s"}" data-a="want:${n}">${w?"✓ Want to go":"Want to go"}</button><button class="btn" data-a="makeat:${n}">${I.plus}Plan here</button></div>${w?`<button class="row" data-a="${S.wantPriv&&S.wantPriv[n]?"wantpub":"onlyme"}:${n}"><span class="tx"><b style="font-size:15px">Who sees this</b><small>${S.wantPriv&&S.wantPriv[n]?"Only you. It won’t show up for friends or count toward Top picks.":"Your friends. It can show up as a reason on their cards."}</small></span><span class="tag">${S.wantPriv&&S.wantPriv[n]?"Only me":"Friends"}</span></button>`:""}${pl.spon?`<p class="small" style="margin-top:10px">Blue Bottle paid to show up here. Top picks are never paid.</p>`:""}</div>`}
@@ -2241,8 +2264,8 @@ function TAB_chats(){const L=chatList(),pl=L.filter(c=>!c.dm).sort((a,b)=>(PL[a.
  const last=c=>c.m?(c.m[0]==="mia"?"You: ":c.dm?"":P[c.m[0]].n+": ")+esc(c.m[1]):"";
  const prow=c=>{const p=PL[c.k],st=planState(p);return `<button class="row" data-a="chat:${c.k}">${bunchSq(ppl3(p))}<span class="tx"><b>${p.t}</b><small style="${c.u?"color:var(--ink);font-weight:600":""}">${last(c)||goingTx(c.k)}</small></span><span class="ctime">${st==="now"?"Now":p.day?dShort(p.day):hm(p.s)}</span>${c.u?`<span class="badge">${c.u}</span>`:""}</button>`};
  const frow=c=>`<button class="row" data-a="dm:${c.dm}">${fc([c.dm],44)}<span class="tx"><b>${P[c.dm].n}</b><small style="${c.u?"color:var(--ink);font-weight:600":""}">${last(c)}</small></span>${c.u?`<span class="badge">${c.u}</span>`:""}</button>`;
- return `<div class="view"><div class="nav" style="padding-top:56px"><span style="font-size:30px;font-weight:800;flex:1">Chats</span></div><div class="scroll" style="padding-bottom:110px">
- ${!pl.length&&!fr.length?`<div class="empty2" style="margin-top:4px">${illoSpot("empty-chats")}<b>No chats yet</b><span class="small">Join a plan and its group chat shows up here.</span></div>`:`<div class="lab" style="margin-top:4px">Plans</div>${pl.length?pl.map(prow).join(""):`<p class="small" style="padding:4px 0 8px">When you join a plan, its group chat shows up here.</p>`}`}
+ return `<div class="view"><div class="nav lg"><span class="h1" style="flex:1">Chats</span></div><div class="scroll" style="padding-bottom:110px">
+ ${!pl.length&&!fr.length?`<div class="empty2">${illoSpot("empty-chats")}<b>No chats yet</b><span class="small">Join a plan and its group chat shows up here.</span></div>`:`<div class="lab">Plans</div>${pl.length?pl.map(prow).join(""):`<p class="small et">When you join a plan, its group chat shows up here.</p>`}`}
  ${fr.length?`<div class="lab">Friends</div>`+fr.map(frow).join(""):""}
 
  </div></div>`}
@@ -2374,25 +2397,25 @@ Object.assign(SCR,{
   const planRow=({k,t,d})=>`<div class="row">${fc([k],44)}<span class="tx"><b>${P[k].n}</b><small>At ${t} · ${d}</small></span>${F.includes(k)?`<span class="small">Added</span>`:`<button class="btn s sm" data-a="addp:${k}">Add</button>`}</div>`;
   const hits=q?NEWP.concat(["sam","kai","ren","jess","lena"]).filter(k=>P[k].n.toLowerCase().startsWith(q)):[];
   return sub("Add people",`<label class="sbox" style="margin-top:4px;box-shadow:none;background:var(--g1);backdrop-filter:none">${I.search}<input id="addq" placeholder="Search by @username" value="${esc(S.addq||"")}" autocomplete="off"></label>
-  ${q?(hits.length?hits.map(reqRow).join(""):`<p class="small" style="padding:16px 0">No one called @${esc(q)}</p>`):`
+  ${q?(hits.length?hits.map(reqRow).join(""):`<p class="small et">No one called @${esc(q)}</p>`):`
   <div class="tiles3"><button data-a="apg:hold">${I.hold}<span>Hold phones</span></button><button data-a="sheet:mycode">${I.qr}<span>My code</span></button><button data-a="apg:scan">${I.scan}<span>Scan</span></button></div>
-  <div class="grp" style="margin-top:16px">${cell("Contacts","apg:contacts",{sub:"Find friends who are already here"})}${cell("Share invite link","sharelink",{sub:"Text it, post it",noch:1})}</div>
+  <div class="grp">${cell("Contacts","apg:contacts",{sub:"Find friends who are already here"})}${cell("Share invite link","sharelink",{sub:"Text it, post it",noch:1})}</div>
   ${sug.length?`<div class="lab">Suggested friends</div>${sug.map(sugRow).join("")}`:""}`}`)},
  hold(){const F=friendsList(),found=S.sqFound&&!F.includes("priya");return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1></h1><div class="side r"></div></div><div class="scroll" style="display:flex;flex-direction:column;align-items:center;text-align:center">
   <div class="illo" style="margin-top:24px">${found?ART("il-newfriend","hero"):ART("il-hold","hero")}</div>
   <b class="h1" style="margin-top:24px">${found?"Found Priya":"Hold your phones together"}</b>
-  ${found?`<p class="small" style="margin-top:6px">@priya · No mutual friends</p>`:`<p class="small" style="margin-top:6px">Touch the tops of your phones</p><p class="small look" style="justify-content:center;margin-top:16px" aria-label="Looking for phones nearby"><i></i></p>`}
+  ${found?`<p class="small" style="margin-top:4px">@priya · No mutual friends</p>`:`<p class="small" style="margin-top:4px">Touch the tops of your phones</p><p class="small look" style="justify-content:center;margin-top:16px" aria-label="Looking for phones nearby"><i></i></p>`}
   <span style="flex:1"></span>${found?`<button class="btn" data-a="sqadd">Add Priya</button><button class="btn t" data-a="sqno">Not them</button>`:`<button class="btn s" data-a="sheet:mycode">${I.qr.replace(/26/g,"18")}My code</button>`}</div></div>`},
  contacts(){const F=friendsList();if(!S.contactsOK)return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1></h1><div class="side r"></div></div><div class="scroll" style="display:flex;flex-direction:column;align-items:center;text-align:center">
   <div class="illo" style="margin-top:24px">${ART("il-find","hero")}</div>
   <b class="h1" style="margin-top:24px">Find friends who are already here</b><p class="small" style="margin-top:8px">We never text anyone.</p>
   <span style="flex:1"></span><button class="btn" data-a="contactsok">Continue</button><button class="btn t" data-a="back">Not now</button></div></div>`;
-  return sub("Contacts",`<div class="lab" style="margin-top:4px">On Hourberry</div>${["ana"].map(reqRow).join("")}
+  return sub("Contacts",`<div class="lab">On Hourberry</div>${["ana"].map(reqRow).join("")}
   <div class="lab">Invite to Hourberry</div>${CONTACTS.map(([n])=>`<div class="row"><span class="fc"><i style="width:44px;height:44px;background:var(--g2);color:var(--ink);display:grid;place-items:center;border-radius:50%;font-style:normal;font-weight:700">${n[0]}</i></span><span class="tx"><b>${n}</b></span>${S.texted[n]?`<span class="small">Sent</span>`:`<button class="btn s sm" data-a="textinv:${n}">Invite</button>`}</div>`).join("")}`)},
  scan(){return `<div class="view" style="background:#111;color:#fff"><div class="nav"><div class="side"><button class="circ" style="background:rgba(255,255,255,.15);color:#fff" data-a="back" aria-label="Back">${I.back}</button></div><h1 style="color:#fff">Scan</h1><div class="side r"></div></div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px"><button class="scanf" data-a="scanhit" aria-label="Simulate a scan"></button></div><div style="padding:0 16px 40px"><button class="btn" style="background:rgba(255,255,255,.15)" data-a="sheet:mycode">${I.qr.replace(/26/g,"18")}My code</button></div></div>`},
  added({id}){const p=P[id];return `<div class="view"><div class="nav"><div class="side"></div><h1></h1><div class="side r"></div></div><div class="scroll" style="display:flex;flex-direction:column;align-items:center;text-align:center">
   <div style="margin-top:24px">${ART("il-newfriend","hero")}</div>
-  <b class="h1" style="margin-top:20px">${p.n}’s in your bunch!</b><p class="small" style="margin-top:6px">${p.met||"Added from your contacts"}</p>
+  <b class="h1" style="margin-top:20px">${p.n}’s in your bunch!</b><p class="small" style="margin-top:4px">${p.met||"Added from your contacts"}</p>
   <input class="tin" id="addnote" data-id="${id}" style="margin-top:24px;text-align:center" placeholder="Add a note so you remember ${p.n}" maxlength="140" value="${esc(S.notes[id]||"")}">
   <span style="flex:1"></span><button class="btn" data-a="addeddone">Done</button><button class="btn t" data-a="make:${id}">${I.plus}Make a plan</button></div></div>`},
  ob(){const o=S.ob,st=o.step,nm=o.name||"there";const PS=[3,4,6,7,10],pi=PS.indexOf(Math.floor(st));const prog=pi>=0?`<div class="obseg" role="progressbar" aria-valuemin="1" aria-valuemax="${PS.length}" aria-valuenow="${pi+1}" aria-label="Step ${pi+1} of ${PS.length}">${PS.map((_,i)=>`<i class="${i<=pi?"on":""}"></i>`).join("")}</div>`:"";
@@ -2411,7 +2434,7 @@ Object.assign(SCR,{
   if(st===6)return wrap(`<b class="obh">When’s your birthday?</b><p class="obp">Only used for 21+ plans. Friends can’t see it.</p>${bdayWheel(o.bday)}${pal("bday")}`,btn(o.bday||o.bdT?"Continue":"Scroll to your birthday","obbday",!(o.bday||o.bdT)));
   if(st===6.5)return `<div class="view ob"><div class="obbody" style="justify-content:center;text-align:center">${illoSpot("a berry waving bye")}<b class="obh" style="margin-top:16px">Hourberry is for 18 and up</b><p class="obp">Come back when you’re 18. We’ll be here.</p></div><div class="obfoot">${link("Back to start","obgo:0")}</div></div>`;
   if(st===7){const sel=o.into||{},n=Object.keys(sel).filter(k=>sel[k]).length;return wrap(`<b class="obh" style="margin-top:12px">What do you like to do?</b><p class="obp">We’ll show plans like these first.</p><div class="obint">${INTO.map(x=>`<button class="${sel[x]?"on":""}" data-a="obint:${x}">${planIcon({short:x})}<span>${x}</span></button>`).join("")}</div>`,(n?btn("Continue","obgo:10"):`<button class="btn s" data-a="obgo:10">Skip for now</button>`))}
-  if(st===10)return wrap(`<b class="obh">Add people you’ve met</b><p class="obp">Hourberry is better with a few friends.</p><div class="tiles3"><button data-a="obadd:hold">${I.hold}<span>Hold phones</span></button><button data-a="obadd:code">${I.qr}<span>My code</span></button><button data-a="obadd:scan">${I.scan}<span>Scan</span></button></div><div class="grp" style="margin-top:16px">${cell("Contacts","obadd:contacts",{sub:"Find friends who are already here"})}${cell("Share invite link","obadd:link",{sub:"Text it, post it",noch:1})}</div>${o.added?`<p class="obok" style="margin-top:16px">✓ ${o.added} added</p>`:""}`,btn(o.added?"Done":"Continue","obgo:11")+(o.added?"":link("Skip for now","obgo:11")));
+  if(st===10)return wrap(`<b class="obh">Add people you’ve met</b><p class="obp">Hourberry is better with a few friends.</p><div class="tiles3"><button data-a="obadd:hold">${I.hold}<span>Hold phones</span></button><button data-a="obadd:code">${I.qr}<span>My code</span></button><button data-a="obadd:scan">${I.scan}<span>Scan</span></button></div><div class="grp">${cell("Contacts","obadd:contacts",{sub:"Find friends who are already here"})}${cell("Share invite link","obadd:link",{sub:"Text it, post it",noch:1})}</div>${o.added?`<p class="obok" style="margin-top:16px">✓ ${o.added} added</p>`:""}`,btn(o.added?"Done":"Continue","obgo:11")+(o.added?"":link("Skip for now","obgo:11")));
   return `<div class="view ob"><div class="obbody" style="justify-content:center;align-items:center;text-align:center">${o.added?ART("il-newfriend","hero"):`<span class="bber bump">${ART("run-"+MYB(),"runner")}</span>`}<b class="obh" style="margin-top:20px">You’re in, ${esc(nm)}</b><p class="obp">${o.added?"Theo’s in your bunch. Next time you’re free, they’ll know.":"Add a few friends and you’re set."}</p></div><div class="obfoot">${o.added?btn("Let’s go","obdone"):btn("Add friends","obdone:add")+link("Maybe later","obdone")}</div></div>`},
  pastp({i}){i=+i;const a=ARCH[i],nw=a.newp||[],pub=PLACES.find(x=>x.n===a.place),ppl=nw.concat(a.ppl.filter(x=>!nw.includes(x)));
   const names=ppl.slice(0,3).map(x=>P[x].n).join(", ")+(ppl.length>3?` and ${ppl.length-3} more`:"");
@@ -2420,7 +2443,7 @@ Object.assign(SCR,{
   <div class="rsts"><div><b>${a.ppl.length+1}</b><small>berries</small></div><div><b>${nw.length}</b><small>new</small></div><div><b>${a.dur||"2h"}</b><small>together</small></div></div>
   <button class="rwho" data-a="sheet:who:${i}"><span class="stk">${fc(ppl.slice(0,3),36)}</span><span class="tx"><b>Who was there</b><small>${names}</small></span>${I.chr}</button>
   <button class="btn" style="margin-top:24px" data-a="again:${i}">${I.plus}Plan again</button>
-  <div class="grp" style="margin-top:32px">${pub?cell(a.place,"savep:"+a.place,{v:S.saveP&&S.saveP[a.place]?"Saved":"Save place",noch:1}):""}${cell("Chat","arch:"+i,{v:"Read only"})}</div>`)},
+  <div class="grp">${pub?cell(a.place,"savep:"+a.place,{v:S.saveP&&S.saveP[a.place]?"Saved":"Save place",noch:1}):""}${cell("Chat","arch:"+i,{v:"Read only"})}</div>`)},
  archived(){return sub("Archived",`${ARCH.map((a,i)=>`<button class="row" data-a="arch:${i}">${bunchSq(a.ppl.slice(0,3))}<span class="tx"><b>${a.t}</b><small>Ended ${a.d}</small></span>${I.chr}</button>`).join("")}<p class="foot" style="margin:12px 0 0">Plan chats move here the day after the plan.</p>`)},
  me(){const m=S.me,ints=INTO.filter(x=>S.set.into[x]),hosting=Object.entries(PL).filter(([k,p])=>p.mine&&!S.off[k]),wants=PLACES.filter(pl=>S.want&&S.want[pl.n]),hosted=5;
   return `<div class="view"><div class="nav" style="position:absolute;left:0;right:0;top:0;z-index:5;background:transparent"><div class="side"><button class="circ" style="background:rgba(255,255,255,.7)" data-a="back" aria-label="Back">${I.back}</button></div><h1></h1><div class="side r"><button class="circ" style="background:rgba(255,255,255,.7)" data-a="apg:acct" aria-label="Settings">${I.gear}</button></div></div>
@@ -2442,7 +2465,7 @@ Object.assign(SCR,{
   <p class="foot" style="margin:24px 0 0;text-align:center">Your numbers, notes and lists are never shown to friends.</p>`},
  lists(){const fl=friendsList(),ed=!!S.lEdit;return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1></h1><div class="side r"><button class="navtx" data-a="ledit">${ed?"Done":"Edit"}</button></div></div><div class="scroll set">
   <b class="h1" style="display:block;font-size:30px">Lists</b><p class="small" style="margin-top:4px">Only you see these. People don’t know which lists they’re in.</p>
-  <div class="grp" style="margin-top:16px">${S.groups.map(g=>{const mm=g.m.filter(k=>fl.includes(k));const body=`<span class="ct"><span class="lnm">${esc(g.n)}${g.fixed?`<span class="lk" aria-label="Can’t be deleted"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`:""}</span><small>${mm.length?mm.slice(0,3).map(k=>P[k].n).join(", ")+" · "+mm.length:"No one yet"}</small></span>`;
+  <div class="grp">${S.groups.map(g=>{const mm=g.m.filter(k=>fl.includes(k));const body=`<span class="ct"><span class="lnm">${esc(g.n)}${g.fixed?`<span class="lk" aria-label="Can’t be deleted"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`:""}</span><small>${mm.length?mm.slice(0,3).map(k=>P[k].n).join(", ")+" · "+mm.length:"No one yet"}</small></span>`;
    return ed?`<div class="cell">${g.fixed?`<span class="lmin off" aria-hidden="true"></span>`:`<button class="lmin" data-a="lsdel:${g.id}" aria-label="Delete ${esc(g.n)}">–</button>`}<span style="width:12px"></span>${body}</div>`:`<button class="cell" data-a="apg:grp:${g.id}">${body}<span class="v">${I.chr}</span></button>`}).join("")}
   ${ed?`<button class="cell lnew" data-a="sheet:newgrp"><span class="ladd1">${I.plus}</span><span class="ct" style="color:var(--accent);font-weight:600">New list</span></button>`:""}</div>
   <p class="foot" style="margin:8px 0 0">Close friends is always first and can’t be deleted. It’s who sees you’re free by default.</p></div></div>`},
@@ -2455,8 +2478,8 @@ Object.assign(SCR,{
   <label class="srch" style="margin-top:12px">${I.search}<input id="lsearch" placeholder="Add people" aria-label="Add people to ${esc(G.n)}" autocomplete="off" oninput="const q=this.value.trim().toLowerCase();const box=document.querySelector('.ladd');box.style.display=q?'':'none';box.querySelectorAll('.cell').forEach(c=>c.style.display=c.dataset.n.includes(q)?'':'none')"></label>
   <div class="grp ladd" style="margin-top:8px;display:none">${out.map(k=>`<button class="cell" data-n="${P[k].n.toLowerCase()}" data-a="ingrp:${G.id}:${k}"><span style="display:flex;align-items:center;gap:12px;flex:1">${fc([k],32)}<span class="ct">${P[k].n}</span></span><span class="ladd1">${I.plus}</span></button>`).join("")}</div>
   <div class="lab">${G.m.length} ${G.m.length===1?"person":"people"}</div>
-  ${G.m.length?`<div class="grp">${G.m.map(k=>`<div class="cell"><button class="lmin" data-a="ingrp:${G.id}:${k}" aria-label="Remove ${P[k].n}">–</button><span style="display:flex;align-items:center;gap:12px;flex:1;margin-left:12px">${fc([k],32)}<span class="ct">${P[k].n}</span></span></div>`).join("")}</div>`:`<p class="small" style="padding:8px 0">No one here yet. Search above to add people.</p>`}
-  ${G.fixed?"":`<div class="grp" style="margin-top:32px">${cell("Delete list","grpdel:"+G.id,{red:1,noch:1})}</div><p class="foot" style="margin:6px 0 0">No one is told.</p>`}</div></div>`},
+  ${G.m.length?`<div class="grp">${G.m.map(k=>`<div class="cell"><button class="lmin" data-a="ingrp:${G.id}:${k}" aria-label="Remove ${P[k].n}">–</button><span style="display:flex;align-items:center;gap:12px;flex:1;margin-left:12px">${fc([k],32)}<span class="ct">${P[k].n}</span></span></div>`).join("")}</div>`:`<p class="small et">No one here yet. Search above to add people.</p>`}
+  ${G.fixed?"":`<div class="grp">${cell("Delete list","grpdel:"+G.id,{red:1,noch:1})}</div><p class="foot" style="margin:6px 0 0">No one is told.</p>`}</div></div>`},
  metlist(){const L=[];ARCH.forEach((a,i)=>(a.newp||[]).forEach(k=>{if(!L.find(x=>x.k===k))L.push({k,a,i})}));return sub("Met at plans",L.length?L.map(({k,a,i})=>`<button class="row" data-a="person:${k}">${fc([k],44)}<span class="tx"><b>${P[k].n}</b><small>${a.t} · ${a.d}</small></span>${I.chr}</button>`).join("")+`<p class="foot" style="margin:12px 0 0">People you met for the first time at a plan.</p>`:`<div class="empty2">${illoSpot("empty-people")}<b>No one yet</b><span class="small">Join a plan and meet someone new.</span><button class="btn sm" data-a="tab:map">Find a plan</button></div>`)},
  wantlist(){const L=PLACES.filter(p=>S.want&&S.want[p.n]);return sub("Want to go",L.length?L.map(p=>`<button class="row" data-a="wantopen:${p.n}"><span class="pic2">${catIcon(p.k)}</span><span class="tx"><b>${p.n}</b><small>${p.k} · ${p.mi}${(p.wf||[]).length?" · "+wantTx(p):""}</small></span>${I.chr}</button>`).join("")+`<p class="foot" style="margin:12px 0 0">Friends can see where you want to go.</p>`:`<div class="empty2"><b>Nowhere yet</b><span class="small">Tap Want to go on a spot and it shows up here.</span><button class="btn sm" data-a="wantspots">Find a spot</button></div>`)},
  berry(){const m=S.bt||(S.bt=Object.assign({},S.me)),tab=S.btab||"shape";
@@ -2472,7 +2495,7 @@ Object.assign(SCR,{
   let body="";
   if(tab==="shape")body=`<div class="bgrid4">${Object.keys(BSHAPE).map(k=>tile("shape",k,BSHAPE[k][0])).join("")}</div>`;
   if(tab==="col"){const vb=VB_NAME[m.shape]||"blueberry",dot=(key,val,lab,fill,inner)=>{const on=key==="col"?(!m.skin&&(m.col||0)===val):m.skin===val,lk=key==="skin"&&!S.prem;return `<button class="bdot ${on?"on":""}" data-a="bset:${key}:${val}" aria-label="${lab}${lk?", Premium":""}" aria-pressed="${on}"><span class="c" style="background:${fill}">${inner||""}</span>${lk?`<em class="lk">Premium</em>`:""}<small>${lab}</small></button>`};
-   body=`<div class="lab" style="margin:4px 0 10px">${BSHAPE[m.shape][0]} shades</div><div class="bdots">${BCOLN.map((n,i)=>dot("col",i,n,i?vToneOf(vb,i-1).b:BASEC[vb][0])).join("")}${BSKIN.map(([k,n])=>dot("skin",k,n,"#fff",`<span class="bvec bsw">${[window.HB_PARTS.L[vb+".body"],window.HB_PARTS.X[vb+"/skin_"+k]].map(l=>`<img src="${vurl(l)}" alt="">`).join("")}</span>`)).join("")}</div>`}
+   body=`<div class="lab">${BSHAPE[m.shape][0]} shades</div><div class="bdots">${BCOLN.map((n,i)=>dot("col",i,n,i?vToneOf(vb,i-1).b:BASEC[vb][0])).join("")}${BSKIN.map(([k,n])=>dot("skin",k,n,"#fff",`<span class="bvec bsw">${[window.HB_PARTS.L[vb+".body"],window.HB_PARTS.X[vb+"/skin_"+k]].map(l=>`<img src="${vurl(l)}" alt="">`).join("")}</span>`)).join("")}</div>`}
   if(tab==="face")body=`<div class="bgrid4">${BEYE.map(([k,n])=>tile("eyes",k,n)).join("")}</div>`;
   if(tab==="mouth")body=`<div class="bgrid4">${BMOUTHV.map(([k,n])=>tile("mouth",k,n)).join("")}</div>`;
   if(tab==="top")body=`<div class="bgrid4">${BTOP.map((x,i)=>tile("top",i,x[0])).sort((a,b)=>a.includes("Premium\"")-b.includes("Premium\"")).join("")}</div>`;
@@ -2488,26 +2511,26 @@ Object.assign(SCR,{
  ainv(){const inv=invList(),g=k=>{const p=PL[k];return p.day===0?"Tonight":p.day<7?"This week":"Later"};
   const icard=k=>{const p=PL[k];return `<div class="icard ic2"><button class="ib" data-a="plan:${k}"><span class="iav">${P[p.host].i}</span><span class="tx"><b>${p.t}</b><small>${P[p.host].n} · ${p.day?dShort(p.day):"Tonight"} ${hm(p.s)} · ${miOf(p)}</small></span></button><div class="ia2"><button class="btn sm" data-a="take:${k}">Join</button><button class="btn s sm" data-a="invno:${k}">Not this time</button></div></div>`};
   const order=inv.slice().sort((a,b)=>PL[a].day-PL[b].day||PL[a].s-PL[b].s);
-  return sub("Invites",["Tonight","This week","Later"].filter(x=>order.some(k=>g(k)===x)).map(x=>`<div class="lab">${x}</div>`+order.filter(k=>g(k)===x).map(icard).join("")).join("")||`<p class="small" style="padding:16px 0">No invites right now.</p>`)},
+  return sub("Invites",["Tonight","This week","Later"].filter(x=>order.some(k=>g(k)===x)).map(x=>`<div class="lab">${x}</div>`+order.filter(k=>g(k)===x).map(icard).join("")).join("")||`<p class="small et">No invites right now.</p>`)},
  acct(){return sub("Settings",`
-  <div class="grp" style="margin-top:8px">${cell("Hourberry Premium","apg:aprem",{v:S.prem?"Active":""})}</div>
+  <div class="grp">${cell("Hourberry Premium","apg:aprem",{v:S.prem?"Active":""})}</div>
   <div class="lab">Privacy</div><div class="grp">${cell("Who sees you","apg:awho",{v:whoTx()})}${cell("Blocked and muted","apg:ablock",{v:Object.keys(S.rel||{}).length||""})}</div>
   <div class="lab">Preferences</div><div class="grp">${cell("Notifications","apg:anotif")}${cell("Appearance","sheet:appear",{v:S.set.appear})}</div>
   <div class="lab">Account</div><div class="grp">${cell("Phone and email","apg:amanage",{v:S.set.email===false?"Add email":"Verified"})}${cell("Download my data","dldata",{noch:1})}</div>
   <div class="lab">Support</div><div class="grp">${cell("Help center","ext:Help center")}${cell("Report a problem","ext:Report a problem")}${cell("Rate Hourberry","ext:App Store")}${cell("Terms of Use","ext:Terms of Use")}${cell("Privacy Policy","ext:Privacy Policy")}</div>
-  <div class="grp" style="margin-top:32px">${cell("Log out","logout",{noch:1})}${cell("Delete account","delacct",{red:1,noch:1})}</div>
+  <div class="grp">${cell("Log out","logout",{noch:1})}${cell("Delete account","delacct",{red:1,noch:1})}</div>
   <p class="foot" style="text-align:center;margin:24px 0 0">Hourberry 1.0 (1)</p><p style="text-align:center;margin-top:16px"><button class="small" style="text-decoration:underline;color:var(--mute)" data-a="obstart">Prototype · sign up as a new user</button></p>`)},
  aprof(){const bio=S.me.bio,pr=S.me.pron;
   return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1>Edit profile</h1><div class="side r"></div></div>
   <div class="scroll set"><div class="ahead"><button class="pav" data-a="apg:berry" aria-label="${S.me.made?"Edit your berry":"Make your berry"}">${berryAv(96)}<span class="edb">${I.pen}</span></button><button class="btn t" style="height:auto;font-size:15px;width:auto" data-a="apg:berry">${S.me.made?"Edit your berry":"Make your berry"}</button></div>
-  <div class="grp" style="margin-top:24px">${cell("Name","apg:pf:name",{v:esc(ME.name)})}${cell("Username","apg:pf:user",{v:"@"+esc(ME.user)})}${cell("Bio","apg:pf:bio",{v:bio?esc(bio.length>22?bio.slice(0,22)+"…":bio):"Add"})}${cell("Pronouns","apg:pf:pron",{v:pr?esc(pr):"Add"})}<div class="cell" style="cursor:default"><span>Birthday</span><span class="v"><em class="hid">Hidden</em>${ME.bday?new Date(ME.bday+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"Mar 4, 2001"}</span></div></div>
+  <div class="grp">${cell("Name","apg:pf:name",{v:esc(ME.name)})}${cell("Username","apg:pf:user",{v:"@"+esc(ME.user)})}${cell("Bio","apg:pf:bio",{v:bio?esc(bio.length>22?bio.slice(0,22)+"…":bio):"Add"})}${cell("Pronouns","apg:pf:pron",{v:pr?esc(pr):"Add"})}<div class="cell" style="cursor:default"><span>Birthday</span><span class="v"><em class="hid">Hidden</em>${ME.bday?new Date(ME.bday+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"Mar 4, 2001"}</span></div></div>
   
   ${(()=>{const on=Object.keys(S.set.into).filter(k=>S.set.into[k]),shown=[...new Set([...on,...INTO])];return `<div class="lab" style="display:flex;justify-content:space-between"><span>What you’re into</span><span style="text-transform:none;letter-spacing:0">${on.length}/${INTO_MAX}</span></div><div class="crow" style="flex-wrap:wrap">${shown.map(intoChip).join("")}<button class="fchip ichip more" data-a="sheet:into">${I.plus}More</button></div><p class="foot" style="margin:6px 0 0">Saves as you tap. Used to pick plans for you in Discover.</p>`})()}
   <div class="lab" style="display:flex;justify-content:space-between;align-items:center"><span>My badges · up to 3</span><button data-a="badgeedit" style="font-size:15px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0">Edit</button></div>${badgeWall("edit")}</div></div>`},
  badges(){const d=S.bDraft||[],full=d.length>=3;
   const prev=`<div class="stats bw" style="margin-top:4px">${[0,1,2].map(i=>{const k=d[i];if(!k)return `<div class="bslot"><small>Empty</small></div>`;return `<div class="bprev2">${bInner(k)}</div>`}).join("")}</div>`;
   const grid=`<div class="bpick">${Object.entries(BADGES).map(([k,B])=>{const n=d.indexOf(k)+1,ok=B[2]();return ok?`<button class="${n?"on":""} ${!n&&full?"dim":""}" data-a="bpick:${k}" aria-pressed="${!!n}">${bInner(k)}${n?`<i>${n}</i>`:""}</button>`:`<div class="lock"><small class="bl">${B[0]}</small><span>${BLOCK[k]}</span></div>`}).join("")}</div>`;
-  return sub("Profile badges",`<div class="lab" style="margin-top:4px">On your profile</div>${prev}<div class="lab" style="display:flex;justify-content:space-between"><span>Pick up to 3</span><span style="text-transform:none;letter-spacing:0">${d.length}/3</span></div>${grid}<p class="foot" style="margin:10px 0 0">Based on your plans. Updates on its own.</p>`,`<button class="navt b" data-a="bsave">Save</button>`)},
+  return sub("Profile badges",`<div class="lab">On your profile</div>${prev}<div class="lab" style="display:flex;justify-content:space-between"><span>Pick up to 3</span><span style="text-transform:none;letter-spacing:0">${d.length}/3</span></div>${grid}<p class="foot" style="margin:10px 0 0">Based on your plans. Updates on its own.</p>`,`<button class="navt b" data-a="bsave">Save</button>`)},
  pf({i}){const F={name:["Name",ME.name,"Your first name is enough. Friends see it everywhere."],user:["Username",ME.user,""],bio:["Bio",S.me.bio,"One line about you, like “always down for tacos”."],pron:["Pronouns",S.me.pron,"Optional. Shows next to your name on your profile."],ask:["Currently obsessed with",S.me.ask,"One thing friends can bring up with you. Shows as a badge if you pick it."]}[i];if(!F)return sub("Edit","");
   const until=i==="user"&&S.userAt&&Date.now()-S.userAt<30*864e5;
   const field=i==="user"?`<label class="tin obat" style="margin-top:8px;font-size:17px;height:52px"><span>@</span><input id="puser" value="${esc(F[1])}" maxlength="20" autocapitalize="off" autocomplete="username" spellcheck="false" ${until?"disabled":""}></label><p class="foot" id="puserok" style="margin:6px 0 0">Letters, numbers, . and _</p>
@@ -2520,14 +2543,14 @@ Object.assign(SCR,{
   const box=on=>`<span class="wbx ${on?"on":""}">${on?I.check:""}</span>`;
   const allG=S.groups.length;
   return sub("Who sees you",`<label class="srch" style="margin-top:4px">${I.search}<input id="whoq2" value="${esc(S.whoQ2||"")}" placeholder="Add someone" aria-label="Add someone"></label>
-  ${q?`<div class="grp" style="margin-top:8px">${res.map(k=>`<div class="cell wres"><span class="bb sm">${P[k].i}</span><span class="ct">${P[k].n}</span>${inSet.has(k)?`<span class="small">Already sees you</span>`:`<button class="btn s sm" data-a="whoadd:${k}">Add</button>`}</div>`).join("")||`<p class="small" style="padding:14px 16px;margin:0">No friend by that name</p>`}</div>`:`
-  <div class="grp" style="margin-top:8px"><button class="cell" data-a="whoall"><span class="ct">All friends<small>${fl.length} people</small></span>${box(all)}<span class="chev"></span></button>${S.groups.map(g=>{const mm=g.m.filter(k=>fl.includes(k));return `<div class="cell wcell"><button class="wsel" data-a="whog:${g.id}"><span class="ct">${esc(g.n)}<small>${nm(mm)}</small></span>${box(all||G[g.id])}</button><button class="wgo" data-a="apg:grp:${g.id}" aria-label="Edit ${esc(g.n)}">${I.chr}</button></div>`}).join("")}${all?"":Object.keys(Pp).filter(k=>Pp[k]&&fl.includes(k)).map(k=>`<div class="cell wcell"><button class="wsel" data-a="whop:${k}"><span class="bb sm">${P[k].i}</span><span class="ct">${P[k].n}</span>${box(1)}</button><span class="wgo"></span></div>`).join("")}<button class="cell wnew" data-a="sheet:newgrp">${I.plus}<span class="ct">New list</span></button></div>
-  <div class="grp" style="margin-top:24px">${cell("Hidden from","whohide",{v:h.length?h.map(k=>P[k].n).join(", "):"No one"})}</div>
+  ${q?`<div class="grp">${res.map(k=>`<div class="cell wres"><span class="bb sm">${P[k].i}</span><span class="ct">${P[k].n}</span>${inSet.has(k)?`<span class="small">Already sees you</span>`:`<button class="btn s sm" data-a="whoadd:${k}">Add</button>`}</div>`).join("")||`<p class="small" style="padding:14px 16px;margin:0">No friend by that name</p>`}</div>`:`
+  <div class="grp"><button class="cell" data-a="whoall"><span class="ct">All friends<small>${fl.length} people</small></span>${box(all)}<span class="chev"></span></button>${S.groups.map(g=>{const mm=g.m.filter(k=>fl.includes(k));return `<div class="cell wcell"><button class="wsel" data-a="whog:${g.id}"><span class="ct">${esc(g.n)}<small>${nm(mm)}</small></span>${box(all||G[g.id])}</button><button class="wgo" data-a="apg:grp:${g.id}" aria-label="Edit ${esc(g.n)}">${I.chr}</button></div>`}).join("")}${all?"":Object.keys(Pp).filter(k=>Pp[k]&&fl.includes(k)).map(k=>`<div class="cell wcell"><button class="wsel" data-a="whop:${k}"><span class="bb sm">${P[k].i}</span><span class="ct">${P[k].n}</span>${box(1)}</button><span class="wgo"></span></div>`).join("")}<button class="cell wnew" data-a="sheet:newgrp">${I.plus}<span class="ct">New list</span></button></div>
+  <div class="grp">${cell("Hidden from","whohide",{v:h.length?h.map(k=>P[k].n).join(", "):"No one"})}</div>
   <p class="foot" style="margin:8px 0 0">${n} ${n===1?"person":"people"} will see you’re free.</p>`}`)},
  awhopick(){const d=S.whoDraft||{},fl=friendsList(),q=(S.whoQ||"").toLowerCase(),hide=S.whoDraftMode==="hide",n=Object.keys(d).filter(k=>d[k]).length;
   const list=fl.filter(k=>!q||P[k].n.toLowerCase().includes(q)).sort((a,b)=>P[a].n.localeCompare(P[b].n));
   const gn=a=>a.length?(a.length>3?a.slice(0,3).map(k=>P[k].n).join(", ")+" +"+(a.length-3):a.map(k=>P[k].n).join(", ")):"No one yet";
-  const chips=hide||q?"":`<div class="lab">Lists</div><div class="grp" style="margin-top:6px">${S.groups.map(g=>{const mm=g.m.filter(k=>fl.includes(k)),all=mm.length&&mm.every(k=>d[k]);return `<div class="cell wcell"><button class="wsel" data-a="whogrp:${g.id}"><span class="ct">${esc(g.n)}<small>${gn(mm)}</small></span><span class="wrd ${all?"on":""}"></span></button><button class="wgo" data-a="apg:grp:${g.id}" aria-label="Edit ${esc(g.n)}">${I.chr}</button></div>`}).join("")}<button class="cell wnew" data-a="sheet:newgrp">${I.plus}<span class="ct">New list</span></button></div><div class="lab">Friends</div>`;
+  const chips=hide||q?"":`<div class="lab">Lists</div><div class="grp">${S.groups.map(g=>{const mm=g.m.filter(k=>fl.includes(k)),all=mm.length&&mm.every(k=>d[k]);return `<div class="cell wcell"><button class="wsel" data-a="whogrp:${g.id}"><span class="ct">${esc(g.n)}<small>${gn(mm)}</small></span><span class="wrd ${all?"on":""}"></span></button><button class="wgo" data-a="apg:grp:${g.id}" aria-label="Edit ${esc(g.n)}">${I.chr}</button></div>`}).join("")}<button class="cell wnew" data-a="sheet:newgrp">${I.plus}<span class="ct">New list</span></button></div><div class="lab">Friends</div>`;
   return sub(hide?"Hidden from":"Only these people",`<label class="srch" style="margin-top:4px">${I.search}<input id="whoq" value="${S.whoQ||""}" placeholder="Search friends" aria-label="Search friends"></label>${chips}
   <div class="grp" style="${chips?"margin-top:6px":""}">${list.map(k=>`<button class="cell" data-a="whotog:${k}"><span class="bb sm">${P[k].i}</span><span class="ct">${P[k].n}</span><span class="wrd ${d[k]?"on":""}"></span></button>`).join("")||`<p class="small" style="padding:14px 16px;margin:0">No one by that name</p>`}</div>
   <p class="foot" style="margin:8px 0 0">${hide?(n?n+" won’t see you’re free, and won’t know.":"Everyone you picked above can see you."):n+" selected"}</p>`,`<button class="navt b" data-a="whodone" ${!hide&&!n?"disabled":""}>Done</button>`)},
@@ -2537,14 +2560,14 @@ Object.assign(SCR,{
  amanage(){return sub("Phone and email",`<div class="grp">${cell("Phone",'ext:Change phone',{v:ME.phone})}${cell("Email",S.set.email===false?"addemail":"ext:Change email",{v:S.set.email===false?"Add":ME.email})}${cell("Sign in with Apple","applelink",{v:S.set.apple?"On":"Off"})}</div><p class="foot" style="margin:6px 0 0">Your phone number is required. Email helps you get back in if you lose your phone. Friends can’t see either.</p>
 `)},
  aprem(){return sub("",`<div class="ahead" style="margin-top:8px">${premHug()}<b style="font-size:26px">Hourberry Premium</b></div>
-  <div class="grp" style="margin-top:24px"><div class="cell"><span class="ct">6 picks a day<small>Instead of 3 in Discover</small></span></div><div class="cell"><span class="ct">Rare looks for your berry<small>Top hats, rare colors and seasonal extras. Friends see them everywhere.</small></span></div><div class="cell"><span class="ct">A star on your berry<small>Optional. Turn it off anytime.</small></span></div></div>
-  ${S.prem?"":`<p style="text-align:center;font-size:22px;font-weight:700;margin-top:24px">$2.99 a month</p>`}<button class="btn" style="margin-top:${S.prem?24:10}px" data-a="getprem">${S.prem?"You’re on Premium":"Get Premium"}</button>
-  ${S.prem?`<div class="grp" style="margin-top:16px">${tcell("Show my badge","badge","A star on your berry")}</div>`:""}<p class="foot" style="text-align:center;margin:10px 0 0">Renews monthly. Cancel anytime in Settings.</p>
+  <div class="grp"><div class="cell"><span class="ct">6 picks a day<small>Instead of 3 in Discover</small></span></div><div class="cell"><span class="ct">Rare looks for your berry<small>Top hats, rare colors and seasonal extras. Friends see them everywhere.</small></span></div><div class="cell"><span class="ct">A star on your berry<small>Optional. Turn it off anytime.</small></span></div></div>
+  ${S.prem?"":`<p style="text-align:center;font-size:22px;font-weight:700;margin-top:24px">$2.99 a month</p>`}<button class="btn" style="margin-top:${S.prem?24:8}px" data-a="getprem">${S.prem?"You’re on Premium":"Get Premium"}</button>
+  ${S.prem?`<div class="grp">${tcell("Show my badge","badge","A star on your berry")}</div>`:""}<p class="foot" style="text-align:center;margin:10px 0 0">Renews monthly. Cancel anytime in Settings.</p>
   <div class="links"><button data-a="restore">Restore purchases</button><button data-a="ext:Terms of Use">Terms</button><button data-a="ext:Privacy Policy">Privacy</button></div>`)}
 });
 const msgH=dm=>([w,t])=>w==="nudge"?nudgeH(t):w==="sys"?`<div class="sys">${esc(t)}</div>`:`<div class="msg ${w==="mia"?"me":""}">${w==="mia"||dm?"":`<button class="mav" data-a="person:${w}" aria-label="${P[w].n}’s profile">${fc([w],30)}</button>`}<div class="bb" ${w==="mia"?"":`data-a="sheet:msgmenu:${w}" role="button"`}>${w==="mia"||dm?"":`<small>${P[w].n}</small>`}${esc(t)}</div></div>`;
 Object.assign(SH,{
- into(){const on=Object.keys(S.set.into).filter(k=>S.set.into[k]).length;return `<div class="grab"><i></i></div><div class="scroll"><h2>What you’re into</h2><p class="small" style="margin-top:4px">${on}/${INTO_MAX} picked · saves as you tap</p><input class="tin" placeholder="Search" aria-label="Search interests" oninput="const q=this.value.trim().toLowerCase();document.querySelectorAll('.ixall .ichip').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none');document.querySelectorAll('.ixall .ixsec').forEach(g=>g.style.display=[...g.querySelectorAll('.ichip')].some(b=>b.style.display!=='none')?'':'none');const sg=document.querySelector('.ixsug'),v=this.value.trim(),none=v&&![...document.querySelectorAll('.ixall .ichip')].some(b=>b.style.display!=='none');sg.style.display=none?'':'none';sg.querySelector('b').textContent='“'+v+'”';sg.querySelector('button').dataset.a='intosug:'+v"><div class="ixsug" style="display:none;text-align:center;padding:28px 0 4px"><p class="small">No match for <b></b></p><button class="btn s" data-a="intosug:" style="margin:12px auto 0">Suggest it</button></div><div class="ixall">${INTO_ALL.map(([h,xs])=>`<div class="ixsec"><div class="lab" style="margin:18px 0 8px">${h}</div><div class="crow" style="flex-wrap:wrap">${xs.map(intoChip).join("")}</div></div>`).join("")}</div><button class="btn" data-a="close" style="margin-top:24px">Done</button></div>`},
+ into(){const on=Object.keys(S.set.into).filter(k=>S.set.into[k]).length;return `<div class="grab"><i></i></div><div class="scroll"><h2>What you’re into</h2><p class="small" style="margin-top:4px">${on}/${INTO_MAX} picked · saves as you tap</p><input class="tin" placeholder="Search" aria-label="Search interests" oninput="const q=this.value.trim().toLowerCase();document.querySelectorAll('.ixall .ichip').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'':'none');document.querySelectorAll('.ixall .ixsec').forEach(g=>g.style.display=[...g.querySelectorAll('.ichip')].some(b=>b.style.display!=='none')?'':'none');const sg=document.querySelector('.ixsug'),v=this.value.trim(),none=v&&![...document.querySelectorAll('.ixall .ichip')].some(b=>b.style.display!=='none');sg.style.display=none?'':'none';sg.querySelector('b').textContent='“'+v+'”';sg.querySelector('button').dataset.a='intosug:'+v"><div class="ixsug" style="display:none;text-align:center;padding:28px 0 4px"><p class="small">No match for <b></b></p><button class="btn s" data-a="intosug:" style="margin:12px auto 0">Suggest it</button></div><div class="ixall">${INTO_ALL.map(([h,xs])=>`<div class="ixsec"><div class="lab">${h}</div><div class="crow" style="flex-wrap:wrap">${xs.map(intoChip).join("")}</div></div>`).join("")}</div><button class="btn" data-a="close" style="margin-top:24px">Done</button></div>`},
   who({k}){const a=ARCH[+k],nw=a.newp||[],ppl=nw.concat(a.ppl.filter(x=>!nw.includes(x))),F=friendsList();let coach=false;
   return `<div class="grab"><i></i></div><div class="scroll"><h2>Who was there</h2><p class="small" style="margin:2px 0 8px">${a.t} · ${a.date}</p>${ppl.map(id=>{const isF=F.includes(id),b=sprBtn(id),c=b&&!coach&&!S.sprSeen;if(c)coach=true;
    return `<div class="row whor"><button data-a="person:${id}">${fc([id],44)}</button><button class="tx" data-a="person:${id}"><b>${P[id].n}</b><small>${nw.includes(id)?"New":"Friend"}</small></button>${!isF?`<button class="btn sm" data-a="addp:${id}">Add</button>`:""}${b?`<span class="sprw">${b}${c?sprCoach():""}</span>`:`<span class="sprw"></span>`}</div>`}).join("")}</div>`},
@@ -2558,9 +2581,9 @@ Object.assign(SH,{
   <div class="nglist"><div class="lab nglab">Suggested</div><div class="grp">${sug.map(row).join("")}</div><div class="lab nglab">All friends</div><div class="grp">${rest.map(row).join("")}</div></div>
   <button class="btn" id="ngok" style="margin-top:16px" data-a="ngok" ${ng.n.trim()&&ng.m.length?"":"disabled"}>${ng.m.length?`Create list · ${ng.m.length}`:"Create list"}</button></div>`},
  cmenu({k}){const p=PL[k];return `<div class="grab"><i></i></div><div class="scroll"><h2>${p.t}</h2><div class="grp">${cell("See the plan","page:"+k)}${tcell("Mute this chat","cm_"+k)}${p.mine?"":cell("Leave plan","cant:"+k,{red:1,noch:1})}</div></div>`},
- pastmenu({k}){const a=PAST[+k];return `<div class="grab"><i></i></div><div class="scroll"><h2>${a.t}</h2><p class="small" style="margin:2px 0 0">${a.date}</p><div class="grp" style="margin-top:16px">${cell("Hide from my past","pasthide:"+k,{red:1,noch:1})}</div><p class="foot" style="margin:6px 0 0">Others who went still see it.</p></div>`},
+ pastmenu({k}){const a=PAST[+k];return `<div class="grab"><i></i></div><div class="scroll"><h2>${a.t}</h2><p class="small" style="margin:2px 0 0">${a.date}</p><div class="grp">${cell("Hide from my past","pasthide:"+k,{red:1,noch:1})}</div><p class="foot" style="margin:6px 0 0">Others who went still see it.</p></div>`},
  msgmenu({k}){return `<div class="grab"><i></i></div><div class="scroll"><h2>Message from ${P[k].n}</h2><div class="grp">${cell("Copy","copymsg",{noch:1})}${cell("Report message","repmsg:"+k,{red:1,noch:1})}</div></div>`},
- appear(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Appearance</h2><div class="grp" style="margin-top:16px">${["System","Light","Dark"].map(x=>`<button class="cell" data-a="appear:${x}"><span class="ct">${x}</span><span class="wrd ${S.set.appear===x?"on":""}"></span></button>`).join("")}</div></div>`},
+ appear(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Appearance</h2><div class="grp">${["System","Light","Dark"].map(x=>`<button class="cell" data-a="appear:${x}"><span class="ct">${x}</span><span class="wrd ${S.set.appear===x?"on":""}"></span></button>`).join("")}</div></div>`},
  berry(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Your berry</h2><div class="bgrid">${VRD.map((r,i)=>`<button class="${S.set.berry===i?"on":""}" data-a="berry:${i}" aria-label="Berry ${i+1}"><span class="myb" style="width:64px;height:64px;font-size:24px;border-radius:${r}">M</span></button>`).join("")}</div><button class="btn" style="margin-top:20px" data-a="close">Done</button></div>`}
 });
 Object.assign(MO,{
