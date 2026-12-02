@@ -336,3 +336,22 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
   - Spots 筛选 chip 前面加 16 的图标：Friends want to go（两个人）、Saved（书签）、Top picks（四角闪光，不用星星）、Food / Coffee / Outdoors（和地图同一套类别图标）。
 - 和 D3 说明故意不一样的地方（按我们的 STYLE-SPEC）：圆角 12（说明是 9 / 10）、标题 12/700（说明 12.5）、左右内边距 8（说明 9）、选中 40 高 + 主色浅底 + 小人跳出（说明是 36 高、变黑）、方块里果子 22（头像档，说明 24 / 28）。
 - STYLE-SPEC「地图 pin 的样子」、RULES §14 同步。
+
+## 2026-12-02 · 插画换成 Figma 矢量
+- 从 Figma design-system 文件「final screens → Illustrations · final」导出 7 张矢量 SVG，放在 `hifi/assets/`：il-looking（地图没 plan）、il-nothing（Plans 空）、il-find（找通讯录里的朋友）、il-hold（晃手机加人）、il-newfriend（加到新朋友）、il-notripe（未满 18）、il-recap（Rooftop recap）。原来同名的 PNG 留着没删。
+- 原型里这 7 处都改用 SVG（放大不糊），其他插画（st-*、run-*）还是 PNG。
+- 地图抽屉“附近没有 plan”（老用户）原来是一张没插画的灰卡，改成和新用户一样的插画空状态（il-looking），文案不变。
+- 自检：7 张在原型里都能显示（地图空、Plans 空、Hold phones、Found Priya、Contacts、Under 18、Recap），没有 404。
+
+## 2026-12-02 · 被取消 / 被移出的弹窗 + 进行中
+- 改之前的版本存在 `hifi/versions/2026-12-02b-before-called-off-live.html`。
+- 被房主取消：参加的人正开着 plan 页时弹窗（用原型现有的弹窗样式，灰色遮罩）："Jess called off Tacos at Leo’s"，下面灰字是房主写的话（加引号，不再重复名字；没写不放），按钮 OK。点 OK 回到 Plans，这一行半透明，副标题 "Jess called it off"，点它再看一次弹窗。
+- 被房主移出：同一种弹窗 "You’re no longer in Tacos at Leo’s" / "It’s off your plans now." + OK，点了回到 Plans，这一行消失。
+- 进行中（今天、已开始、没结束）：
+  - 卡片头图：房主一个人跑 → 在场的人站一排（最多 4 颗，带脚的果子），"Happening now"，下面 "Noor, Jess + 6 are in"。
+  - 按钮 Join → "Join now"。
+  - 地图 pin 的快开始胶囊一直显示到结束，开始后写 "Now"。
+  - Home 列表右边的时间换成主色 "Now"。
+- 测试入口：`jump('calledoff')`、`jump('removed')`、`jump('live')`。
+- RULES §14、STYLE-SPEC「快开始的时间」同步。
+

@@ -104,7 +104,7 @@
 - Figma：design-system 文件 → 页面「HB · Components」→ `Segment`（Style=Page/Map × State）和 `Segmented control`（Style=Page/Map）。颜色、圆角、间距都绑在 Hourberry 变量上。字号暂时 15，等 F5 定。
 
 ### 快开始的时间（12/1）
-- 开始前 30 分钟到开始后 15 分钟：地图 pin 上的时间换成小胶囊，写 “in 20 min” / “Now”。
+- 开始前 30 分钟到结束（12/2 改，原来只到开始后 15 分钟）：地图 pin 上的时间换成小胶囊，写 “in 20 min” / “Now”。进行中的卡片头图、Home 列表的 “Now” 见 RULES §14。
 - 浅紫底 `--accent-soft` + 深紫字，字重 600；选中的 pin（深色底）上改成实心主色白字。
 - 不用颜色单独提醒（原来是 iOS 蓝字）：参考 Luma 的倒计时 + LIVE、直播 app 的实心 LIVE 胶囊——靠“换成倒计时 + 多出一个色块”引起注意。
 
