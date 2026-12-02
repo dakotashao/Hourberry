@@ -300,3 +300,4 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 地图 “有空” 一列：离右边 14 → 16，头像 40 → 44，叠 10 → 12，内边距和间隔改到 4 / 8。弹出菜单阴影和 Free now 面板统一成 shadow.popover；地图分段滑块阴影统一成 shadow.thumb。
 - 规范补了 scrim / veil / popover / shadow.popover 和这一列的尺寸，tokens.ts 同步。
 - 文案：“…can take a seat.” → “…can join.”；“Your friends take a seat right away.” → “Your friends join right away.”（统一用 Join，Dakota 同意）。
+- 提交：2925125
