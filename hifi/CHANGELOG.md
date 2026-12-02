@@ -316,7 +316,7 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 提示文案砍成一行，不写年份：还没到的 “Lunar New Year · Join a plan on Feb 17”，过了的 “Halloween · Missed”。保存确认弹窗同步：标题只写节日名（过了的加 “· Missed”），正文一句。
 - 穿套装时 Color 不再锁（原来照搬队友文件强制默认色）：颜色和 Premium 皮肤都能配套装；RULES §14 同步。
 - 不再锁 Top / Extras 标签（去掉灰色标签和 “Take off the set…” 提示）：穿套装自动脱下原来的 Top / Extras，选回 No set 还原；穿着套装再选 Top / Extras，套装自动脱下。
-- 边界情况整理中（`hifi/EDGE-CASES.md`，Dakota 还在看，先不推）。
+- 新增 `hifi/EDGE-CASES.md`：原型没画的边界情况，每条写怎么显示和文案（12/2 推上去，标了已定 / 原型已做 / 待确认）。
 - 人数改成直接打字（12/2 Dakota 选 B）：点 Make a plan 句子里的数字就能输入，默认 4，2–199，最少 = 你 + 邀请的人，打少了自动改回并 toast。加减抽屉的上限也从 12 改成 199。
 - 满了的 plan 从别人的地图、列表、Discover、搜索里消失（新 `gone()`）；只有已加入、自己发的、被邀请的、已在 waitlist 的人看得到。被邀请的人点 Join waitlist 后按钮变灰色 "On the waitlist"。RULES §4 同步。
 - 穿套装时预览里的果子整体下移、缩到 0.74（有过渡），帽子不再压到 Big / On map 开关，脚也不被底部小提示挡住；5 种果子都看过。
