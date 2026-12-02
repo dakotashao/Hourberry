@@ -49,7 +49,11 @@
 ## 4. 加入
 - ✅ 动词只有一个："Join"。点一次就加入，底部出现 Undo。
 - ✅ 通知授权要等 Undo 消失以后才问，并且点了 Undo 就不问。
-- ✅ 满了显示 "Full · Join waitlist"。
+- ✅ 人数（12/2）：Make a plan 句子里直接打数字（"with 4 people"），默认 4，2–199，最少 = 你 + 你邀请的人。
+- ✅ 满了（12/2）：plan 从别人的地图、列表、Discover 里消失。只有已加入的人、房主自己、房主邀请的人还看得到。
+- ✅ Waitlist 只给房主邀请的人：满了以后被邀请的人看到 "Full · waitlist"，按钮 "Join waitlist" → "On the waitlist"。
+- ✅ 空出位子：不给任何人留位，房主也不挑人。plan 重新出现在地图和推荐里，同时推送给排队的人，谁先点 Join 谁进。
+- ✅ "Held" 只出现在房主自己留座的时候（下面这条），别的地方都不写。
 - ✅ 留座：网页邀请自动留 15 分钟；被邀请的人可以请邀请人帮忙留到开始（"Ask Mia to keep it"）；plan 页显示 "Held · 12 min left"，可以选 Keep till 7 / Release。
 - ⬜ 加入后不要直接进入已经有"你"发过消息的群聊。
 
@@ -165,6 +169,8 @@
 - ✅ 新用户的推荐不能是陌生人，至少是朋友的朋友，并显示关系。
 - ✅ 通知设置：Plans while I’m free（弹窗）、New plans from friends（小圆点，默认关）、Morning recap。
 - ✅ 搜索可以搜区域（Hollywood 等），显示 "5 plans in Hollywood"。
+- ✅ 节日套装（12/1）：一整套造型（帽子 + 手上的东西）。当天参加或发起一个 plan 才能拿到。没拿到的显示原图 + 小锁 + 日期，能试穿，试穿时弹一个小提示说怎么拿；节日过了没拿到的照样显示，小锁 + “Missed”，拿不到了。Thanksgiving 免费，人人都有；不做 Fourth of July。套装和 Top / Extras 互相替换，不锁：穿上套装，原来的 Top 和 Extras 自动脱下（选回 No set 会还原）；穿套装时再选 Top 或 Extras，套装自动脱下。颜色、表情、背景随便选。
+- ✅ 地图标记（12/2，D3）：Plans 和 Spots 同一种标记——左边带小尖角的方块（Plans 放房主果子，Spots 放类别图标），右边一样高的标签只写一行名字；选中才多出第二行（Plans：时间 · 人数；Spots：谁想去）。缩小地图只剩方块。挤在一起的合成叠起来的方块 + 数字，点了放大。你加入的方块一圈主色；时间不合适 / 过去的变淡。
 - ✅ 徽章 “Best time to catch me”（12/1）：有足够的计划数据时，系统先猜一个（比如 “Weekday evenings”，写明依据），点 Looks right 确认；没数据或点 Change 时自己选：Weekdays / Weekends / Pick days（挑具体星期）+ 时段多选（Mornings / Lunch / Afternoons / Evenings / Late）。只有一组，不再“加好几段时间”。
 
 ## 15. Home 抽屉里的 plan 列表（11/4 定）

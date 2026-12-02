@@ -304,3 +304,35 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 
 ## 2026-12-01 · tokens.ts 放进仓库
 - 原来只在交接包里的 tokens.ts 放到 `hifi/tokens.ts`，和 STYLE-SPEC.md 放在一起。以后 Expo 只要拉 GitHub 的 hifi/ 就能拿到原型、规范和 tokens。
+
+## 2026-12-01 · 修 Best time 的 bug + 节日套装
+- 修 bug：Best time 的数据原来存在 `S.bt`，和换装编辑器的草稿同名，先设 Best time 再打开换装会互相覆盖，改成 `S.btm`（这个 bug 在 2925125 里已经推上去了）。
+- 节日套装：队友 berry flow 文件里的套装素材（帽子 + 手上拿的东西，5 种果子各自调好位置）抽成 `hifi/berry-sets.js`，和 `berry-parts.js` 同一个 1024 坐标。
+- 换装编辑器加 “Sets” tab（在 Extras 后面）。穿套装时 Color / Top / Extras 变灰，点了提示 “Take off the set to change this”；眼睛、嘴巴、背景还能换。
+- 现在有：Thanksgiving（免费，人人都有）、Christmas、Valentine’s Day、Lunar New Year、Halloween。不做 Fourth of July。
+- 状态（Dakota 一步步定的）：拿到的排最前；没拿到的保留原图，右上角小锁 + 日期（浅紫标签）；节日过了、当天没参加的照样显示，小锁 + 灰色 “Missed”，排在最后（像游戏里的限定活动，拿不到了）。不用整格变灰。
+- 解释放在试穿的时候：点没拿到的套装就穿上，同时从预览底部弹出一个小提示（玻璃底）；保存时再确认一次，按钮 Save without it / Keep editing。原型里留了 “Demo: I joined one” 演示拿到以后的样子。
+- 换装格子：图和下面的字之间 4 → 8，字不换行、太长省略；“Valentine’s Day” 在格子里显示 “Valentine’s”。
+- 提示文案砍成一行，不写年份：还没到的 “Lunar New Year · Join a plan on Feb 17”，过了的 “Halloween · Missed”。保存确认弹窗同步：标题只写节日名（过了的加 “· Missed”），正文一句。
+- 穿套装时 Color 不再锁（原来照搬队友文件强制默认色）：颜色和 Premium 皮肤都能配套装；RULES §14 同步。
+- 不再锁 Top / Extras 标签（去掉灰色标签和 “Take off the set…” 提示）：穿套装自动脱下原来的 Top / Extras，选回 No set 还原；穿着套装再选 Top / Extras，套装自动脱下。
+- 边界情况整理中（`hifi/EDGE-CASES.md`，Dakota 还在看，先不推）。
+- 人数改成直接打字（12/2 Dakota 选 B）：点 Make a plan 句子里的数字就能输入，默认 4，2–199，最少 = 你 + 邀请的人，打少了自动改回并 toast。加减抽屉的上限也从 12 改成 199。
+- 满了的 plan 从别人的地图、列表、Discover、搜索里消失（新 `gone()`）；只有已加入、自己发的、被邀请的、已在 waitlist 的人看得到。被邀请的人点 Join waitlist 后按钮变灰色 "On the waitlist"。RULES §4 同步。
+- 穿套装时预览里的果子整体下移、缩到 0.74（有过渡），帽子不再压到 Big / On map 开关，脚也不被底部小提示挡住；5 种果子都看过。
+
+## 2026-12-02 · 地图 pin 改成 D3
+- 改之前的版本存在 `hifi/versions/2026-12-02a-before-pin-d3.html`。
+- 地图上的 plan pin 从“一个白胶囊（头像 + 两行字）”改成 D3：方块头像 30（果子 22 + 内边距 4，圆角 12，带小尖角）+ 旁边标题框（高 30，左右 8，圆角 12，12/700 一行），两块间距 4。
+- 平时只显示标题；快开始的在标题后加 “in 20 min” 胶囊；时间 · 人数只在选中时作为第二行出现（11/600）。
+- 缩小地图时只剩方块。你加入的 plan 方块外加 2px 黑框；不合适 / 过去的 60% 透明。
+- 选中：两块变 40 高，主色浅底 `--accent-soft` + 深阴影，小人跳出动效沿用 12/1。
+- Spots 图层也改成 D3（12/2 Dakota 指出漏了）：图标方块 30（图标 16，圆角 12，带小尖角）+ 地点名框（高 30，左右 8，圆角 12，12/700），间距 4；想去的朋友还是方块右上角小角标；选中两块 40 高、主色浅底，第二行写类型 · 谁想去。
+- 对照 D3 说明（hourberry-map-markers-D3.md）补齐：
+  - 聚合点（Plans / Spots 一样）改成叠起来的白方块：后面两块偏移 (6,−6)、(3,−3)，最前面放第一个的果子 / 图标，右上角白色小圆写数字（11/700）。原来的 “4 plans” / “3 spots” 胶囊去掉。
+  - Spots 方块右上角不再挂朋友角标；选中后第二行写想去的朋友（两颗小果子 16 + “Kai, Lena +6 want to go”），没人想去写类型。
+  - 你加入的 plan：方块外一圈主色（原来是黑色）。
+  - 时间不合适 / 过去的：方块 60% 透明，标题变 `--faint`（原来整块变淡）。
+  - Spots 筛选 chip 前面加 16 的图标：Friends want to go（两个人）、Saved（书签）、Top picks（四角闪光，不用星星）、Food / Coffee / Outdoors（和地图同一套类别图标）。
+- 和 D3 说明故意不一样的地方（按我们的 STYLE-SPEC）：圆角 12（说明是 9 / 10）、标题 12/700（说明 12.5）、左右内边距 8（说明 9）、选中 40 高 + 主色浅底 + 小人跳出（说明是 36 高、变黑）、方块里果子 22（头像档，说明 24 / 28）。
+- STYLE-SPEC「地图 pin 的样子」、RULES §14 同步。
