@@ -355,3 +355,14 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 测试入口：`jump('calledoff')`、`jump('removed')`、`jump('live')`。
 - RULES §14、STYLE-SPEC「快开始的时间」同步。
 
+## 2026-12-02 · 房主页 B：Manage 标签（整套流程能点）
+- 改之前的版本存在 `hifi/versions/2026-12-02c-before-host-manage.html`。
+- 房主的 plan 页分段：Details / Chat / Manage（只有房主有 Manage；有人等 Let in 时标签上红色数字）。
+- Details 和参加的人看到的一样：去掉了房主才有的 “Close friends can see it · 2 seats open”、Wants to join、“Tap someone above to remove them”。
+- Manage：时间 / 地点 / 人数 / 谁能看到（点进编辑）→ Wants to join（Let in、×；满了变灰 Full）→ Invited → Waitlist（只在满了时出现，写 “You invited · waiting since 7:02”，下面一句 “When a seat opens, they all get a ping. First to join gets it.”）→ Who’s in（你 · host 在最上；别人右边 × → 原来的 “Remove Noor?” 弹窗）→ Left（只有你看得到）→ Stop new people joining / Who can join → Call it off。
+- 移出一个人后如果有排队的人：toast “Noor removed · Theo and Bea got a ping”。
+- ⋯ 菜单里房主的 Edit plan / Stop / Who can join / Call it off 都搬进 Manage，只留一行 “Manage plan”。
+- 修了一个 bug：发出 plan 后模拟 “Jess joined” 的计时器会重复加人。
+- 测试入口：`jump('host')`（房主页，带演示数据）、`jump('manage')`（直接到 Manage）。
+- RULES §14 同步。
+

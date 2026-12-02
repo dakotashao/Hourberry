@@ -170,6 +170,7 @@
 - ✅ 通知设置：Plans while I’m free（弹窗）、New plans from friends（小圆点，默认关）、Morning recap。
 - ✅ 搜索可以搜区域（Hollywood 等），显示 "5 plans in Hollywood"。
 - ✅ 节日套装（12/1）：一整套造型（帽子 + 手上的东西）。当天参加或发起一个 plan 才能拿到。没拿到的显示原图 + 小锁 + 日期，能试穿，试穿时弹一个小提示说怎么拿；节日过了没拿到的照样显示，小锁 + “Missed”，拿不到了。Thanksgiving 免费，人人都有；不做 Fourth of July。套装和 Top / Extras 互相替换，不锁：穿上套装，原来的 Top 和 Extras 自动脱下（选回 No set 会还原）；穿套装时再选 Top 或 Extras，套装自动脱下。颜色、表情、背景随便选。
+- ✅ 房主页（12/2，B）：房主的 plan 页分段是 Details / Chat / Manage，只有房主有 Manage。Details 和参加的人看到的完全一样（房主相关的提示都移走了）。Manage 从上到下：时间 / 地点 / 人数 / 谁能看到（点一行进编辑，没有单独的 Edit）→ Wants to join（Let in / ×；满了 Let in 变灰 “Full”）→ Invited（还没回的）→ Waitlist（满了才出现：你邀请的人在排队，有人走了大家同时收到推送，先点先进）→ Who’s in（你在最上面；别人右边 × 移出）→ Left（只有房主看得到）→ Stop new people joining / Who can join → Call it off。有人在等 Let in 时，Manage 标签上显示红色数字。⋯ 菜单里房主只剩 “Manage plan” 一行。
 - ✅ 房主取消 / 移出（12/2）：参加的人正开着这个 plan 时，屏幕中间弹窗（灰色遮罩）。取消："Jess called off Tacos at Leo’s" + 房主写的话（灰字，加引号；没写就不放）+ OK；点 OK 回到 Plans，这一行变灰写 "Jess called it off"，留到原定结束时间。移出："You’re no longer in Tacos at Leo’s" / "It’s off your plans now." + OK，不说是谁、为什么，Plans 里这一行直接消失。
 - ✅ 进行中（12/2）：卡片头图从房主一个人换成在场的人站一排（最多 4 颗）+ "Happening now" / "Noor, Jess + 6 are in"；时间行 "Started 12 min ago"；按钮 "Join now"。地图 pin 的浅紫胶囊从开始前 30 分钟一直显示到结束（开始后写 "Now"）。Home 列表右边时间换成主色 "Now"。
 - ✅ 地图标记（12/2，D3）：Plans 和 Spots 同一种标记——左边带小尖角的方块（Plans 放房主果子，Spots 放类别图标），右边一样高的标签只写一行名字；选中才多出第二行（Plans：时间 · 人数；Spots：谁想去）。缩小地图只剩方块。挤在一起的合成叠起来的方块 + 数字，点了放大。你加入的方块一圈主色；时间不合适 / 过去的变淡。
