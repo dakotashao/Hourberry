@@ -197,7 +197,7 @@ p.small.et{margin-top:8px}
 .vcard{position:relative;margin:14px 16px 0;flex:1;background:var(--g1);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
 .vtog{display:flex;background:#fff;border-radius:999px;padding:3px}
 .vtog button{width:34px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#6b6b6b}
-.vtog .on{background:#000;color:#fff}
+.vtog .on{background:var(--accent-tint);color:var(--accent)}
 .vhero{position:relative;flex:1;min-height:250px}
 .bunch{position:absolute;left:50%;top:46px;width:320px;height:230px;transform:translateX(-50%)}
 .vb{position:absolute;display:flex;align-items:center;justify-content:center;background:#d6d6d6;color:#000;font-weight:800;transition:transform .5s cubic-bezier(.3,1.4,.5,1),background .3s}
@@ -216,8 +216,8 @@ p.small.et{margin-top:8px}
 .vmeta span{display:flex;align-items:center;gap:4px}
 .vmeta strong{color:var(--ink)}
 .dots{display:flex;justify-content:center;gap:2px;margin:12px 0}
-.dots button{width:8px;height:8px;padding:5px;box-sizing:content-box;border-radius:10px;background:#cfcfcf;background-clip:content-box}
-.dots .on{width:18px;background-color:#000}
+.dots button{width:8px;height:8px;padding:5px;box-sizing:content-box;border-radius:10px;background:var(--g3);background-clip:content-box}
+.dots .on{width:18px;background-color:var(--accent)}
 .pkact{display:flex;gap:8px;padding:0 16px 34px}
 .pkend{margin:14px 16px 0;flex:1;max-height:520px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px}
 
@@ -535,9 +535,6 @@ p.small.et{margin-top:8px}
 .ck svg{width:14px;height:14px}
 .links{display:flex;justify-content:center;gap:24px;margin-top:24px;font-size:13px;color:var(--mute)}
 .links button{color:var(--mute);text-decoration:underline}
-.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
-.bgrid button{height:96px;border-radius:16px;background:var(--g1);display:grid;place-items:center}
-.bgrid button.on{background:var(--g3)}
 .nav h1 button,.nav h1{display:flex;flex-direction:column;align-items:center;line-height:1.2;min-width:0}
 .nav h1 button{width:100%;font:inherit}
 .nav h1 small{font-size:13px;font-weight:400;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -674,7 +671,7 @@ p.small.et{margin-top:8px}
 .obfoot{padding:16px 24px 40px;display:flex;flex-direction:column;gap:8px}
 .obint{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
 .obint button{height:84px;border-radius:16px;background:var(--g1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
-.obint button.on{background:var(--ink);color:#fff}
+.obint button.on{background:var(--accent-tint);color:var(--accent)}
 .obint svg{width:22px;height:22px}
 .ob .illos{align-self:center}
 .sysal{text-align:center}
@@ -696,10 +693,11 @@ p.small.et{margin-top:8px}
 .pk{background:var(--canvas)!important}
 .pk .vcard{background:#fff}
 .badge{background:var(--red)!important;color:#fff!important}
-.selrow{border-radius:16px;margin:0 0 8px;background:#fff;box-shadow:inset 0 0 0 1px var(--g2)}
-.selrow.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.selrow{border-radius:16px;margin:0 0 8px;background:var(--g1);transition:background .15s}
+.selrow.on{background:var(--accent-tint)}
+.selrow.on .tx b{color:var(--accent)}
 .selrow .ring{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--g3);flex:none;display:grid;place-items:center}
-.selrow.on .ring{background:var(--ink);box-shadow:none;color:#fff}
+.selrow.on .ring{background:var(--accent);box-shadow:none;color:#fff}
 .dcseg{display:flex;margin:16px 0 0}
 .dcseg button{flex:1;font-size:15px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px}
 .dcseg button.on{background:#fff;color:var(--ink)}
@@ -758,7 +756,7 @@ p.small.et{margin-top:8px}
 .aprow b{font-size:16px}
 .aprow button{display:grid;grid-template-columns:22px 1fr;align-items:center;column-gap:8px;text-align:left;font-size:15px;font-weight:600;padding:4px 0}
 .aprow button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--g3)}
-.aprow button.on i{box-shadow:inset 0 0 0 6px var(--ink)}
+.aprow button.on i{box-shadow:inset 0 0 0 6px var(--accent)}
 .aprow em{grid-column:2;font-style:normal;font-size:13px;color:var(--mute);font-weight:400}
 .apsh .btn{margin-top:16px}
 .sysmap{height:110px;margin:0 -16px 0;background:linear-gradient(#fff 0 0) 0 50%/100% 8px no-repeat,linear-gradient(#fff 0 0) 40% 0/8px 100% no-repeat,var(--g2);position:relative}
@@ -830,7 +828,7 @@ p.small.et{margin-top:8px}
 .navt[disabled]{color:var(--g3)}
 .obseg{flex:1;display:flex;gap:4px}
 .obseg i{flex:1;height:5px;border-radius:3px;background:var(--g2);transition:background .25s}
-.obseg i.on{background:var(--ink)}
+.obseg i.on{background:var(--accent)}
 .pav{position:relative;display:block;border-radius:50%}
 .pav .edb{right:-2px;bottom:4px}
 .bempty{background:var(--g1);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);min-height:78px}
@@ -1052,7 +1050,7 @@ img.art{display:block;user-select:none;-webkit-user-drag:none}
 /* selected states → accent (Figma) */
 
 .wrd.on,.wbx.on,.ck.on{background:var(--accent)}
-.cday.on b, .wchips button.on, .seg2 .on, .res .ic.on{background:var(--accent);color:#fff}
+.cday.on b, .wchips button.on, .seg2 .on, .res .ic.on{background:var(--accent-tint);color:var(--accent)}
 .mchips .fchip.on{background:var(--accent-tint);color:var(--accent)}
 .place.sel,.place2.sel .pic{background:var(--accent);color:#fff}
 .you{background:var(--accent);box-shadow:0 0 0 7px rgba(74,63,216,.16),0 0 0 3px #fff inset}
@@ -2380,7 +2378,7 @@ Object.assign(SCR,{
   if(dm)return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Back">${I.back}</button></div><h1><button data-a="person:${dm}">${P[dm].n}${P[dm].free?`<small><span class="dot" style="background:#34c759;display:inline-block;margin-right:4px;vertical-align:middle"></span>${pStatus(dm)}</small>`:""}</button></h1><div class="side r"><button class="circ" data-a="person:${dm}" aria-label="About ${P[dm].n}">${I.more}</button></div></div>
   <div class="scroll" id="cs"><div class="chead">${fc([dm],56)}<b>${P[dm].n}</b><small>${metLine(dm)}</small></div>${ch.map(msgH(true)).join("")}</div>
   ${P[dm].free?`<button class="cnudge" data-a="make:${dm}"><span class="dot" style="background:#34c759"></span><span>${P[dm].n} is ${pStatus(dm).toLowerCase()}</span><b>${I.plus}Make a plan</b></button>`:""}
-  <form class="compose" data-form="send:${key}"><button type="button" class="circ" data-a="make:${dm}" aria-label="Make a plan with ${P[dm].n}">${I.plus}</button><input name="m" placeholder="Message" autocomplete="off"><button class="circ" style="background:var(--ink);color:#fff" aria-label="Send">${I.send}</button></form></div>`;
+  <form class="compose" data-form="send:${key}"><button type="button" class="circ" data-a="make:${dm}" aria-label="Make a plan with ${P[dm].n}">${I.plus}</button><input name="m" placeholder="Message" autocomplete="off"><button class="circ send" aria-label="Send">${I.send}</button></form></div>`;
   const p=PL[k],st=planState(p),lv=p.s-minsOf(p)/60;
   const bar=st==="now"?`<b>Happening now</b><small>Until ${hm(p.e)} · ${p.place}</small>`:st==="later"?`<b>${dWord(p.day)[0].toUpperCase()+dWord(p.day).slice(1)} ${hm(p.s)}</b><small>${p.place}</small>`:`<b>Tonight ${hm(p.s)}</b><small>${p.place} · leave by ${hm(lv)}</small>`;
   const quick=["On my way","Here","10 min late"];
@@ -2388,7 +2386,7 @@ Object.assign(SCR,{
   <div class="cbar"><span class="tx">${bar}</span><button class="btn sm" data-a="dir:${k}">${I.dir}Directions</button></div>
   <div class="scroll" id="cs"><div class="sys">${p.host==="mia"?"You":P[p.host].n} started this plan · chat closes 24 hours after it ends</div>${ch.map(msgH(false)).join("")}</div>
   ${st==="ended"?`<p class="ended">This plan ended. The chat moves to Archived tomorrow.</p>`:`<div class="qk">${quick.map(q=>`<button class="fchip" data-a="quick:${k}:${q}">${q}</button>`).join("")}${p.mine?"":`<button class="fchip" data-a="cant:${k}">Can’t make it</button>`}</div>
-  <form class="compose" data-form="send:${key}"><input name="m" placeholder="Message" autocomplete="off"><button class="circ" style="background:var(--ink);color:#fff" aria-label="Send">${I.send}</button></form>`}</div>`},
+  <form class="compose" data-form="send:${key}"><input name="m" placeholder="Message" autocomplete="off"><button class="circ send" aria-label="Send">${I.send}</button></form>`}</div>`},
  addp(){const q=(S.addq||"").trim().toLowerCase().replace(/^@/,""),F=friendsList();
   const fromPlans=[];[...Object.keys(S.joined).map(k=>({t:PL[k].t,d:"tonight",ppl:PL[k].ppl})),...ARCH.map(a=>({t:a.t,d:a.d,ppl:a.ppl}))].forEach(pl=>pl.ppl.forEach(k=>{if(k!=="mia"&&P[k]&&!fromPlans.find(x=>x.k===k)&&(!F.includes(k)||S.added[k]))fromPlans.push({k,t:pl.t,d:pl.d})}));
   const sug=fromPlans.map(x=>({k:x.k,why:"Met at "+x.t+" · "+x.d,direct:1}));
@@ -2584,7 +2582,6 @@ Object.assign(SH,{
  pastmenu({k}){const a=PAST[+k];return `<div class="grab"><i></i></div><div class="scroll"><h2>${a.t}</h2><p class="small" style="margin:2px 0 0">${a.date}</p><div class="grp">${cell("Hide from my past","pasthide:"+k,{red:1,noch:1})}</div><p class="foot" style="margin:6px 0 0">Others who went still see it.</p></div>`},
  msgmenu({k}){return `<div class="grab"><i></i></div><div class="scroll"><h2>Message from ${P[k].n}</h2><div class="grp">${cell("Copy","copymsg",{noch:1})}${cell("Report message","repmsg:"+k,{red:1,noch:1})}</div></div>`},
  appear(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Appearance</h2><div class="grp">${["System","Light","Dark"].map(x=>`<button class="cell" data-a="appear:${x}"><span class="ct">${x}</span><span class="wrd ${S.set.appear===x?"on":""}"></span></button>`).join("")}</div></div>`},
- berry(){return `<div class="grab"><i></i></div><div class="scroll"><h2>Your berry</h2><div class="bgrid">${VRD.map((r,i)=>`<button class="${S.set.berry===i?"on":""}" data-a="berry:${i}" aria-label="Berry ${i+1}"><span class="myb" style="width:64px;height:64px;font-size:24px;border-radius:${r}">M</span></button>`).join("")}</div><button class="btn" style="margin-top:20px" data-a="close">Done</button></div>`}
 });
 Object.assign(MO,{
  nofriends(){return `${illoSpot("discover-done")}<h3>Add a few friends first</h3><p class="small">Discover picks from plans your friends and their friends start.</p><button class="btn" data-a="mcloseadd">Add people</button><button class="btn t" data-a="mclose">Not now</button>`},
@@ -2652,7 +2649,6 @@ function actX(c,v){
  if(c==="btadd"){BT().push({d:[5],t:"aft"});render();return 1}
  if(c==="btdel"){BT().splice(+v,1);render();return 1}
  if(c==="appear"){S.set.appear=v;S.sheet=null;render();return 1}
- if(c==="berry"){S.set.berry=+v;render();return 1}
  if(c==="petab"){S.pTab=v;render();return 1}
  if(c==="badgeedit"){S.bDraft=(S.badges||[]).filter(k=>k&&BADGES[k]&&BADGES[k][2]());push("badges");return 1}
  if(c==="bpick"){const d=S.bDraft||(S.bDraft=[]),j=d.indexOf(v);if(j>=0)d.splice(j,1);else if(d.length>=3){toast("Remove one first");return 1}else d.push(v);render();return 1}

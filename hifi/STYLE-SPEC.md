@@ -109,6 +109,12 @@
 - 不用黑底（我们其他地方“选中”都不是黑色）。统一用主色浅底 `--accent-soft` + 更深的阴影 + 方块小人跳起来变成主果子（带脚、无影子的 runp 图）。选中 pin 上的“快开始”胶囊用实心主色。
 - 动效：进场约 0.6s（压扁蓄力 → 跳起 → 空中长出脚 → 落地压扁 → 回弹），退场约 0.25s。只在新选中时播一次；减少动态效果时直接切换。
 
+### 选中状态（12/1，Dakota 选 B）
+- 所有“选中”都用浅主色：底 `--accent-tint`，字和图标 `--accent`，不用描边、不用黑色。用在：选项行（Show plans、How far）、兴趣格、筛选 chip、时间 chip、日历选中日、分段 chip、地点图标、换装格子、果子选择格。
+- 选项行右边的勾、单选圆点、复选框是“标记”本身，用实心主色（白勾）。
+- 不算选中、用实心主色的：注册进度条、翻页点的当前点、发送按钮、开关打开。
+- 深色的 toast、引导提示是浮层，不是选中，保持深色。
+
 ## Figma（design-system 文件 → 页面「HB · Components」）
 - 变量（Hourberry 集合）：color/g1 g2 faint red accent-soft accent-press glass；radius/sheet 24、card 16、control 12、pill；space/4…48。每个都写了用在哪、哪天定的。
 - 文字样式：HB/Large title 30、HB/Big 26、HB/Title 22 Bold、HB/Row title 17 Semibold、HB/Button 17 Semibold、HB/Body 16、HB/Control 15 Semibold、HB/Secondary 13、HB/Group label 12、HB/Map label 12 Bold、HB/Caption 11 Semibold（12/1 加）。
