@@ -165,6 +165,7 @@
 - ✅ 新用户的推荐不能是陌生人，至少是朋友的朋友，并显示关系。
 - ✅ 通知设置：Plans while I’m free（弹窗）、New plans from friends（小圆点，默认关）、Morning recap。
 - ✅ 搜索可以搜区域（Hollywood 等），显示 "5 plans in Hollywood"。
+- ✅ 徽章 “Best time to catch me”（12/1）：有足够的计划数据时，系统先猜一个（比如 “Weekday evenings”，写明依据），点 Looks right 确认；没数据或点 Change 时自己选：Weekdays / Weekends / Pick days（挑具体星期）+ 时段多选（Mornings / Lunch / Afternoons / Evenings / Late）。只有一组，不再“加好几段时间”。
 
 ## 15. Home 抽屉里的 plan 列表（11/4 定）
 - ✅ 不按时间筛选（去掉 Now / Tonight / Week），改成按时间分组，一直往下滑：You’re going → Fits your free time（没开 I’m free 时叫 Starting soon）→ Later tonight → This week。

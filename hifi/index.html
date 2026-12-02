@@ -66,7 +66,7 @@ p.small.et{margin-top:8px}
 .scroll>.h1+p.small+*,.scroll>.srch+*,.scroll>.pseg+*,.scroll>.dcseg+*,.scroll>.dcseg+.lab,.scroll>.srch+.lab,.scroll>.pseg+.lab{margin-top:16px!important}
 .small{font-size:13px;color:var(--mute);line-height:1.4}
 .btn{height:52px;border-radius:26px;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
-.btn.sm{font-size:15px;width:auto;padding:0 16px}
+.btn.sm{font-size:15px;width:auto;padding:0 16px;white-space:nowrap}
 .btn.t{height:40px}
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;width:100%}
 .row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -106,9 +106,9 @@ p.small.et{margin-top:8px}
 .free3{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.14);z-index:3}
 .mtop{position:absolute;left:16px;right:16px;top:54px;display:flex;align-items:center;gap:8px;z-index:20}
 .mtop .circ{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);width:44px;height:44px}
-.seg{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.seg{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .seg button{padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px}
-.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:0 12px;height:36px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 16px;height:36px;font-size:15px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.12);white-space:nowrap}
 .sbox{flex:1;min-width:0;height:44px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .sbox input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:none}
 
@@ -189,7 +189,7 @@ p.small.et{margin-top:8px}
 /* picks */
 
 .pk{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column}
-.pktop{padding:52px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.pktop{padding:52px 16px 0;height:100px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;flex:none}
 .pkh{padding:8px 16px 0}
 .pkh h1{font-size:30px;font-weight:800}
 .pkh .sub{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);margin-top:4px}
@@ -267,8 +267,9 @@ p.small.et{margin-top:8px}
 .sb svg{display:block}
 .sb .r{display:flex;gap:8px;align-items:center}
 .glass, .mtop .circ, .seg, .chip, .sbox{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shf),var(--hair)}
-.seg button{color:var(--mute)}
-.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.seg button{color:var(--mute);font-weight:400}
+.seg .on{font-weight:600}
+.seg .on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .map{background:var(--canvas)}
 .map .rd{background:var(--g0)}
 .map .bk{background:#e6e6eb;border-radius:16px}
@@ -287,7 +288,7 @@ p.small.et{margin-top:8px}
 .cta{margin:0}
 .btn.disc{flex:1}
 .btn.disc .cnt{min-width:22px;height:22px;border-radius:11px;background:rgba(255,255,255,.22);font-size:13px;line-height:22px;padding:0 6px;text-align:center;margin-left:2px}
-.btn.mk{width:auto;flex:none;padding:0 16px;background:var(--g1);color:var(--ink);font-size:16px;font-weight:600;gap:8px}
+.btn.mk{width:auto;flex:none;padding:0 16px;background:var(--g1);color:var(--ink);font-size:17px;font-weight:600;gap:8px}
 .gh{margin:24px 0 12px}
 .gh b{font-size:22px;letter-spacing:-.3px}
 .hrow{display:flex;align-items:center;gap:12px;width:100%;background:var(--g1);border-radius:20px;margin-bottom:8px}
@@ -323,13 +324,13 @@ p.small.et{margin-top:8px}
 .fp .pr div{flex:1;min-width:0}
 .fp .pr div b{display:block;font-size:16px;font-weight:600}
 .fp .pr div small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.fp .em{font-size:13px;font-weight:600;background:var(--g1);border-radius:999px;padding:8px 12px}
+.fp .em{display:inline-flex;align-items:center;height:36px;font-size:15px;font-weight:600;background:var(--g1);border-radius:999px;padding:0 16px}
 .vplace{display:flex;align-items:center;gap:8px;width:100%}
 .vplace .ic{height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
 .vplace .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.vplace .tx b{font-size:15px}
+.vplace .tx b{font-size:17px;font-weight:600}
 .vplace .tx small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vplace .go{font-weight:700;flex:none}
+.vplace .go{flex:none}
 .vcard{cursor:pointer;max-height:560px}
 .vcard.insheet{margin:8px 0 0;max-height:none;flex:none;cursor:default}
 .vcard.insheet .vhero{min-height:290px}
@@ -347,7 +348,7 @@ p.small.et{margin-top:8px}
 .fcard{display:flex;align-items:center;gap:12px;width:100%;background:var(--g1);text-align:left}
 .fcard .fc i{box-shadow:0 0 0 2px var(--g1)}
 .fcard .fc i+i{margin-left:-9px!important}
-.fcard .fmore{font-size:13px;font-weight:800;color:var(--mute);margin-left:-4px}
+.fcard .fmore{font-size:13px;font-weight:700;color:var(--mute);margin-left:-4px}
 .fcard .ft{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .fcard .ft b{font-size:15px;font-weight:600}
 .fcard .ft small{font-size:13px;color:var(--mute)}
@@ -362,7 +363,7 @@ p.small.et{margin-top:8px}
 .dt div{display:flex;flex-direction:column;gap:4px}
 .dt small{font-size:13px;color:var(--mute)}
 .dt b{font-size:15px;font-weight:600}
-.dt .em{font-size:13px;font-weight:600;background:var(--g1);border-radius:999px;padding:8px 12px}
+.dt .em{display:inline-flex;align-items:center;height:36px;font-size:15px;font-weight:600;background:var(--g1);border-radius:999px;padding:0 16px}
 .chev{transition:transform .2s;color:var(--mute)}
 .chev.up{transform:rotate(180deg)}
 .dt .small{font-size:13px}
@@ -413,7 +414,7 @@ p.small.et{margin-top:8px}
 .stp button{width:32px;height:32px;border-radius:50%;background:var(--g1);font-size:22px;font-weight:600;line-height:1;display:grid;place-items:center}
 .stp button[disabled]{opacity:.3}
 .stp b{font-weight:800;min-width:1ch;text-align:center}
-.pop{position:absolute;left:70px;bottom:-8px;transform:translateY(100%);background:#fff;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.16),var(--hair);padding:6px;z-index:5;min-width:220px}
+.pop{position:absolute;left:70px;bottom:-8px;transform:translateY(100%);background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.14),var(--hair);padding:8px;z-index:5;min-width:220px}
 .pop button{width:100%;padding:12px;border-radius:12px}
 .pop button i,.pop button svg{width:16px;height:16px;flex:none}
 .pop button:active{background:var(--g1)}
@@ -422,8 +423,9 @@ p.small.et{margin-top:8px}
 .nb textarea{width:100%;border:0;outline:0;resize:none;background:none;font:500 16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:var(--ink);field-sizing:content;min-height:22px}
 .nb textarea::placeholder{color:var(--mute)}
 .dpop{left:120px;top:150px;bottom:auto;transform:none}
-.pop button{font-weight:600;font-size:16px;gap:8px;align-items:center;display:flex;flex-wrap:wrap;text-align:left}
-.pop small{width:100%;padding-left:26px;font-size:13px;font-weight:400;color:var(--mute);margin-top:-2px}
+.pop button{font-weight:400;font-size:16px;gap:8px;align-items:center;display:flex;flex-wrap:wrap;text-align:left}
+.pop button svg{color:var(--accent)}
+.pop small{width:100%;padding-left:24px;font-size:13px;font-weight:400;color:var(--mute);margin-top:-2px}
 .pdate{display:flex;align-items:center;gap:8px;padding:12px;font-size:16px;font-weight:600;position:relative}
 .pdate i{width:16px}
 .pdate input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -443,10 +445,11 @@ p.small.et{margin-top:8px}
 .inv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-radius:16px;font-size:15px;font-weight:600}
 .inv small{width:100%;font-size:13px;color:var(--mute);font-weight:400}
 .lchips{position:sticky;top:0;z-index:30;background:#fff;margin:12px -16px 0;padding:0 16px}
-.fchip{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:17px;background:var(--g1);font-size:15px;font-weight:600}
+.fchip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:var(--g1);font-size:15px;font-weight:600}
 .fchip.on{background:var(--ink);color:#fff}
 .mtop .seg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
-.pkh .kick{font-size:15px;font-weight:600;color:var(--mute)}
+.pkh .kick{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.pkh+.vcard{margin-top:16px!important}
 .pkh h1 button{font-size:30px;font-weight:800;letter-spacing:-.6px;display:flex;align-items:center;gap:8px;text-decoration:none!important}
 .pkh h1 svg{width:20px;height:20px}
 .vsave{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
@@ -480,7 +483,7 @@ p.small.et{margin-top:8px}
 .wbx svg{width:14px;height:14px}
 .wres{gap:0}
 .wres .ct{padding-left:0}
-.wres .btn.sm{width:auto;height:32px;padding:0 16px;font-size:15px}
+.wres .btn.sm{width:auto;height:40px;padding:0 16px;font-size:15px}
 .cell.wcell{padding:0 0 0 16px;gap:0}
 .wcell .wsel .wrd{margin-right:2px}
 .wcell .wsel{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;text-align:left;min-width:0}
@@ -561,6 +564,7 @@ p.small.et{margin-top:8px}
 .chg{color:var(--ink);font-weight:600}
 .empty2{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border-radius:16px;padding:32px 16px;margin-top:24px}
 .empty2 .btn{margin-top:8px}
+.empty2>b{font-size:17px;font-weight:600}
 .qr{display:grid;grid-template-columns:repeat(7,18px);gap:4px;padding:16px;background:#fff;border-radius:16px}
 .qr i{width:18px;height:18px;border-radius:4px;background:var(--g1)}
 .qr i.on{background:var(--ink)}
@@ -591,10 +595,10 @@ p.small.et{margin-top:8px}
 .place2 .pic{position:relative;width:32px;height:32px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.16);color:var(--ink)}
 .place2 .pnm{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
 .place2 .pfr{position:absolute;right:-12px;top:-10px;display:flex;align-items:center;background:#fff;border-radius:999px;padding:1px 3px 1px 1px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.pfr b{font-size:11px;font-weight:800;color:var(--mute);margin-left:2px}
-.place2.sel .pic{background:var(--ink);color:#fff;transform:scale(1.15)}
+.pfr b{font-size:11px;font-weight:700;color:var(--mute);margin-left:2px}
+.place2.sel .pic{background:var(--accent-soft);color:var(--accent);transform:scale(1.15)}
 .place2.sel{z-index:6}
-.pcl{position:absolute;transform:translate(-50%,-50%);height:36px;padding:0 12px;border-radius:18px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:4px;z-index:4}
+.pcl{position:absolute;transform:translate(-50%,-50%);height:36px;padding:0 12px;border-radius:18px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:4px;z-index:4}
 .pcl small{font-size:11px;font-weight:600}
 .pcl .pfr{position:static;margin-left:4px;background:transparent;box-shadow:none}
 .mehero{height:250px;position:relative;flex:none;margin:0 -16px}
@@ -789,7 +793,7 @@ p.small.et{margin-top:8px}
 .bpin.tw-out:not(.on) .fc i,.bpin.tw-over:not(.on) .fc i{background:var(--g3)}
 .tw{position:absolute;left:16px;right:16px;bottom:calc(100% + 10px);z-index:12;display:flex;pointer-events:none}
 .tw>*{pointer-events:auto}
-.twchip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:17px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shf),var(--hair);font-size:13px;font-weight:700}
+.twchip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shf),var(--hair);font-size:13px;font-weight:700}
 .twchip svg{width:15px;height:15px}
 .twp{display:none;flex:1;background:rgba(255,255,255,.94);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:16px;padding:12px 16px 8px;box-shadow:var(--shf),var(--hair)}
 .tw.open .twchip{display:none}
@@ -936,7 +940,7 @@ svg.hbq{width:100%;height:100%;display:block;overflow:visible}
 .vext2 em{font-size:13px;font-weight:700}
 .vplace{background:var(--g1);border-radius:12px;padding:8px 8px 8px 12px;margin-top:4px}
 .vplace .ic{background:none;width:24px}
-.vplace .go{background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:4px}
+.vplace .go{background:#fff;color:var(--ink);border-radius:999px;height:40px;padding:0 16px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
 .vsave.on{background:var(--accent);color:#fff}
 .bq1{width:44px;height:44px;display:block;flex:none}
 .vtt{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -957,10 +961,10 @@ svg.hbq{width:100%;height:100%;display:block;overflow:visible}
 .pseg button{flex:1;height:34px;padding:0 12px;border-radius:9px;font-size:15px}
 .pseg button.on{box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
 .iav{width:40px;height:40px}
-.icard .tx b{font-size:16px;font-weight:600}
+.icard .tx b{font-size:17px;font-weight:600}
 .ia2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-left:0}
-.ia2 .btn.sm{width:100%;height:36px;font-size:15px;padding:0 12px;font-weight:600}
-.ia2 .btn.s{background:#fff;padding:0 12px}
+.ia2 .btn.sm{width:100%;height:40px;font-size:15px;padding:0 16px;font-weight:600}
+.ia2 .btn.s{background:#fff;padding:0 16px}
 .urow .ub .bq1{width:44px;height:44px}
 .empty2{background:none}
 
@@ -1021,7 +1025,7 @@ img.art{display:block;user-select:none;-webkit-user-drag:none}
 .sent2 .uvg{gap:8px;padding-left:6px}
 .nav .chip{background:var(--g1);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .inv{background:none;padding:0;margin-top:10px}
-.inv>span{background:var(--g1);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.inv>span{background:var(--g1);border-radius:999px;padding:4px 8px;font-size:13px;font-weight:600}
 
 /* berry editor (G13–G20) */
 
@@ -1029,7 +1033,7 @@ img.art{display:block;user-select:none;-webkit-user-drag:none}
 .bprev3{border-radius:16px;place-items:center;margin-top:4px}
 .btabs2{display:flex;gap:4px;margin:16px 0 8px}
 .btabs2::-webkit-scrollbar{display:none}
-.btabs2 button{flex:none;height:32px;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600;color:var(--ink);background:var(--g1)}
+.btabs2 button{flex:none;height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);background:var(--g1)}
 .btabs2 button.on{background:var(--accent-tint);color:var(--accent)}
 .bgrid4{display:grid}
 .bgrid4 .btile{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--g1);border-radius:16px}
@@ -1109,10 +1113,10 @@ svg.hbq.round{border-radius:50%}
 
 /* free pile (Dakota's reference): roomier capsule, bigger squares, even overlap */
 
-.fb{width:52px;border-radius:26px;padding:6px 0 10px;right:14px}
-.fb .bb{width:40px;height:40px}
-.fb .add{width:40px;height:40px;border-radius:50%!important;background:var(--g1)!important;margin-bottom:6px}
-.fb .u{font-size:11px;margin-top:6px}
+.fb{width:52px;border-radius:26px;padding:4px 0 8px;right:16px}
+.fb .bb{width:44px;height:44px}
+.fb .add{width:44px;height:44px;border-radius:50%!important;background:var(--g1)!important;margin-bottom:8px}
+.fb .u{font-size:11px;margin-top:4px}
 .fb .bb.more{border-radius:12px!important}
 
 /* badge art (GPT, 11/25) */
@@ -1125,7 +1129,7 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 
 /* place actions (Dakota picked A, 11/25): one main button + three equal secondary tiles */
 
-.btn.pmain{margin-top:4px;height:50px}
+.btn.pmain{margin-top:4px;height:52px}
 .tiles.t3{grid-template-columns:repeat(3,1fr);margin-top:8px}
 .tiles.t3 .tile{height:62px;background:var(--g1);color:var(--ink)}
 .tiles.t3 .tile svg{color:var(--accent);width:20px;height:20px}
@@ -1146,7 +1150,7 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 .stats.bw .bv,.stats.bw .bl{max-width:100%;text-align:center!important;width:100%}
 .stats.bw>*{justify-items:center;align-content:start;row-gap:0;min-width:0;justify-content:stretch;grid-template-columns:minmax(0,1fr)}
 .fc i+i{margin-left:-10px!important}
-.fb .bb+.bb{margin-top:-10px}
+.fb .bb+.bb{margin-top:-12px}
 
 /* editor options: 3 per row, bigger, berry visually centered */
 
@@ -1206,7 +1210,7 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 .yrow .ypair svg:first-child{left:-2px}
 .yrow .ypair svg+svg{left:10px}
 .yrow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.yrow .tx b{font-size:16px;font-weight:600}
+.yrow .tx b{font-size:17px;font-weight:600}
 .yrow .tx small{font-size:13px;color:var(--mute)}
 .yrow>svg,.ychev svg{color:var(--faint);flex:none;width:16px;height:16px}
 .ychev{display:grid;place-items:center;transform:rotate(90deg);transition:transform .2s}
@@ -1305,8 +1309,9 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 /* interests: clear selected state */
 
 .ichip{display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s}
-.ichip.on{background:var(--accent-tint)!important;color:var(--accent)!important;box-shadow:inset 0 0 0 1.5px var(--accent)}
-.ichip.more{background:#fff!important;box-shadow:inset 0 0 0 1.5px var(--g2);color:var(--ink)}
+.chip.ichip{background:var(--g1);box-shadow:none}
+.ichip.on{background:var(--accent-tint)!important;color:var(--accent)!important;box-shadow:none}
+.ichip.more{background:var(--g1)!important;box-shadow:none;color:var(--ink)}
 .ichip.more svg{width:14px;height:14px}
 .bthumb .bpart{width:44px!important;height:44px!important}
 
@@ -1322,6 +1327,14 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 .bscene>span.hsplit>.hstage::after{background-size:auto 100%!important}
 .bscene>span.hsplit>.hstage+.hstage::after{background-position:right bottom!important}
 .bdays .chip{flex:1;min-width:0;padding:0;justify-content:center}
+.btg{background:var(--accent-tint);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.btg b{font-size:17px;font-weight:600;color:var(--accent)}
+.btg small{font-size:13px;color:var(--mute)}
+.dcseg2{display:flex;margin-top:16px}
+.dcseg2 button{flex:1}
+/* 小号 chip（12/1）：32 高、左右 12、13/600，只用在一行要并排 5 个以上又挤的地方 */
+.chip.xs{height:32px;padding:0 12px;font-size:13px;font-weight:600;gap:4px}
+.bdays .chip.xs{padding:0}
 
 /* 11/25 ported from core: list rows one line · recap summary + Who was there · sprouts · chat avatars */
 
@@ -1360,7 +1373,7 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 
 /* 11/25 Lists (was Groups): entry on People, Lists page, edit a list, New list */
 
-.lrow{display:flex;align-items:center;gap:12px;width:100%;background:var(--g1);border-radius:16px;padding:12px 16px;margin-top:12px;font-size:15px;text-align:left}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;background:var(--g1);border-radius:16px;padding:12px 16px;margin-top:12px;font-size:15px;text-align:left}
 .lrow b{font-weight:600}
 .lrow span{flex:1;min-width:0;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrow svg{color:var(--mute);flex:none}
@@ -1379,7 +1392,7 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 #ngok[disabled]{background:var(--g3);color:#fff}
 .lnm{display:flex;align-items:center;gap:4px}
 .lnm .lk{margin-left:0}
-.navtx{font-size:16px;font-weight:600;color:var(--accent);height:40px;padding:0 4px}
+.navtx{font-size:17px;font-weight:600;color:var(--accent);height:40px;padding:0 4px}
 .lmin.off{background:transparent}
 .lnew{justify-content:flex-start;gap:12px}
 
@@ -1497,7 +1510,9 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 
 /* F5（12/1）：15 号只留给小按钮、chip、分段选择器；正文和说明文字一律 16 */
 
-.cell .v,.ahead small,.ahead p,p.small,.msg .bb,.lrow,.lrow span,.lrow b,.fsum,.fsum b,.ft b,.kick,.coach b,.tx b{font-size:16px}
+.cell .v,.ahead small,.ahead p,p.small,.msg .bb,.lrow,.lrow span,.fsum,.fsum b,.kick{font-size:16px}
+.lrow b,.ft b,.coach b,.tx b{font-size:17px;font-weight:600}
+.fsum b{font-weight:600}
 
 /* R1（12/1）：弹层顶部圆角 24（Gentler ≈24、Figma 24）。层次：弹层 24 > 卡片 16 > 控件 12 */
 
@@ -1526,7 +1541,8 @@ img.bemb{display:block;width:auto;height:150px;max-width:220px;object-fit:contai
 
 .btn.sm{height:40px}
 .side .circ,.side.r .circ,.pvh .circ,.nav .circ,.pktop .circ{width:44px;height:44px}
-.fchip,.chip,.seg button,.cats button{height:36px}
+.fchip,.chip,.cats button{height:36px}
+.seg button{height:34px;padding:0 16px}
 
 /* Spots 聚合点（12/1，方案 B）：地点类型图标叠在前面（地方最重要），想去的人变成右上角的小角标 */
 
@@ -1847,7 +1863,7 @@ function TAB_map(){const sr=S.search,hits=searchHits(),spots=S.layer==="spots";
  if(selA&&!Object.values(PL).some(p=>p.mine&&p.ad&&p.ad.n===selA.n&&!S.off[Object.keys(PL).find(k=>PL[k]===p)])){const a=selA,sv=adrSaved(a),on=S.sel===a.n||(sv&&S.sel===sv.lab);pins+=`<button class="place2 ${on?"sel":""}" data-a="${on?"":"selclose"}" style="left:${a.x*S.z}px;top:${(a.y+14)*S.z}px" aria-label="${esc(a.n)}"><span class="pic">${a.isPin?I.pin:I.home}</span><span class="pnm">${esc(sv?sv.lab:a.n)}</span></button>`}
  const free3=!sr&&S.drawer!=="full"?fbunch()+(S.fp?fpanel():""):"";
  const mch=!sr&&!S.sel&&!chipsInList()?`<div class="mchips">${chips()}</div>`:"";
- const top=sr?`<div class="mtop"><label class="sbox">${I.search}<input id="q" placeholder="Places, plans, addresses" value="${esc(sr.q||"")}" autocomplete="off"></label><button class="chip" data-a="scancel">Cancel</button></div><div class="seg" style="position:absolute;left:50%;top:108px;transform:translateX(-50%);z-index:20;${S.sel||S.drawer==="full"?"display:none":""}"><button class="${spots?"":"on"}" data-a="layer:plans">Plans</button><button class="${spots?"on":""}" data-a="layer:spots">Spots</button></div>`
+ const top=sr?`<div class="mtop"><label class="sbox">${I.search}<input id="q" placeholder="Places, plans, addresses" value="${esc(sr.q||"")}" autocomplete="off"></label><button class="btn t sm" data-a="scancel">Cancel</button></div><div class="seg" style="position:absolute;left:50%;top:108px;transform:translateX(-50%);z-index:20;${S.sel||S.drawer==="full"?"display:none":""}"><button class="${spots?"":"on"}" data-a="layer:plans">Plans</button><button class="${spots?"on":""}" data-a="layer:spots">Spots</button></div>`
   :`<div class="mtop"><button class="circ" data-a="account" aria-label="Your profile" style="font-weight:800;overflow:hidden">${SQR(MYB())}</button><div class="seg"><button class="${spots?"":"on"}" data-a="layer:plans">Plans</button><button class="${spots?"on":""}" data-a="layer:spots">Spots</button></div><span style="flex:1"></span><button class="circ" data-a="search" aria-label="Search">${I.search}</button></div>`;
  const pan=`transform:translate(${S.pan.x}px,${S.pan.y}px)`;
  if(S.locAsk&&!S.modal&&!S.stack.length){S.locAsk=0;setTimeout(()=>{S.modal={s:"sysal",k:"loc"};render()},500)}
@@ -2027,7 +2043,7 @@ function vcard(k,joining,mode){const p=PL[k],L=left(k),fT=S.free,past=fT&&p.day=
 function picks(){const L=pickList(),i=Math.min(S.pick,Math.max(0,L.length-1)),k=L[i];
  if(L.length)S.picksSeen=true;const freeTx=S.freeAll?"Free tonight":"Free till "+hm(S.free);
  const head=`<div class="pktop"><button class="circ" data-a="pkclose" aria-label="Close picks">${I.x}</button>${L.length?`<span class="small">${i+1} of ${L.length}</span>`:""}</div><div class="pkh"><p class="kick">Today’s picks${dLeft()?" · "+dLeft()+" to decide":""}</p><h1><button data-a="sheet:free:disc" aria-label="${freeTx}. Change time">${freeTx}${I.chev}</button></h1></div>`;
- if(!L.length){const out=!dLeft();return `<div class="pk">${head}<div class="pkend">${ART("st-dnd","spot")}<h2 style="font-size:24px">${out?"That’s all for today":"Nothing fits right now"}</h2><p class="small">${out?"New plans tomorrow."+(S.prem?"":" Premium gets you 6 a day."):"If a friend starts something "+(S.freeAll?"tonight":"before "+hm(S.free))+", it’ll show up here."}</p>${out&&!S.prem?`<button class="btn s" style="width:auto;padding:0 20px;background:#fff" data-a="apg:aprem">Get Premium</button>`:""}</div><div class="pkact" style="margin-top:14px"><button class="btn" data-a="make">${I.plus}Make a plan</button></div></div>`}
+ if(!L.length){const out=!dLeft();return `<div class="pk">${head}<div class="pkend">${ART("st-dnd","spot")}<h2 style="font-size:22px">${out?"That’s all for today":"Nothing fits right now"}</h2><p class="small">${out?"New plans tomorrow."+(S.prem?"":" Premium gets you 6 a day."):"If a friend starts something "+(S.freeAll?"tonight":"before "+hm(S.free))+", it’ll show up here."}</p>${out&&!S.prem?`<button class="btn s" style="width:auto;padding:0 20px;background:#fff" data-a="apg:aprem">Get Premium</button>`:""}</div><div class="pkact" style="margin-top:14px"><button class="btn" data-a="make">${I.plus}Make a plan</button></div></div>`}
  return `<div class="pk">${head}${vcard(k,S.joiningK===k)}<div class="dots">${L.map((_,j)=>`<button class="${j===i?"on":""}" data-a="pick:${j}" aria-label="Pick ${j+1}"></button>`).join("")}</div>${S.joined[k]?`<div class="pkact"><button class="btn" data-a="page:${k}">Open plan</button>`:S.pending[k]?`<div class="pkact"><button class="btn" disabled>Waiting for ${P[PL[k].host].n}</button>`:`<div class="pkact"><button class="btn s" style="width:120px;flex:none" data-a="skip:${k}">Skip</button><button class="btn" data-a="take:${k}">${PL[k].home&&P[PL[k].host].fof?"Ask to join":left(k)<=0?"Join waitlist":"Join"}</button>`}</div></div>`}
 
 /* ---------- make a plan ---------- */
@@ -2059,7 +2075,7 @@ const dayTx=d=>["tonight","tomorrow","Sat"][d];
 const AUD={close:"Close friends",all:"All friends",fit:"anyone who fits"};
 const audTx=()=>{const m=S.mk;if(m.aud==="invited"){const n=m.who.map(x=>P[x].n);return n.length>2?n.slice(0,2).join(", ")+" +"+(n.length-2):n.join(" and ")}return AUD[m.aud]};
 function mkSummary(){const m=S.mk;if(m.aud==="invited"){const n=m.who.map(x=>P[x].n);return (n.length>2?n.slice(0,2).join(", ")+" +"+(n.length-2):n.join(" and "))+(n.length>1?" get":" gets")+" it now. No one else sees it."}
- if(m.aud==="fit")return "It stays off the map. A few friends and friends of friends who’d likely join see it in Discover.";return AUD[m.aud]+" see it on the map and can take a seat."}
+ if(m.aud==="fit")return "It stays off the map. A few friends and friends of friends who’d likely join see it in Discover.";return AUD[m.aud]+" see it on the map and can join."}
 /* ---------- screens ---------- */
 const SCR={
  page({k}){const p=PL[k],mine=p.mine,ch=(S.chats[k]||[]).filter(m=>m[0]!=="sys"&&m[0]!=="nudge"),lastm=ch[ch.length-1],unread=(S.chats[k]||[]).slice((S.read||{})[k]||0).some(m=>m[0]!=="sys"&&m[0]!=="nudge"&&m[0]!=="mia"),nun=(S.chats[k]||[]).slice((S.read||{})[k]||0).filter(m=>m[0]!=="sys"&&m[0]!=="nudge"&&m[0]!=="mia").length;const everyone=[p.host].concat(byClose(p.ppl.filter(x=>x!==p.host&&x!=="mia"))).concat(S.joined[k]||p.host==="mia"?(p.host==="mia"?[]:["mia"]):[]);
@@ -2092,7 +2108,7 @@ const SCR={
  make(){const m=S.mk,pl=mkPl(),e=m.s+m.len;
   const step=(a,v,lab,dis0,dis1)=>`<span class="stp"><button data-a="${a}:-1" aria-label="Less ${lab}" ${dis0?"disabled":""}>−</button><b>${v}</b><button data-a="${a}:1" aria-label="More ${lab}" ${dis1?"disabled":""}>+</button></span>`;
   const audOpts=[["close","Close friends","On their map"],["all","All friends","On their map"],["fit","Anyone who fits","Shows up in a few people’s Discover"]].concat(m.who.length?[["invited","Only "+m.who.map(x=>P[x].n).join(", "),"Just an invite"]]:[]);
-  return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Close">${I.x}</button></div><h1>${S.mk&&S.mk.edit?"Edit plan":"New plan"}</h1><div class="side r"><button class="chip" data-a="mkdice" aria-label="Surprise me: new place and time" style="gap:8px">${I.dice}Surprise me</button></div></div><div class="scroll" style="padding-bottom:170px">
+  return `<div class="view"><div class="nav"><div class="side"><button class="circ" data-a="back" aria-label="Close">${I.x}</button></div><h1>${S.mk&&S.mk.edit?"Edit plan":"New plan"}</h1><div class="side r"><button class="circ" data-a="mkdice" aria-label="Surprise me: new place and time">${I.dice}</button></div></div><div class="scroll" style="padding-bottom:170px">
   <div class="sent2">
    <p><span class="cw">Let’s do</span> <button class="uv ${S.sheet&&S.sheet.s==="mkwhat"?"on":""}" data-a="sheet:mkwhat">${planIcon({short:m.what,t:m.what})}${esc(m.what)}</button></p>
    <p><span class="cw">at</span> <button class="uv ${(S.sheet&&S.sheet.s==="mkwhere")||m.pmenu?"on":""}" data-a="${pl.isAddr||pl.isPin?"mkpmenu":"sheet:mkwhere"}">${pl.isPin?(PICS[m.pic]||I.pin):pl.isAddr?I.home:I.pin}${esc(plName(m,pl))}</button></p>
@@ -2134,12 +2150,14 @@ const SH={
   const extra={
    spot:()=>row(catIcon("Food"),"Leo’s Taqueria","Tacos · 0.4 mi","wantopen:Leo’s Taqueria"),
    down:()=>`<div class="itags"><span>Tacos · 5 plans</span><span>Climbing · 3 plans</span></div>`,
-   time:()=>BT().filter(w=>w.d.length).map(w=>row(w.t==="eve"?BTI.moon:BTI.sun,btDays(w.d),BTT[w.t][1],"sheet:btime")).join(""),
+   time:()=>{const b=BT();return b.set?row(btTimes(b).some(t=>t==="eve"||t==="late")?BTI.moon:BTI.sun,btTitle(b),btTimes(b).map(t=>BTT[t][1]).join(" · "),"sheet:btime"):""},
    want:()=>PLACES.filter(pl=>S.want&&S.want[pl.n]).map(pl=>row(catIcon(pl.k),pl.n,pl.k+" · "+pl.mi,"wantopen:"+pl.n)).join(""),
    host:()=>hosting.length?hosting.map(([x,p])=>row(planIcon(p),"Hosting now: "+esc(p.t),hm(p.s)+" · "+left(x)+" open","page:"+x)).join(""):"",
    connector:()=>`<div class="lab">Only you see the names</div>${[["noor","theo","Zine fair"],["sam","lena","Rooftop hang"],["kai","priya","Coffee on Lake"]].map(([a,b,w])=>`<div class="row">${fc([a,b],36)}<span class="tx"><b>${P[a].n} & ${P[b].n}</b><small>Met at ${w}</small></span></div>`).join("")}`}[k];
   return `<div class="grab"><i></i></div><div class="scroll"><div class="bpage">${BICO[k]?`<img class="bemb" src="/hifi/assets/bd-${k}.png" alt="" draggable="false">`:`<div class="emb">${IC[k]||""}</div>`}<small class="bl">${B[0]}</small><h2>${esc(B[1]())}</h2><p class="small">${why}</p></div>${extra?`<div style="margin-top:16px">${extra()}</div>`:""}<p class="foot" style="margin:18px 0 0;text-align:center">${k==="connector"?"Friends see the number, not the names.":"Friends see this when they tap the badge."}</p></div>`},
- btime(){const L=BT();return `<div class="grab"><i></i></div><div class="scroll"><h2>Best time to catch me</h2><p class="small" style="margin-top:4px">Friends see this on your profile.</p>${L.map((w,i)=>`<div class="btw"><div class="lab" style="display:flex;justify-content:space-between"><span>Time ${i+1}</span>${L.length>1?`<button data-a="btdel:${i}" style="font-size:13px;font-weight:600;color:var(--mute)">Remove</button>`:""}</div><div class="crow bdays" style="display:flex;gap:8px">${DN.map((d,j)=>`<button class="chip ichip ${w.d.includes(j)?"on":""}" data-a="btday:${i}:${j}" aria-pressed="${w.d.includes(j)}">${d}</button>`).join("")}</div><div class="crow" style="flex-wrap:wrap;margin-top:8px">${Object.entries(BTT).map(([t,[n,sub]])=>`<button class="chip ichip ${w.t===t?"on":""}" data-a="bttime:${i}:${t}" aria-pressed="${w.t===t}">${t==="eve"?sub:n}</button>`).join("")}</div></div>`).join("")}${L.length<3?`<button class="btn s" data-a="btadd" style="margin-top:18px;width:100%">${I.plus}Add another time</button>`:""}<button class="btn" data-a="sheet:bdetail:time" style="margin-top:10px;width:100%">Done</button></div>`},
+ btime(){const b=BT(),g=btGuess(),head=`<div class="grab"><i></i></div><div class="scroll"><h2>Best time to catch me</h2>`;
+  if(g&&!b.set&&!b.edit)return head+`<p class="small">From your last 6 plans.</p><div class="btg"><b>${btTitle({...g,set:true})}</b><small>${g.why}</small></div><button class="btn" data-a="btok">Looks right</button><button class="btn s" data-a="btedit">Change</button></div>`;
+  return head+`<p class="small">Friends see this on your profile.</p><div class="segc dcseg2" role="tablist">${[["wk","Weekdays"],["we","Weekends"],["pick","Pick days"]].map(([k,l])=>`<button class="${b.scope===k?"on":""}" data-a="btscope:${k}" aria-pressed="${b.scope===k}">${l}</button>`).join("")}</div>${b.scope==="pick"?`<div class="crow bdays" style="display:flex;gap:8px;margin-top:8px">${DN.map((d,j)=>`<button class="chip ichip xs ${b.days.includes(j)?"on":""}" data-a="btday:${j}" aria-pressed="${b.days.includes(j)}">${d}</button>`).join("")}</div>`:""}<div class="lab">Time of day</div><div class="crow" style="flex-wrap:wrap">${Object.entries(BTT).map(([t,[n]])=>`<button class="chip ichip ${b.times.includes(t)?"on":""}" data-a="bttime:${t}" aria-pressed="${b.times.includes(t)}">${n}</button>`).join("")}</div><button class="btn" data-a="btdone"${btTimes(b).length&&btWhen(b)?"":" disabled"}>Done</button></div>`},
  badge({k}){const i=+k,cur=(S.badges||[])[i],used=(S.badges||[]).filter((x,j)=>x&&j!==i);return `<div class="grab"><i></i></div><div class="scroll"><h2>Show on your profile</h2><p class="small" style="margin:4px 0 12px">Friends see this. Pick one, or show nothing here.</p><div class="grp">${Object.entries(BADGES).map(([b,[l,f]])=>{const dis=used.includes(b);return `<button class="cell" data-a="setbadge:${i}:${b}" ${dis?"disabled":""}><span class="ct">${l[0].toUpperCase()+l.slice(1)}<small>${dis?"Already shown":"Yours: "+f()}</small></span><span class="ck ${cur===b?"on":""}">${cur===b?I.check:""}</span></button>`}).join("")}<button class="cell" data-a="setbadge:${i}:none"><span class="ct">Don’t show anything here</span><span class="ck ${!cur?"on":""}">${!cur?I.check:""}</span></button></div></div>`},
  dist(){const L=["1 mi","5 mi","15 mi","Anywhere"],cur=S.dist||"5 mi";return `<div class="grab"><i></i></div><div class="scroll"><h2>How far</h2>${L.map(x=>`<button class="row selrow ${cur===x?"on":""}" data-a="setdist:${x}" aria-pressed="${cur===x}"><span class="tx"><b>${x==="Anywhere"?x:"Within "+x}</b>${x==="5 mi"?"<small>Default</small>":""}</span><span class="ring">${cur===x?"✓":""}</span></button>`).join("")}<p class="small" style="margin-top:4px">Friends farther away still show in People, never on your map.</p></div>`},
  adrname(){const L=["Home","Work"];return `<div class="grab"><i></i></div><div class="scroll"><h2>Save this address</h2><p class="small" style="margin-top:4px">Only you can see it.</p><div class="crow" style="flex-wrap:wrap;margin-top:14px">${L.map(x=>`<button class="fchip" data-a="adrname:${x}">${x}</button>`).join("")}</div><input class="tin" id="adrlab" placeholder="Or type a name, like Lena’s place" maxlength="30" autocomplete="off" style="margin-top:12px"><button class="btn" style="margin-top:16px" data-a="adrname:">Save</button></div>`},
@@ -2148,7 +2166,7 @@ const SH={
  mkaddr(){const a=S.adw;if(!a)return "";const ch=(L,cur,act)=>`<div class="crow" style="flex-wrap:wrap">${L.map(x=>`<button class="fchip ${cur===x?"on":""}" data-a="${act}:${x}">${x}</button>`).join("")}</div>`;
   return `<div class="grab"><i></i></div><div class="scroll"><h2>${esc(a.n)}</h2><p class="small" style="margin-top:4px">Only people who join see the address.</p><input class="tin" id="mkapt" value="${esc(a.apt||"")}" placeholder="Apt, unit, floor" maxlength="30" autocomplete="off" style="margin-top:14px"><div class="lab">Getting in</div>${ch(GIN,a.gin,"mkagin")}<div class="lab">Parking</div>${ch(PARK,a.park,"mkapark")}<button class="btn" style="margin-top:20px" data-a="mkause">${S.adk?"Save":"Use this place"}</button></div>`},
  mkwhat(){const sug=["Tacos","Coffee","Drinks","Dinner","Karaoke","Climbing","Board games","Walk"];return `<div class="grab"><i></i></div><div class="scroll"><h2>What are you doing?</h2><input class="tin" id="mkw" value="${esc(S.mk.what)}" placeholder="Tacos, a walk, anything" maxlength="40" autocomplete="off"><div class="crow" style="flex-wrap:wrap;margin-top:12px">${sug.map(x=>`<button class="fchip ${S.mk.what===x?"on":""}" data-a="mkwhatset:${x}">${x}</button>`).join("")}</div><button class="btn" style="margin-top:16px" data-a="mkwhatok">Done</button></div>`},
- mkpl(){const pl=mkPl();return `<div class="grab"><i></i></div><div class="scroll"><button class="btn t sm" style="padding:0;height:32px" data-a="sheet:mkwhere">${I.back} Back</button>${placeBody(pl.n).replace(/data-a="(close|psel:[^"]*|selclose)"/g,'data-a="sheet:mkwhere"')}</div>`},
+ mkpl(){const pl=mkPl();return `<div class="grab"><i></i></div><div class="scroll"><button class="btn t sm" style="padding:0" data-a="sheet:mkwhere">${I.back} Back</button>${placeBody(pl.n).replace(/data-a="(close|psel:[^"]*|selclose)"/g,'data-a="sheet:mkwhere"')}</div>`},
  mktime(){const m=S.mk,lo=m.off===0?nextSlot():8,sl=[];for(let h=lo;h<=23.75;h+=.25)sl.push(h);return `<div class="grab"><i></i></div><div class="wheel" id="wheel"><div class="wband"></div><div class="wpad"></div>${sl.map(h=>`<div class="wi ${h===m.s?"on":""}" data-h="${h}">${hm0(h)} <small>${h<12?"AM":"PM"}</small></div>`).join("")}<div class="wpad"></div></div>`},
  mkn(){const m=S.mk,min=Math.max(2,m.who.length+1);return `<div class="grab"><i></i></div><div class="scroll"><h2>How many people?</h2><p class="small" style="margin-top:4px">Including you.</p><div class="nstep"><button data-a="mknstep:-1" aria-label="Fewer" ${m.ppl<=min?"disabled":""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><b aria-live="polite">${m.ppl}</b><button data-a="mknstep:1" aria-label="More" ${m.ppl>=12?"disabled":""}>${I.plus}</button></div><button class="btn" data-a="mknset:${m.ppl}">Done</button></div>`},
  mkwhere(){const q=(S.mkq||"").trim().toLowerCase();
@@ -2193,7 +2211,7 @@ const SH={
   ${p.home&&!S.joined[k]||!p.getting.length?"":`<div class="lab">Good to know</div><div class="gtk">${p.getting.map(g=>`<div>${gIcon(g)}<span>${esc(g)}</span></div>`).join("")}</div>`}
   <div class="jbar">${S.joined[k]?`<button class="btn" style="margin-top:16px" data-a="page:${k}">Open plan</button>`:S.pending[k]?`<button class="btn" disabled style="margin-top:16px">Waiting for ${P[p.host].n}</button>`:`${S.inv[k]?`<div class="ia2" style="margin-top:16px"><button class="btn" data-a="take:${k}">${askFirst?"Ask to join":L<=0?"Join waitlist":"Join"}</button><button class="btn s" data-a="invno:${k}">Not this time</button></div>`:`<button class="btn" style="margin-top:16px" data-a="take:${k}">${askFirst?"Ask to join":L<=0?"Join waitlist":"Join"}</button>`}${askFirst?`<p class="small" style="margin-top:8px;text-align:center">${P[p.host].n} hasn’t met you yet, so ${P[p.host].n} says yes first. You’ll get the address then.</p>`:""}`}</div></div>`},
  pmore({k}){const p=PL[k];return `<div class="grab"><i></i></div><div class="scroll"><h2>${p.t}</h2>${p.mine?`<p class="small" style="margin:2px 0 0">You’re the host</p><div class="grp">${cell("Edit plan","hedit:"+k,{sub:"Time, place or seats. Everyone gets a heads-up."})}<button class="cell" data-a="hclose:${k}"><span class="ct">Stop new people joining<small>People already in stay in</small></span><span class="sw ${p.closed?"on":""}"></span></button>${cell("Who can join","sheet:hjoin:"+k,{v:p.askAll?"Ask me first":"Friends join, others ask"})}</div><div class="grp">${cell("Call it off","hoff:"+k,{red:1,noch:1})}</div>`:`<div class="grp">${cell("Can’t make it","cant:"+k,{sub:"Gives your seat back. No one gets a ping.",noch:1})}</div>`}<div class="grp">${cell("Add to calendar","cal",{noch:1})}${p.mine?"":cell("Report this plan","sheet:rep:plan|"+k,{red:1,noch:1})}</div></div>`},
- hjoin({k}){const p=PL[k];const o=(v,t,d)=>`<button class="cell" data-a="hjoinset:${k}:${v}"><span class="ct">${t}<small>${d}</small></span><span class="ck ${(!!p.askAll)===(v==="ask")?"on":""}">${(!!p.askAll)===(v==="ask")?I.check:""}</span></button>`;return `<div class="grab"><i></i></div><div class="scroll"><h2>Who can join</h2><div class="grp">${o("auto","Friends join, others ask","Your friends take a seat right away. Friends of friends ask you first.")}${o("ask","Ask me first","Everyone asks. You accept or decline each person.")}</div></div>`},
+ hjoin({k}){const p=PL[k];const o=(v,t,d)=>`<button class="cell" data-a="hjoinset:${k}:${v}"><span class="ct">${t}<small>${d}</small></span><span class="ck ${(!!p.askAll)===(v==="ask")?"on":""}">${(!!p.askAll)===(v==="ask")?I.check:""}</span></button>`;return `<div class="grab"><i></i></div><div class="scroll"><h2>Who can join</h2><div class="grp">${o("auto","Friends join, others ask","Your friends join right away. Friends of friends ask you first.")}${o("ask","Ask me first","Everyone asks. You accept or decline each person.")}</div></div>`},
  pperson({k}){const [pk,id]=k.split("|"),p=PL[pk],me=id==="mia",host=p.host===id;if(me)return `<div class="grab"><i></i></div><div class="scroll" style="text-align:center">${berryAv(72)}<h2 style="margin-top:8px">You</h2><p class="small">${p.mine?"You’re the host":"You’re going"}</p></div>`;
   return `<div class="grab"><i></i></div><div class="scroll"><div style="display:flex;align-items:center;gap:12px">${fc([id],56)}<span><h2 style="margin:0">${P[id].n}</h2><p class="small">${host?"Host":"Going"} · ${P[id].fof?"friend of "+P[id].fof:"your friend"}</p></span></div>
   <div style="display:flex;gap:8px;margin-top:16px"><button class="btn s" data-a="dm:${id}">Message</button><button class="btn s" data-a="person:${id}">Profile</button></div>
@@ -2263,7 +2281,7 @@ function TAB_chats(){const L=chatList(),pl=L.filter(c=>!c.dm).sort((a,b)=>(PL[a.
  const prow=c=>{const p=PL[c.k],st=planState(p);return `<button class="row" data-a="chat:${c.k}">${bunchSq(ppl3(p))}<span class="tx"><b>${p.t}</b><small style="${c.u?"color:var(--ink);font-weight:600":""}">${last(c)||goingTx(c.k)}</small></span><span class="ctime">${st==="now"?"Now":p.day?dShort(p.day):hm(p.s)}</span>${c.u?`<span class="badge">${c.u}</span>`:""}</button>`};
  const frow=c=>`<button class="row" data-a="dm:${c.dm}">${fc([c.dm],44)}<span class="tx"><b>${P[c.dm].n}</b><small style="${c.u?"color:var(--ink);font-weight:600":""}">${last(c)}</small></span>${c.u?`<span class="badge">${c.u}</span>`:""}</button>`;
  return `<div class="view"><div class="nav lg"><span class="h1" style="flex:1">Chats</span></div><div class="scroll" style="padding-bottom:110px">
- ${!pl.length&&!fr.length?`<div class="empty2">${illoSpot("empty-chats")}<b>No chats yet</b><span class="small">Join a plan and its group chat shows up here.</span></div>`:`<div class="lab">Plans</div>${pl.length?pl.map(prow).join(""):`<p class="small et">When you join a plan, its group chat shows up here.</p>`}`}
+ ${!pl.length&&!fr.length?`<div class="empty2">${illoSpot("empty-chats")}<b>No chats yet</b><span class="small">Join a plan and its group chat shows up here.</span></div>`:`<div class="lab">Plans</div>${pl.length?pl.map(prow).join(""):`<p class="small et">No plan chats yet.</p>`}`}
  ${fr.length?`<div class="lab">Friends</div>`+fr.map(frow).join(""):""}
 
  </div></div>`}
@@ -2644,10 +2662,12 @@ function actX(c,v){
  if(c==="whodone"){if(S.whoDraftMode==="hide"){S.hide=Object.assign({},S.whoDraft)}else{S.set.whoPick=Object.assign({},S.whoDraft);S.set.whoMode="only"}S.whoDraft=null;S.stack.pop();render();return 1}
  if(c==="into"){if(!S.set.into[v]&&Object.keys(S.set.into).filter(k=>S.set.into[k]).length>=INTO_MAX){toast(`Up to ${INTO_MAX}. Tap one to remove it first.`);return 1}S.set.into[v]=S.set.into[v]?0:1;render();return 1}
  if(c==="intosug"){const i=document.querySelector(".phone .tin");if(i){i.value="";i.dispatchEvent(new Event("input"))}toast(v?`Thanks. We’ll look at adding “${esc(v)}”.`:"Thanks.");return 1}
- if(c==="btday"){const [i,j]=v.split(":").map(Number),w=BT()[i];w.d=w.d.includes(j)?w.d.filter(x=>x!==j):[...w.d,j];render();return 1}
- if(c==="bttime"){const [i,t]=v.split(":");BT()[+i].t=t;render();return 1}
- if(c==="btadd"){BT().push({d:[5],t:"aft"});render();return 1}
- if(c==="btdel"){BT().splice(+v,1);render();return 1}
+ if(c==="btday"){const b=BT(),j=+v;b.days=b.days.includes(j)?b.days.filter(x=>x!==j):[...b.days,j];render();return 1}
+ if(c==="bttime"){const b=BT();b.times=b.times.includes(v)?b.times.filter(x=>x!==v):[...b.times,v];render();return 1}
+ if(c==="btscope"){BT().scope=v;render();return 1}
+ if(c==="btedit"){const b=BT(),g=btGuess();if(g&&!b.set){b.scope=g.scope;b.times=[...g.times]}b.edit=true;render();return 1}
+ if(c==="btok"){const b=BT(),g=btGuess();Object.assign(b,{scope:g.scope,days:[],times:[...g.times],set:true,edit:false});S.sheet=null;render();toast("Best time saved");return 1}
+ if(c==="btdone"){const b=BT();b.set=true;b.edit=false;S.sheet=null;render();toast("Best time saved");return 1}
  if(c==="appear"){S.set.appear=v;S.sheet=null;render();return 1}
  if(c==="petab"){S.pTab=v;render();return 1}
  if(c==="badgeedit"){S.bDraft=(S.badges||[]).filter(k=>k&&BADGES[k]&&BADGES[k][2]());push("badges");return 1}
@@ -2944,11 +2964,15 @@ function mepvBody(){return SCR._mepvB()}
 /* profile badges (11/16): say who you are, invite a plan, never rank people. [label, value, unlocked?] */
 /* "Best time to catch me" (11/25): the user fills it in themselves — days + a time of day, one or more rows */
 const DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-const BTT={morn:["Mornings","Before noon"],aft:["Afternoons","Noon – 5 PM"],eve:["Evenings","After 7 PM"]};
-const BTI={moon:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',sun:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>'};
-const BT=()=>S.btime||(S.btime=[{d:[0,1,2,3],t:"eve"}]);
-const btDays=d=>{d=[...d].sort((a,b)=>a-b);const k=d.join("");if(!d.length)return "No days";if(k==="0123456")return "Every day";if(k==="01234")return "Weekdays";if(k==="56")return "Weekends";if(d.length>=3&&d[d.length-1]-d[0]===d.length-1)return DN[d[0]]+" – "+DN[d[d.length-1]];return d.map(i=>DN[i]).join(", ")};
-const btTitle=()=>{const w=BT().find(x=>x.d.length);if(!w)return "Not set";const wk=w.d.every(i=>i<5),we=w.d.every(i=>i>4),pre=wk?"Weekday":we?"Weekend":btDays(w.d);return w.t==="eve"?(wk?"Weeknights":we?"Weekend nights":pre+" nights")+" after 7":pre+" "+BTT[w.t][0].toLowerCase()};
+const BTT={morn:["Mornings","Before noon"],lunch:["Lunch","Noon – 2 PM"],aft:["Afternoons","2 – 6 PM"],eve:["Evenings","6 – 10 PM"],late:["Late","After 10 PM"]};
+const BTI={moon:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',sun:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'};
+/* Best time（12/1 Dakota）：有计划数据时先猜一个让你确认（guess）；没数据或点 Change 时自己选：平时 / 周末 / 挑几天 + 时段（多选） */
+const BT=()=>S.bt||(S.bt={scope:"wk",days:[],times:["eve"],set:false,edit:false});
+const btGuess=()=>fresh()?null:{scope:"wk",days:[],times:["eve"],why:"4 of your last 6 plans were after 6 PM on a weekday."};
+const btDays=d=>{d=[...d].sort((a,b)=>a-b);const k=d.join("");if(!d.length)return "";if(k==="0123456")return "Every day";if(k==="01234")return "Weekdays";if(k==="56")return "Weekends";return d.map(i=>DN[i]).join(", ")};
+const btWhen=b=>b.scope==="wk"?"Weekday":b.scope==="we"?"Weekend":btDays(b.days);
+const btTimes=b=>Object.keys(BTT).filter(t=>b.times.includes(t));
+const btTitle=(b=BT())=>{const ts=btTimes(b),w=btWhen(b);if(!b.set||!ts.length||!w)return "Not set";const tl=ts.map(t=>BTT[t][0].toLowerCase());return b.scope==="pick"?w+" · "+tl.join(", "):w+" "+tl.join(", ")};
 const fresh=()=>!!S.fresh;
 const BADGES={
  spot:["Go-to spot",()=>"Leo’s Taqueria",()=>!fresh()],
@@ -2970,7 +2994,7 @@ const BSV={
  spark:'<path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/>',
  crown:'<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/>',
  bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>'};
-const BSHORT={spot:()=>"Leo’s",want:()=>String(Object.keys(S.want||{}).filter(k=>S.want[k]).length),connector:()=>"6",down:()=>"Tacos",time:()=>{const w=BT().find(x=>x.d.length);return w?(w.t==="eve"?"After 7":BTT[w.t][0]):"Add"},host:()=>"5",first:()=>"8"};
+const BSHORT={spot:()=>"Leo’s",want:()=>String(Object.keys(S.want||{}).filter(k=>S.want[k]).length),connector:()=>"6",down:()=>"Tacos",time:()=>{const b=BT(),ts=btTimes(b);return b.set&&ts.length?BTT[ts[0]][0]:"Add"},host:()=>"5",first:()=>"8"};
 const BCAP={spot:"Go-to spot",want:"Places to go",connector:"Introduced",down:"Down for",time:"Best time",host:"Hosted",first:"First to join"};
 const BART=k=>BICO[k]?`<span class="bart"><img src="/hifi/assets/bi-${k}.png" alt="" draggable="false"></span>`:"";
 const bInner=k=>{const c=BICO[k]||["spark","#f2f2f7","#6e6e73"];return `${BART(k)||`<span class="bic" style="background:${c[1]};color:${c[2]}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${BSV[c[0]]}</svg></span>`}<b class="bv">${esc(BSHORT[k]?BSHORT[k]():BADGES[k][1]())}</b><small class="bl">${BCAP[k]||BADGES[k][0]}</small>`};

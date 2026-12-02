@@ -115,6 +115,32 @@
 - 不算选中、用实心主色的：注册进度条、翻页点的当前点、发送按钮、开关打开。
 - 深色的 toast、引导提示是浮层，不是选中，保持深色。
 
+### 控件对照（12/1，Expo 那边量出原型和规则不一致后补齐）
+- chip（筛选、兴趣、时间、快捷回复、地图上的时间 chip、详情里的 “Copy”）：高 36，左右 16，15/600，图标和字 8，胶囊，不加描边。选中见「选中状态」。
+- 小号 chip：高 32，左右 12，13/600，图标和字 4。只用在一行要并排放 5 个以上、空间又挤的地方：换装页的分类 tab、Best time 里的星期和时段。星期那排平分宽度，不留左右内边距。（12/1，Dakota 同意）
+- 标签（只读，点不了）：高 24，左右 8，13/600，比如兴趣标签、“Hidden”。
+- 小按钮（Join、Directions、Surprise me…）：高 40，左右 16，15/600，不换行。页面头部右边的文字按钮也是它。
+- 主按钮：高 52，17/600。
+- 文字按钮（Cancel、Back、Not this time）：高 40，没有底色。导航栏里的文字按钮 17/600 主色。
+- 分段选择器：轨道 40、内边距 3、每段 34；地图上的 Plans / Spots 一样大，只是玻璃底。
+- 弹出菜单：圆角 16，内边距 8，每项内边距 12、16/400（像 iOS 菜单，常规字重），当前选中项前面的勾用主色。
+- 行里的标题都是 17/600（列表行、灰卡行、地点块、个人页行）；正文里加粗的几个字用 600，字号跟着正文 16。
+- 地图上选中的地点图标：浅紫底 + 紫色图标（跟选中的 pin 一样），不用黑。
+- Discover：头部一行 52–100（左关闭、右 “1 of 3”），下面 8 开始是小字 13/600 + 大标题，标题区到卡片 16。
+
+### Expo 对完后补的 5 处（12/1）
+- 子页面头部右边只放 44 圆形按钮或留空。Make a plan 的 “Surprise me” 改成 44 圆形骰子按钮（读屏文字仍是 “Surprise me: new place and time”），标题 “New plan” 保持在正中不被挡。
+- 没有头像的灰卡行（比如 People 的 Lists）最小高 52，和分组列表行一样；有头像的灰卡行是 68。
+- 地图 Plans / Spots：没选中 400 灰字、选中 600，跟基础分段一样。
+- 标题区的说明小字在标题上面或下面，和标题之间都是 4（Discover 的 “Today’s picks” 在标题上面）。
+- 遮罩和浮层（tokens.ts 加了对应的值）：
+  - `color.scrim` rgba(60,60,67,.18) + 模糊 2：sheet 后面。
+  - `color.veil` rgba(242,242,247,.35)：Free now 面板后面，只是轻轻压暗地图。
+  - `color.popover` rgba(255,255,255,.9) + 玻璃模糊：Free now 面板、弹出菜单这类浮在内容上的面板。
+  - `shadow.popover` 0 16px 40px rgba(0,0,0,.14)：菜单和面板共用（原来菜单是 0 12px 34px .16，已统一）。
+  - 分段滑块阴影只用 `shadow.thumb`（地图分段原来 .08，已统一成 .12）。
+- 地图右边 “有空” 一列（只这一个组件用，不做通用 token）：宽 52，离右边 16（原来 14，不在间距档里），上下内边距 4 / 8；头像 44（原来 40，不在头像档里），相互叠 12；最上面的 “+” 是 44 圆形，和地图上其他图标按钮一样，下面隔 8；底部 “free” 11/600，和上面隔 4。
+
 ## Figma（design-system 文件 → 页面「HB · Components」）
 - 变量（Hourberry 集合）：color/g1 g2 faint red accent-soft accent-press glass；radius/sheet 24、card 16、control 12、pill；space/4…48。每个都写了用在哪、哪天定的。
 - 文字样式：HB/Large title 30、HB/Big 26、HB/Title 22 Bold、HB/Row title 17 Semibold、HB/Button 17 Semibold、HB/Body 16、HB/Control 15 Semibold、HB/Secondary 13、HB/Group label 12、HB/Map label 12 Bold、HB/Caption 11 Semibold（12/1 加）。

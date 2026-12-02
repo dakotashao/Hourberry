@@ -273,3 +273,30 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 检查：所有页面和弹层重新抓了计算后的颜色，黑底只剩二维码、头像字母、toast、引导提示。
 - 删掉了废弃的 “Your berry” 弹层（最早的字母头像形状选择器，原型里已经没有入口）和它的样式、动作。
 - 提交：02d4d14
+
+## 2026-12-01 · 按 Expo 那边量出的差异，把原型对齐规则
+- chip 左右 12 → 16，34 / 32 高的都改成 36，13/700 的 chip 改成 15/600；兴趣 chip 选中和 “More” 去掉描边。
+- 地图 Plans / Spots 44 → 40（轨道 3，每段 34）。
+- Discover 头部一行 44 → 48，标题区到卡片 14 → 16，小字 15 → 13。
+- Make a plan 的 “Surprise me”：36 高 13/700 的 chip → 40 高 15/600 的小按钮；搜索的 Cancel 改成文字按钮。
+- 弹出菜单：16/600 → 16/400，勾从黑色改成主色，内边距 6 → 8。
+- 顺带查出来的：行标题 16/600、16/700、15/700 → 17/600；Plan 按钮 16 → 17；邀请里的按钮 36 → 40；“Plan here” 50 → 52；Back 32 → 40；地图选中的地点图标从黑色改成浅紫；地图聚合数字 800 → 600。
+- 检查：所有页面和弹层重新抓了计算后的样式，跑了字号字重、按钮高度、chip 高度和内边距的规则检查，只剩规范里写明的例外。
+- 加了“小号 chip”一档（32 高、左右 12、13/600）：换装页的分类 tab、Best time 的星期和时段改回小号，因为改成 36 以后一行放不下（Extras、Sun 被挤出去）。
+
+## 2026-12-01 · “Best time to catch me” 简化（Dakota 选 C + B+）
+- 有计划数据：先显示系统猜的结果和依据，Looks right / Change 两个按钮。
+- 没数据或点 Change：分段 Weekdays / Weekends / Pick days（选 Pick days 才出现星期）+ 时段多选（Mornings、Lunch、Afternoons、Evenings、Late），只有一组，去掉了 “Add another time”。
+- 徽章显示成一句话，比如 “Weekday evenings”、“Tue, Thu · evenings, late”。
+- sheet 里的 chip 改成灰底（原来是地图用的白底带阴影，在白色弹层上看不出边）。
+- 规则写进 RULES.md §14。选项页保留在单独的预览里（现在 / A / B / C / B+）。
+- Chats 页 PLANS 空状态文案：“When you join a plan, its group chat shows up here.” → “No plan chats yet.”（原来折成两行，Dakota 选的短句）。
+
+## 2026-12-01 · Expo 对完后剩下的 5 处
+- Make a plan：“Surprise me” 从 148 宽的小按钮改成 44 圆形骰子按钮，“New plan” 不再被挡。
+- People 的 Lists 行 44 → 52 高。
+- 地图 Plans / Spots 没选中 600 → 400。
+- Discover：“Today’s picks” 和大标题之间 0 → 4。
+- 地图 “有空” 一列：离右边 14 → 16，头像 40 → 44，叠 10 → 12，内边距和间隔改到 4 / 8。弹出菜单阴影和 Free now 面板统一成 shadow.popover；地图分段滑块阴影统一成 shadow.thumb。
+- 规范补了 scrim / veil / popover / shadow.popover 和这一列的尺寸，tokens.ts 同步。
+- 文案：“…can take a seat.” → “…can join.”；“Your friends take a seat right away.” → “Your friends join right away.”（统一用 Join，Dakota 同意）。
