@@ -34,7 +34,7 @@
 - 理由：房主有选择权，没被选上的人会怪他。
 - "Held" 只在房主自己留座时出现（RULES §4 留座），别处不写。
 
-### 4. 房主页 · 已定（12/2，B，原型已做）
+### 4. 房主页 · B 原型已做；12/2 重新考虑（C：页面本身就能改，点哪改哪）
 - 房主的 plan 页分段 Details / Chat / Manage，只有房主有 Manage；有人等 Let in 时标签上红色数字。Details 和参加的人看到的一样。
 - Manage 从上到下：时间 / 地点 / 人数 / 谁能看到（点一行进编辑，没有单独 Edit）→ Wants to join（Let in、×；满了 Let in 变灰 “Full”）→ Invited（还没回的）→ Waitlist（满了才出现，“You invited · waiting since 7:02”，下面 “When a seat opens, they all get a ping. First to join gets it.”）→ Who’s in（你 · host 最上，别人右边 × 移出）→ Left（只有房主看得到，“Left at 6:35 PM”）→ Stop new people joining / Who can join → Call it off。
 - 移出一个人、有人排队时：toast “Noor removed · Theo and Bea got a ping”。
@@ -136,10 +136,10 @@
 - Send 消息：消息马上出现，旁边一个小灰钟；失败了变成红色 "Not sent · Tap to retry"。
 - 会花钱或改别人状态的（Call it off、Remove、Block）：按钮里放小转圈，点不了第二次，成功了才关弹窗。
 
-### 21. 两个人抢最后一个座位，我慢了一步 · 待确认（12/2）
-- 卡片（和取消 / 移出同一种弹窗），上面一颗果子表情（插画在做，先用 Berry States 里的 “Left the plan” 占位）。
-- 被邀请的人："Someone just took the last seat" / "Wait in line and we’ll ping you if a seat opens." [Join waitlist] [Keep exploring]。
-- 没被邀请的人（不能排队）：同一标题 / "There’s more going on tonight." [Keep exploring]。
+### 21. 两个人抢最后一个座位，我慢了一步 · 已定（12/2）
+- 卡片（和取消 / 移出同一种弹窗），上面是震惊的 raspberry（`assets/il-missed.svg`，Figma visual branding 里的矢量）。
+- 被邀请的人："The last seat was taken" / "We’ll ping you if a seat opens." [Join waitlist] [Keep exploring]。
+- 没被邀请的人（不能排队）：同一标题 / "More going on tonight." [Keep exploring]。
 - Keep exploring 回到他来的地方：Discover → 下一张卡；地图 → 回地图；邀请 → 回 Plans。
 
 ## 六、新用户 / 关系
@@ -147,18 +147,18 @@
 ### 22. 只有 1–2 个朋友 · 建议
 - 地图：照常显示他们的局 + 朋友的朋友的局（RULES §14 推荐至少是朋友的朋友）。
 - free 那一列：只有你自己时，只显示你的果子和 "+"，不放空位。
-- Discover：推荐不够 3 张时有几张放几张，最后一张固定是：
-  "That’s everything for now" / "More friends, more plans." [Add people] [Let friends know you’re free]
+- Discover：推荐不够 3 张时有几张放几张，不加结束卡（左右翻的卡，翻到最后就是结束）。圆点下面一行灰字 "That’s all for today · New plans tomorrow."。已定（12/2）
+- 一张推荐都没有：整张卡，睡着的蓝莓（st-dnd，和 nofriends 同一张）+ "That’s all for today" / "New plans tomorrow." [Add people] [Let friends know you’re free]。
 - 0 个朋友：已有（nofriends）。
 
-### 23. 我被别人 Block · 已有规则，补显示
-- 对方的个人页：看得到名字和果子，下面一行灰字 "You can’t message Taylor"。看不到 Add、Message。
-- 不写 "blocked"。
-- 私信：发送失败，消息下面红字 "Not delivered"（RULES §3）。
-- 对方的局我看不到（包括 via）。
+### 23. 我被别人 Block · 已定（12/2，照 Instagram）
+- 被拉黑的人看到的我，和删号一模一样：灰色果子 + "Hourberry user"。点进来是 "This account isn't available"。分不出是被拉黑还是删号。
+- 搜不到我；我的局他看不到（包括 via）。不推送，任何地方都不写 "blocked"。
+- 旧聊天留着，输入框没了（不再显示 "Not delivered"，红字会暴露）。他发过的 plan 邀请变成 "Plan no longer available"。
+- 共友的局里还是可能遇到，沿用 RULES §3 加入前的提醒。
 
 ### 24. 我加了别人，对方还没加回 · 建议
-- 对方个人页：按钮从 "Add" 变成灰色 "Requested"，点一下可以 "Cancel request"。
+- 对方个人页：按钮从 "Add" 变成灰色 "Requested"，点一下可以 "Cancel request"。没有 Message：不是好友就不能发消息（12/2）。
 - People 页：不放进朋友列表；放在 Add 菜单里一组 "Sent · 2"。
 - 对方那边：People 页顶部 "Taylor wants to add you" [Add back] [Not now]。"Not now" 不告诉我。
 - 请求 30 天没回就自动消失，两边都不提示。
@@ -169,7 +169,7 @@
 
 ### 时间
 25. **跨午夜的 plan**（11 PM–1 AM）：时间写 "Tonight 11:00 PM–1:00 AM"；第二天凌晨列表里还算 "Tonight"，过了结束时间才算过去。
-26. **我加入的两个 plan 时间重叠**：第二个点 Join 时弹窗 "This overlaps with Climbing (7–9)." [Join anyway] [Cancel]。不禁止。
+26. **我加入的两个 plan 时间重叠** · 已定（12/2，原型已做）：不弹窗。卡片时间那行下面一块黄色提醒（日历图标）"Overlaps Tacos"，点 Join 直接加入。不禁止。跟 "Runs past 9:00 PM"（时钟图标）同一种样式（STYLE-SPEC 黄色）。
 27. **只定了日期的 plan，到了那天还没定时间**：当天早上提醒房主 "Pick a time for Saturday?"；中午还没定，卡片写 "Time TBD · ask Jess"。
 28. **Must fill 没凑够人**：截止时间到了自动取消，推送 "Climbing didn’t fill up, so it’s off."，其余同第 12 条。
 29. **出门旅行（时区变了）**：时间一律按 plan 所在地显示；和手机时区不同时，后面加时区 "8:00 PM PT"。
@@ -180,7 +180,7 @@
 32. **房主改时间时有人已经在路上**：就是第 11 条，改动推送照常发；开始前 1 小时内改时间，推送带声音。
 
 ### 账号
-33. **对方删号**：果子变成灰色问号果子，名字写 "Deleted account"；旧聊天保留，不能回复。
+33. **对方删号** · 已定（12/2）：灰色果子（只有眼睛）+ "Hourberry user"，和被拉黑一样（照 Instagram 的 "Instagram User"）。旧聊天保留，不能回复；他发的 plan 邀请变成 "Plan no longer available"。
 34. **两个朋友同名**（两个 Sam）：名字后面带 username 首段，"Sam · @samk"，只在会搞混的地方加（同一个列表、同一个 plan 里）。
 35. **名字里有 emoji**：用户自己输入的可以显示（我们不在 UI 里用 emoji，但不改用户的名字）；算进字数上限。
 

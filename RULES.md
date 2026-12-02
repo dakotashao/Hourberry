@@ -33,9 +33,9 @@
 
 | | Mute | Remove friend | Restrict | Block |
 |---|---|---|---|---|
-| 对方会不会知道 | 不会 | 不通知，但可能慢慢发现 | 不会 | 会察觉 |
+| 对方会不会知道 | 不会 | 不通知，但可能慢慢发现 | 不会 | 不会：他看到的我和删号一样（"Hourberry user"） |
 | 好友关系 | 保留 | 解除，双方都可以再加 | 保留 | 解除，他不能再加你 |
-| 私信 | 正常，只是不推送 | 旧聊天留着，不能发新消息 | 他那边显示正常发出，你收不到 | 发送失败 |
+| 私信 | 正常，只是不推送 | 旧聊天留着，不能发新消息 | 他那边显示正常发出，你收不到 | 旧聊天留着，输入框没了，不显示发送失败 |
 | 你的 I'm free | 他照常看得到 | 看不到 | 看不到 | 看不到 |
 | 你 host 的局 | 他照常看得到 | 看不到；开了 Friends can bring friends 可能通过 via 看到 | 看不到 | 看不到，包括 via |
 | 共友的局 | 正常 | 正常 | 正常 | 正常 |
@@ -43,6 +43,8 @@
 | 你的 Picks | 正常 | 正常 | 不推荐有他的局 | 不推荐有他的局 |
 
   - 被 Restrict 的人永远不会知道。
+  - Block 照 Instagram：被拉黑的人看到灰色果子 + "Hourberry user"，点进来 "This account isn't available"，搜不到；和删号完全一样，所以分不出来。任何地方都不写 blocked。
+  - 不是好友不能发私信（包括 Requested 还没通过的）。
   - 加入时的弹窗："Taylor is going. You'll both be in this plan and see each other in the chat." [Join anyway] [Cancel]
   - Remove friend 之后，双方都不会再出现在对方的 People you may know 里。
 
@@ -83,7 +85,7 @@
 
 ## 9a. 地图和 Discover 的分工
 - ⬜ 地图：公开的局（On the map），被允许的朋友都看得到，自己逛。
-- ⬜ Discover：只放不公开的局（A few who fit），每次 3 张，只推给有空、合适的人。地图上已有的局不进 Discover。（原型里的推荐还是 Tacos / Climbing 这些地图上的局，要换成不公开的局。）
+- ⬜ Discover：只放不公开的局（A few who fit），每次 3 张，只推给有空、合适的人。不够 3 张时有几张放几张，不加结束卡，圆点下面一行灰字 "That’s all for today · New plans tomorrow."；一张都没有时才放整张空卡。地图上已有的局不进 Discover。（原型里的推荐还是 Tacos / Climbing 这些地图上的局，要换成不公开的局。）
 - ✅ Discover 页标题 "Just for you"，下面 "Quiet plans till 9 · Not on the map"。
 - ⬜ 每张都必须有理由行，这是这类局的钩子。
 

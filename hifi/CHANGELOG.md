@@ -366,3 +366,22 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 测试入口：`jump('host')`（房主页，带演示数据）、`jump('manage')`（直接到 Manage）。
 - RULES §14 同步。
 
+
+## 2026-12-02 · Edge cases 定稿：抢座、Discover 最后一张、时间重叠、删号 / 拉黑
+- 只改规则文档和预览页，原型还没动。
+- 抢最后一个座位：标题 “The last seat was taken”；被邀请的人 “We’ll ping you if a seat opens.”，没被邀请的 “More going on tonight.”。插画是震惊的 raspberry，新文件 `assets/il-missed.svg`（从 Figma visual branding 导出）。
+- Discover 最后一张：插画用 st-dnd（和 nofriends 同一张）。
+- 时间重叠：去掉弹窗，改成时间那行下面一行 “Overlaps with Climbing 7–9 PM”，点 Join 直接加入。
+- 删号和拉黑显示一样：灰色果子 + “Hourberry user”，旧聊天留着不能回，plan 邀请变成 “Plan no longer available”。
+- RULES §3：Block 后对方不会察觉（不显示发送失败）；不是好友不能发私信（Requested 也不行）。
+- EDGE-CASES 第 4 条：房主页重新考虑（C：点哪改哪）。
+- Discover 最后一张文案改成 “That’s all for today” / “New plans tomorrow.”（RULES §4、EDGE-CASES 第 22 条同步）。
+- STYLE-SPEC 新增「卡片高度」：Discover 卡一样高、撑满、最高 560、内容居中；其他卡跟内容走；不写死高度。
+- Discover 去掉结束卡：不够 3 张时圆点下面一行灰字 “That’s all for today · New plans tomorrow.”；0 张才放整张空卡（RULES §4、EDGE-CASES 第 22 条）。
+
+## 2026-12-02 · 黄色提醒块
+- 改之前的版本存在 `hifi/versions/2026-12-02d-before-warn-yellow.html`。
+- 新 token：`--warn-bg` #FFF7E0、`--warn` #B26A00。
+- 卡片上原来粗体的 “Overlaps Tacos” / “Runs past 9:00 PM” 改成黄色块（圆角 12、内边距 12、左边图标：重叠用日历，超时用时钟）。
+- Make a plan 里 “Runs past 9:00 PM, when you said you’re free till.” 缩成 “Runs past 9:00 PM”，同样的黄色块（两处）。
+- STYLE-SPEC 颜色加黄色；EDGE-CASES 第 26 条同步。

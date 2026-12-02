@@ -10,6 +10,8 @@
   --red:#ff383c;
   --accent-press:#3e34bd;
   --accent-tint:#edecfb;
+  --warn-bg:#fff7e0;
+  --warn:#b26a00;
   --accent:#4a3fd8;
   --canvas:#f2f2f7;
   --g4:#6e6e73;
@@ -337,6 +339,8 @@ p.small.et{margin-top:8px}
 .sh-card .sx{display:none}
 .vbot .vmeta svg{opacity:.7}
 .vext2{display:flex;gap:8px;flex-wrap:wrap}
+.warnb{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:12px;border-radius:12px;background:var(--warn-bg);color:var(--ink);font-size:15px;font-weight:600;line-height:1.3}
+.warnb svg{width:18px;height:18px;flex:none;color:var(--warn)}
 .vext2 em{font-style:normal;color:var(--ink)}
 .vext2 i{font-style:normal;font-size:13px;font-weight:600;background:var(--g1);border-radius:999px;padding:4px 8px}
 .place.sel{background:var(--ink);color:#fff;transform:translate(-50%,-50%) scale(1.12);z-index:6;box-shadow:0 6px 16px rgba(0,0,0,.2)}
@@ -2142,14 +2146,16 @@ function bunch(k,joining,mode){const p=PL[k],others=byClose(p.ppl.filter(x=>x!==
 function placeRowV(k){const p=PL[k],before=p.home&&!S.joined[k];const askFirst=p.home&&P[p.host].fof;
  return before?`<div class="vplace"><span class="ic">${I.pin}</span><span class="tx"><b>${p.area}</b><small>${askFirst?"Address after "+P[p.host].n+" says yes":"Address after you join"}</small></span></div>`
   :`<button class="vplace" data-a="dir:${k}" aria-label="Directions to ${p.place}"><span class="ic">${I.pin}</span><span class="tx"><b>${p.place}</b><small>${p.addr}</small></span><span class="go">Directions</span></button>`}
+const WARNI={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+const WARNB=(ic,t)=>`<div class="warnb">${WARNI[ic]}<span>${t}</span></div>`;
 function vcard(k,joining,mode){const p=PL[k],L=left(k),fT=S.free,past=fT&&p.day===0&&p.e>fT,sheet=mode==="sheet",started=p.day===0&&p.s<=NOW;
  const seat=L<=0?"Full · waitlist":p.seats>=10?`${p.seats-L}/${p.seats} going`:`${L} seat${L>1?"s":""} left`;
  const note=p.notes[0]?`<span class="vnote"><b>${P[p.notes[0][0]].n}</b> ${esc(p.notes[0][1])}</span>`:"";
  const why=p.why?`<span class="vwhy">${fc([p.whyP],20)}${p.why}</span>`:"";
- const warn=!S.joined[k]&&clashWith(k)?`Overlaps ${PL[clashWith(k)].short}`:past?`Runs past ${hm(fT)}`:"";
+ const warn=!S.joined[k]&&clashWith(k)?WARNB("cal",`Overlaps ${PL[clashWith(k)].short}`):past?WARNB("clock",`Runs past ${hm(fT)}`):"";
  const when=p.day===0?(started?"Started "+Math.round((NOW-p.s)*60)+" min ago":"Tonight "+span(p)):dShort(offOf(p))+" "+span(p);
  const ext=[p.cost,p.age].filter(Boolean);
- return `<div class="vcard ${sheet?"insheet":""}" style="--ht:${HT(p.host)}" ${sheet?"":`data-a="opencard" id="vcard"`}><div class="vhero">${note}${bunch(k,joining,mode)}</div><div class="vbot"><div class="vtt"><span class="t">${p.t}</span>${sheet?"":`<button class="vsave ${S.saved[k]?"on":""}" data-a="save:${k}" aria-label="${S.saved[k]?"Saved to your map. Remove":"Save to map, decide later"}">${I.pinplus}</button>`}</div><span class="vmeta"><span>${I.clock}${when}</span><span>·</span><span>${goIcon(p)}${miOf(p)}</span></span>${warn||ext.length?`<span class="vext2">${warn?`<em>${warn}</em>`:""}${ext.map(e=>`<i>${e}</i>`).join("")}</span>`:""}${placeRowV(k)}</div></div>`}
+ return `<div class="vcard ${sheet?"insheet":""}" style="--ht:${HT(p.host)}" ${sheet?"":`data-a="opencard" id="vcard"`}><div class="vhero">${note}${bunch(k,joining,mode)}</div><div class="vbot"><div class="vtt"><span class="t">${p.t}</span>${sheet?"":`<button class="vsave ${S.saved[k]?"on":""}" data-a="save:${k}" aria-label="${S.saved[k]?"Saved to your map. Remove":"Save to map, decide later"}">${I.pinplus}</button>`}</div><span class="vmeta"><span>${I.clock}${when}</span><span>·</span><span>${goIcon(p)}${miOf(p)}</span></span>${warn}${ext.length?`<span class="vext2">${ext.map(e=>`<i>${e}</i>`).join("")}</span>`:""}${placeRowV(k)}</div></div>`}
 function picks(){const L=pickList(),i=Math.min(S.pick,Math.max(0,L.length-1)),k=L[i];
  if(L.length)S.picksSeen=true;const freeTx=S.freeAll?"Free tonight":"Free till "+hm(S.free);
  const head=`<div class="pktop"><button class="circ" data-a="pkclose" aria-label="Close picks">${I.x}</button>${L.length?`<span class="small">${i+1} of ${L.length}</span>`:""}</div><div class="pkh"><p class="kick">Today’s picks${dLeft()?" · "+dLeft()+" to decide":""}</p><h1><button data-a="sheet:free:disc" aria-label="${freeTx}. Change time">${freeTx}${I.chev}</button></h1></div>`;
@@ -2241,7 +2247,7 @@ const SCR={
    <p><span class="cw">from</span> <button class="uv ${m.menu?"on":""}" data-a="mkmenu">${fc(m.aud==="fit"?["noor","theo"]:["jess","lena"],22)}${audTx()}</button></p>
    ${m.menu?`<div class="pop">${audOpts.map(([k,l,d])=>`<button data-a="mkaud:${k}">${m.aud===k?I.check:"<i></i>"}${l}<small>${d}</small></button>`).join("")}<button data-a="sheet:mkwho"><i></i>Choose people…</button></div>`:""}
   </div>
-  ${S.free&&m.off===0&&e>S.free?`<p class="warnl">Runs past ${hm(S.free)}, when you said you’re free till.</p>`:""}
+  ${S.free&&m.off===0&&e>S.free?WARNB("clock",`Runs past ${hm(S.free)}`):""}
   <div class="nlab">Note for everyone</div><div class="nb2"><textarea id="mknote" rows="1" placeholder="Like “I’ll grab a big table!”" maxlength="80" aria-label="Note for everyone">${esc(m.note)}</textarea></div>
   </div><div class="mkbar">${pl.isAddr||pl.isPin?`<button class="mktg" data-a="mkhide" role="switch" aria-checked="${!!m.hide}"><span class="t">Only people who join see the ${pl.isPin?"spot":"address"}<small>${m.hide?"Before that, friends see “"+esc(pl.area)+"”":"Friends can see it right away"}</small></span><span class="sw ${m.hide?"on":""}"></span></button>`:`<p class="small" style="color:var(--ink)">${(pl.addr||pl.n)+" · "+(pl.d||pl.mi)}</p>`}<p class="small">${mkSummary()}</p><button class="btn" data-a="mksend">${S.mk&&S.mk.edit?"Save changes":"Send plan"}</button></div></div>`},
  person({id}){const p=P[id],gs=S.groups,past=ARCH.map((a,i)=>[a,i]).filter(([a])=>a.ppl.includes(id)),both=PLACES.filter(pl=>(pl.wf||[]).includes(id)&&S.want&&S.want[pl.n]),r=(S.rel||{})[id],note=S.notes[id];
@@ -2305,7 +2311,7 @@ const SH={
   <div class="segc three" style="margin-top:12px"><span class="thumb" style="transform:translateX(${m.day*100}%)"></span>${[0,1,2].map(d=>`<button class="${m.day===d?"on":""}" data-a="mkday:${d}">${dayTx(d)}</button>`).join("")}</div>
   <div class="lab">Starts</div><div class="crow" style="flex-wrap:wrap">${slots.map(h=>`<button class="fchip ${m.s===h?"on":""}" data-a="mkst:${h}">${hm(h)}</button>`).join("")}</div>
   <div class="lab">How long</div><div class="crow">${[1,1.5,2,3].map(l=>`<button class="fchip ${Math.abs(len-l)<.01&&m.s!=null?"on":""}" data-a="mklen:${l}">${durTx(l*60)}</button>`).join("")}</div>
-  ${m.s!=null&&S.free&&m.day===0&&m.e>S.free?`<p class="small" style="margin-top:10px;color:var(--ink);font-weight:600">Runs past ${hm(S.free)}, when you said you’re free till.</p>`:""}
+  ${m.s!=null&&S.free&&m.day===0&&m.e>S.free?WARNB("clock",`Runs past ${hm(S.free)}`):""}
   <button class="btn" style="margin-top:16px" data-a="close" ${m.s==null?"disabled":""}>Done</button></div>`},
  mkwho(){const m=S.mk,pl=mkPl(),wantF=pl?(pl.wf||[]):[],freeF=Object.keys(P).filter(k=>P[k].free&&!wantF.includes(k)),rest=Object.keys(P).filter(k=>k!=="mia"&&!P[k].fof&&!["priya","omar","bea"].includes(k)&&!wantF.includes(k)&&!freeF.includes(k));
   const row=id=>`<button class="row" style="padding:8px 0" data-a="mkwhotog:${id}"><span class="pk2 ${m.who.includes(id)?"on":""}">${I.check}</span>${fc([id],40)}<span class="tx"><b style="font-size:16px">${P[id].n}</b><small>${wantF.includes(id)?"Wants to go here":P[id].free?(P[id].till?P[id].till.replace(/ ·.*$/,"").replace(/^till/,"Free till"):"Free now"):P[id].rel}</small></span></button>`;
