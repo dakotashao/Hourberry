@@ -301,3 +301,6 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 规范补了 scrim / veil / popover / shadow.popover 和这一列的尺寸，tokens.ts 同步。
 - 文案：“…can take a seat.” → “…can join.”；“Your friends take a seat right away.” → “Your friends join right away.”（统一用 Join，Dakota 同意）。
 - 提交：2925125
+
+## 2026-12-01 · tokens.ts 放进仓库
+- 原来只在交接包里的 tokens.ts 放到 `hifi/tokens.ts`，和 STYLE-SPEC.md 放在一起。以后 Expo 只要拉 GitHub 的 hifi/ 就能拿到原型、规范和 tokens。

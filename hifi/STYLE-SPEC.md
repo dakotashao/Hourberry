@@ -1,5 +1,8 @@
 # Hourberry 视觉规范 · Dakota 的决定
 
+> 同一套数值的代码版本在 `hifi/tokens.ts`（给 Expo 用）。改规范时两个文件一起改。
+
+
 原型（hifi/index.html）和 Expo App 都只用这一套。原型里 tokens 在唯一的 `<style>` 最上面的 `:root`。下面是逐项定下来的，没定的还在讨论。
 截图对比页：规范草稿（要选的）artifact。
 
