@@ -452,3 +452,4 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 地址行只在 “数字 + 空格 + 街名” 时出现（原来打 “950” 就冒出一个假地址）。Make a plan 里找地点也一样。
 - RULES 地图部分（“地址和落点”下面）加了这一条。版本：versions/2026-12-02n-before-search-full.html。
 
+- 地图搜索这批提交为 4795792。
