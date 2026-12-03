@@ -172,7 +172,14 @@
 - ✅ 通知设置：Plans while I’m free（弹窗）、New plans from friends（小圆点，默认关）、Morning recap。
 - ✅ 搜索可以搜区域（Hollywood 等），显示 "5 plans in Hollywood"。
 - ✅ 节日套装（12/1）：一整套造型（帽子 + 手上的东西）。当天参加或发起一个 plan 才能拿到。没拿到的显示原图 + 小锁 + 日期，能试穿，试穿时弹一个小提示说怎么拿；节日过了没拿到的照样显示，小锁 + “Missed”，拿不到了。Thanksgiving 免费，人人都有；不做 Fourth of July。套装和 Top / Extras 互相替换，不锁：穿上套装，原来的 Top 和 Extras 自动脱下（选回 No set 会还原）；穿套装时再选 Top 或 Extras，套装自动脱下。颜色、表情、背景随便选。
-- ✅ 房主页（12/2，B）：房主的 plan 页分段是 Details / Chat / Manage，只有房主有 Manage。Details 和参加的人看到的完全一样（房主相关的提示都移走了）。Manage 从上到下：时间 / 地点 / 人数 / 谁能看到（点一行进编辑，没有单独的 Edit）→ Wants to join（Let in / ×；满了 Let in 变灰 “Full”）→ Invited（还没回的）→ Waitlist（满了才出现：你邀请的人在排队，有人走了大家同时收到推送，先点先进）→ Who’s in（你在最上面；别人右边 × 移出）→ Left（只有房主看得到）→ Stop new people joining / Who can join → Call it off。有人在等 Let in 时，Manage 标签上显示红色数字。⋯ 菜单里房主只剩 “Manage plan” 一行。
+- ✅ 房主页（12/2，C）：没有 Details / Chat / Manage 分段。从上到下：总览卡（果子 + “3 going · 2 seats left ›” 点开人员抽屉；标题、时间、地点、谁能看到，点哪改哪）→ Wants to join（有人等才出现；写还剩几个位置；最多显示 3 个，多了 “See all”；满了 Let in 变灰 “Full”）→ 快开始时的人员状态 → Plan settings（Stop new people joining / Who can join）→ Call it off。
+  - 改时间：滚轮选日期 + 时间，长度不变；改地点：直接搜索。两种都写 “Save · 3 people get a ping”。
+  - 人员抽屉：“4 of 6 spots taken · Change”（改人数）→ 两行：Add people（打开选人：搜索 + 圆圈多选，底部 “Invite 2”；已邀请的变灰）/ Share invite link → Wants to join → Invited → Waitlist（满了才出现）→ Who’s in（× 移出）。
+  - 有人退出：房主收到通知 “Kai can’t make it anymore”，页面上不再列 Left。
+  - Chat 入口：加入后（包括房主）plan 页右下角一个浮动按钮 “Chat”，有未读显示数字；没加入的人没有。抽屉打开时被盖住。
+- ✅ 快开始（开始前 1 小时到结束）：plan 页一块 “Starts in 20 min”，按人列 Here / 8 min away · may be late（黄色）/ Not sharing，自己那行可以 Share location。群聊顶上只有一条时间条（时间 · 地点 · leave by + Directions），不放地图（12/2 照交接包改）；Share location 在 plan 页自己那行。
+- ✅ 列表（12/2）：选谁能看的地方只选不改（圆圈在左），下面 “+ New list” 和 “Manage lists ›”。编辑和新建是同一个界面：名字当标题、搜索、“In this list” / “Add from friends” 点圆圈加减，新建时多一个 “Start from a plan”。Close friends 不能删、不能改名，里面的人可以改。Lists 页没有 Edit，点一行就进编辑。
+- ✅ Directions 是次要按钮（白底），不用主色。
 - ✅ 房主取消 / 移出（12/2）：参加的人正开着这个 plan 时，屏幕中间弹窗（灰色遮罩）。取消："Jess called off Tacos at Leo’s" + 房主写的话（灰字，加引号；没写就不放）+ OK；点 OK 回到 Plans，这一行变灰写 "Jess called it off"，留到原定结束时间。移出："You’re no longer in Tacos at Leo’s" / "It’s off your plans now." + OK，不说是谁、为什么，Plans 里这一行直接消失。
 - ✅ 进行中（12/2）：卡片头图从房主一个人换成在场的人站一排（最多 4 颗）+ "Happening now" / "Noor, Jess + 6 are in"；时间行 "Started 12 min ago"；按钮 "Join now"。地图 pin 的浅紫胶囊从开始前 30 分钟一直显示到结束（开始后写 "Now"）。Home 列表右边时间换成主色 "Now"。
 - ✅ 地图标记（12/2，D3）：Plans 和 Spots 同一种标记——左边带小尖角的方块（Plans 放房主果子，Spots 放类别图标），右边一样高的标签只写一行名字；选中才多出第二行（Plans：时间 · 人数；Spots：谁想去）。缩小地图只剩方块。挤在一起的合成叠起来的方块 + 数字，点了放大。你加入的方块一圈主色；时间不合适 / 过去的变淡。
@@ -186,3 +193,43 @@
 - ✅ 列表里不放留言，留言在 plan 卡里看。
 - ✅ 列表行不放 Join：点一行打开 plan 卡，在那里加入。
 - ✅ Plans 和 Spots 两个图层都显示有空的那一列果子：这是"有人很有空"的信号，点开可以直接约他们。
+
+## 16. Chats 列表（12/2，照 chat 交接包）
+- ✅ 顶部搜索框，下面三个筛选 All / Plans / Friends。
+  - All：所有聊天按最后一条消息的时间排；发一条消息，这一行跳到最上面。
+  - Plans：按局的日子分组（Today / Saturday / Dec 12），右边写局的开始时间。
+  - Friends：只有私聊。
+  - 有未读的筛选按钮右上角有小圆点。
+  - 结束的局不在 Chats 里，去 Plans → Past 打开那个局，里面有它的聊天（只读）。
+- ✅ 列表时间：今天的只写几点（6:34 PM）；昨天写 Yesterday；这周写星期几（Mon）；更早写 "Dec 12"。
+- ✅ 局的头像：局的类别插图放在浅灰圆角方块里，不放人。私聊用对方的果子。
+- ✅ 私聊：
+  - 聊天记录最上面是大果子、名字、"● Free till 9:30 PM"、"You met at Rooftop hang · Fri"、View profile。
+  - 往下看消息时，大卡片滑出顶栏，顶栏才淡入小头像、名字、"● Free till 9:30 PM"。两个不同时出现。滑过的内容在顶栏下面淡出。
+  - 顶栏右边一直放日历加号（Make a plan）和 ⋯。
+  - 对方消息旁边不放头像。
+  - 对方有空时，聊天里插一行 "● Sam is free till 9:30 PM · Make a plan"，跟着聊天记录走；输入框上方不再放常驻的条。
+- ✅ 搜索聊天：结果分 Chats（名字命中）和 Messages（消息命中）两组，命中的字高亮。
+
+## 17. 聊天里面（12/2）
+- ✅ 输入框：左 + ／中间输入框，贴纸按钮在输入框里面右侧／右边麦克风，有字时变发送。
+  - 点 + 或贴纸，下面换出的面板跟键盘一样高（276），页面不跳。
+  - 贴纸面板打开时，贴纸按钮变成键盘图标，点了切回键盘。
+  - + 里有 Photos、Camera、Location；私聊多一个 Make a plan。+ 打开时按钮变成 ×。
+- ✅ 语音：按住麦克风录，往左滑取消，松手发送。播放时波形跟着走。
+- ✅ 贴纸：五个果子各一套，每套 12 个：I'M FREE、I'M IN!、OMW、5 MIN!、HERE!、WHERE R U?、SAVE ME A SEAT、SORRY…、HUNGRY、LOL、THAT WAS FUN、THANK YOU。你发的用你的果子，别人发的用他的果子。果子没有嘴；字是真文字（SF Pro Rounded／Nunito 900，#2A1F7A）。
+- ✅ 状态行：聊天中间一行灰字，前面一个小圆点，不放头像。绿点：`Sam is on the way`、`Sam is here`；橙点：`You're running 10 min late`；后面带 ` · 6:28 PM`。
+- ✅ 系统行（谁加入、改时间等）不放头像。
+- ✅ 已读：局里写 "Seen by Jess, Sam"，3 人以上写 "Seen by everyone"；私聊只写 "Seen"。
+- ✅ 时间分隔：一行灰字 "Friday 11:40 PM"，日子加粗。（12/2）
+- ✅ 长按一条消息：背景模糊，上面一排表情（❤ 👍 HA !! ?），消息浮起来，下面菜单 Reply / Copy / Report（自己的是 Unsend）。双击直接点红心。表情挂在泡泡角上，多人点了写数字。选中的表情用浅主色底。（12/2）
+- ✅ 回复：输入框上方出现 "Replying to Sam" + 原话，× 取消；发出去的泡泡里先显示一行引用。（12/2）
+- ✅ 私聊里的邀请：一张卡（类别图标、局名、时间地点、谁去了几人），按钮 Join / Details；加入后变 "You’re going"。（12/2）
+- ✅ 局群聊：对方消息放 32 果子头像，连着发的几条只在最后一条旁边放一个，名字在第一条上面。快捷回复（On my way / Here / 10 min late / Can't make it）只在今晚的局出现。
+- ✅ Can't make it：底部弹窗 "Can't make it?" / "Only Jess will know. Your seat opens up for someone else." / 红色 [Give my seat back] / 灰色 [Keep my seat]。选了以后聊天里只有你看到一行 "You gave your seat back · only Jess knows"。
+- ⬜ 还没定：群聊 + 里的 ETA / AA 分账；状态要不要同步到局群聊顶部那条。
+
+## 18. 局的类别（12/2）
+- ✅ 发起局时选 8 个大类之一：Eat / Coffee / Drinks / Outdoors / Active / Fun / Home / Anywhere。只分大类：tacos 归 Eat，唱 K、电影、桌游归 Fun，攀岩归 Active，爬山归 Outdoors，在谁家归 Home；没选的用 Anywhere（定位针）。
+- ✅ 图标是黄、奶油、浅紫、深紫的扁平插图，大多歪 10 到 20 度，房子是正的。
+- ✅ 用在：Chats 的局头像、个人页 Hosting 行（灰卡上放白色圆角方块）、Make a plan 的 “Let’s do ___” 小胶囊（白色圆里）。地图先不换（pin 是人）。（12/2）

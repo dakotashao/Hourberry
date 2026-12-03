@@ -99,19 +99,20 @@ export const font = {
 } as const;
 
 // Only these 8 sizes + 2 small exceptions, and 4 weights (400 / 600 / 700 / 800). No 500.
+// Line heights (12/2, option A = iOS): set lineHeight from here, never a multiplier.
 export const type = {
-  largeTitle: { fontSize: 30, fontWeight: '800', rounded: true },  // page titles
-  big:        { fontSize: 26, fontWeight: '700', rounded: true },  // Make-a-plan sentence, 3-up numbers, place title
-  title:      { fontSize: 22, fontWeight: '700' },                 // sheet titles, card titles
-  rowTitle:   { fontSize: 17, fontWeight: '600' },                 // list row titles, nav title
-  button:     { fontSize: 17, fontWeight: '600' },
-  body:       { fontSize: 16, fontWeight: '400' },                 // all body text (no 15 for body)
-  control:    { fontSize: 15, fontWeight: '600' },                 // small buttons, chips, segmented labels (unselected segment: 400, color.mute)
-  secondary:  { fontSize: 13, fontWeight: '400' },                 // distance, time, helper — color.mute
-  groupLabel: { fontSize: 12, fontWeight: '600', uppercase: true },// CLOSE FRIENDS — color.mute
+  largeTitle: { fontSize: 30, lineHeight: 36, fontWeight: '800', rounded: true },  // page titles
+  big:        { fontSize: 26, lineHeight: 32, fontWeight: '700', rounded: true },  // Make-a-plan sentence, 3-up numbers, place title
+  title:      { fontSize: 22, lineHeight: 28, fontWeight: '700' },                 // sheet titles, card titles
+  rowTitle:   { fontSize: 17, lineHeight: 22, fontWeight: '600' },                 // list row titles, nav title
+  button:     { fontSize: 17, lineHeight: 22, fontWeight: '600' },
+  body:       { fontSize: 16, lineHeight: 21, fontWeight: '400' },                 // all body text (no 15 for body)
+  control:    { fontSize: 15, lineHeight: 20, fontWeight: '600' },                 // small buttons, chips, segmented labels (unselected segment: 400, color.mute)
+  secondary:  { fontSize: 13, lineHeight: 18, fontWeight: '400' },                 // distance, time, helper — color.mute
+  groupLabel: { fontSize: 12, lineHeight: 16, fontWeight: '600', uppercase: true },// CLOSE FRIENDS — color.mute
   // exceptions — only where space is tiny:
-  mapLabel:   { fontSize: 12, fontWeight: '700' },                 // map pin titles, place names on the map
-  caption:    { fontSize: 11, fontWeight: '600' },                 // tab labels, badges/counts (700), pin time row, soon pill, chat sender name
+  mapLabel:   { fontSize: 12, lineHeight: 16, fontWeight: '700' },                 // map pin titles, place names on the map
+  caption:    { fontSize: 11, lineHeight: 13, fontWeight: '600' },                 // tab labels, badges/counts (700), pin time row, soon pill, chat sender name
 } as const;
 // Not part of the scale: sign-up "Hourberry" wordmark (use the wordmark image), the people-stepper
 // number 48, letters inside avatars (scale with the avatar), system UI (keyboard, alerts, time wheel).

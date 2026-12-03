@@ -385,3 +385,61 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 卡片上原来粗体的 “Overlaps Tacos” / “Runs past 9:00 PM” 改成黄色块（圆角 12、内边距 12、左边图标：重叠用日历，超时用时钟）。
 - Make a plan 里 “Runs past 9:00 PM, when you said you’re free till.” 缩成 “Runs past 9:00 PM”，同样的黄色块（两处）。
 - STYLE-SPEC 颜色加黄色；EDGE-CASES 第 26 条同步。
+
+## 2026-12-02 · 房主页 C、Chat 置顶、快开始人员状态、列表编辑
+- 改之前的版本存在 `hifi/versions/2026-12-02e-before-host-c.html`。
+- 房主页（C）：去掉 Details / Chat / Manage 分段。顶上 Chat 一行；总览卡（果子 + 人数胶囊点开人员抽屉 + “+ Invite”，标题 / 时间 / 地点 / 谁能看到点哪改哪）；Wants to join（还剩几个位置、最多 3 个 + See all）；Plan settings；Call it off。
+- 改时间用滚轮（日期 + 时 + 分 + AM/PM），改地点直接搜索；按钮写 “Save · 3 people get a ping”。
+- 人员抽屉：人数 Change、Invite people、Wants to join、Invited、Waitlist、Who’s in。Left 不再列出，改成给房主的通知 “Kai can’t make it anymore”。
+- 参加的人的 plan 页也去掉分段，加入后 Chat 一行在顶上；底部的 Chat 行删掉。
+- 快开始：“On the way” 地图换成人员状态列表（Here / 8 min away · may be late / Not sharing）；地图和 Share my location 搬到群聊顶上的卡片里。
+- 群聊里 “You started this plan” 重复两次，修了。
+- Directions 按钮改成白底次要按钮（plan 页、房主页、群聊）。
+- 列表：选谁能看的地方只选（圆圈在左），加 “Manage lists”；新建和编辑共用一个界面（名字当标题、搜索、点圆圈加减、Start from a plan）；Close friends 不能删不能改名；Lists 页去掉 Edit。
+- RULES §14、EDGE-CASES 第 4 条同步。
+- 修：Directions 白底按钮上的字也是白色，看不见；字改回黑色。
+- Chat 入口改成右下角浮动按钮（紫色 “Chat” + 未读数），去掉顶上的 Chat 行；plan 页底部留出 104px 不被挡。只有加入的人和房主有。改之前的版本存在 `hifi/versions/2026-12-02f-before-chat-first.html`。
+- Invite 不再是单独的按钮：去掉总览卡上的 “+ Invite”。人员抽屉最上面一节 “Invite”：Share invite link、按亲近程度前 3 个朋友（白底 Invite，点了变灰 “Invited”，这次打开不挪位置）、“See all friends · n” 展开全部 + 搜索。人满时标题写 “they’ll join the waitlist”。改之前的版本 `hifi/versions/2026-12-02g-before-invite-section.html`。
+- Invite 又改了一版（照 WhatsApp 群信息）：人员抽屉顶上只有两行 “Add people” / “Share invite link”。Add people 打开选人抽屉：搜索、圆圈多选、底部 “Invite 2”，已邀请的人变灰写 “Invited”，左上返回人员抽屉。上一版存在 `hifi/versions/2026-12-02h-before-invite-picker.html`。
+- 房主页人数胶囊旁边加一个白色圆形 “+”，点了直接打开 Add people（人员抽屉里的入口不变）。
+- 地图：你加入的局的方块边框从黑色改成主色（STYLE-SPEC 本来就写主色，原型写错了）。
+
+## 2026-12-02 · Chats（照另一个对话的 chat 交接包）
+- 改之前的版本存在 `hifi/versions/2026-12-02i-before-chat-handoff.html`。RULES 新加 §16 Chats 列表、§17 聊天里面、§18 局的类别。
+- 新素材：`assets/cat/`（8 个局类别插图）、`assets/stk/`（贴纸，5 果子 × 12）。
+- Chats：顶部搜索 + All / Plans / Friends 筛选（有未读的筛选右上角小圆点）；All 按最新消息排，发消息这一行跳到最上面；Plans 按局的日子分组，右边写开始时间；Friends 只有私聊。列表时间：今天几点 / Yesterday / 星期几 / 日期。
+- 局头像：类别插图放在浅灰圆角方块里（类别按局名、地点自动归：Eat / Coffee / Drinks / Outdoors / Active / Fun / Home / Anywhere）；私聊用对方果子。
+- 搜索：结果分 Chats 和 Messages，命中的字高亮，点 Messages 里的结果跳到那条并高亮。
+- 私聊：大卡片（果子、名字、● Free till…、You met at…、View profile），往下滑大卡片滑出后顶栏才淡入小头像 + 名字 + 状态；顶栏右边日历加号（Make a plan）和 ⋯；消息不放头像；输入框上方的“有空”条去掉，改成聊天里一行 “● Sam is free till 9:30 PM · Make a plan”。
+- 输入框：+ ／输入框（里面右边贴纸按钮）／麦克风，有字时变发送。+ 面板：Photos、Camera、Location，私聊多 Make a plan；+ 打开时转成 ×。贴纸面板 12 个（用你的果子），贴纸按钮变键盘图标。面板高 276。
+- 语音：按住麦克风录，左滑取消，松手发送；播放时波形跟着走。
+- 局群聊：对方消息 28px 果子头像（连发只在最后一条旁边），名字在第一条上面；快捷回复只在今晚的局出现，点了变成状态行（“You’re on the way · 6:40 PM”，迟到是橙点）。
+- 已读：局里 “Seen by Jess, Sam”，3 人以上 “Seen by everyone”；私聊 “Seen”。
+- Can’t make it：弹窗改成 “Can’t make it?” / “Only Jess will know. Your seat opens up for someone else.” / 红色 Give my seat back / Keep my seat；在聊天里选了以后留一行只有你看得到的 “You gave your seat back · only Jess knows”。
+- 地图不变。
+- Chats 照 STYLE-SPEC 过了一遍（改之前 `versions/2026-12-02j-before-chat-spec-pass.html`）：筛选 chip 改成 36 高 / 15/600 / 选中浅紫底紫字（不用黑）；未读数和小圆点改红色、11/700；列表行头像 44、标题 17/600、第二行 13、上下 12、最小高 68；Plans 分组日子改成时段标题 22/700；搜索分组标签 12/600 大写；Cancel 17/600；聊天正文 16、发言人名字 11/600；迟到点用 `--warn`；灰色都换成 token（faint / mute / g1）；面板底色用 `--g1`；“Make a plan” 小按钮 32 高胶囊；已读 13 常规；私聊大头像 56、顶栏小头像 22（头像只用 5 档）。
+
+## 2026-12-02 · 行高（Design System v2）
+- 定了行高（选项 A，跟 iOS 一样）：30/36 26/32 22/28 17/22 16/21 15/20 13/18 12/16 11/13。写进 STYLE-SPEC「字」和 tokens.ts（每档加 lineHeight）。
+- 原型：加 `--lh` 公式，`.phone *` 按各自字号算行高；删掉 23 处零散的 1.1 / 1.2 / 1.35 / 1.4 / 30px 等写法，只留控件里写死的单行行高。对比了地图、Plans、Chats、私聊、房主页、Plan 页、群聊、弹窗、People 九屏，没有错位。
+- Figma：HB 文字样式全部设了行高；HB/Large title 改成 SF Pro Rounded Heavy。design-system 文件新页「HB · Design System」：英文 v2（基础、组件、标注过的布局规则、插画），中文 v1 留档。新组件 Button / Chip / Tag / Icon button / Badge / Warning / Option row；新变量 color/warn-bg、color/warn。
+- 版本：versions/2026-12-02k-before-line-height.html。
+
+## 2026-12-02 · 类别插图用到所有表示“局的类型”的地方
+- 个人页 Hosting 行：左边旧的线条小图标换成类别插图（白色圆角方块，44）；行圆角 20 → 16，内边距 12/16，最小高 68（按规范）。
+- Make a plan 的 “Let’s do Tacos”：图标换成类别插图，跟后面几个胶囊一样放在 30 的白圆里；输入别的活动会按关键词自动换类别（`catOfText`，跟 Chats 用同一套分类）。
+- RULES §18 更新用在哪。版本：versions/2026-12-02l-before-cat-icons-everywhere.html。
+
+## 2026-12-02 · Chats 照交接包补齐（之前漏了的）
+- 聊天记录换成交接包里的：Tacos、Karaoke、Morning hike 群聊，Sam、Lena、Kai 私聊（Kai 新加），带时间分隔（Friday 11:40 PM）、系统行、语音、贴纸、Lena 发来的 Ramen at Nagi 邀请卡。
+- 新：长按消息出表情条 + Reply / Copy / Report（自己的 Unsend）；双击点红心；表情挂在泡泡角上；回复条和泡泡里的引用。
+- 局群聊顶部：去掉地图和 Share my location，换成一条时间条（时间 · 地点 · leave by + Directions），跟交接包一样。RULES §14、§17 已改。
+- 修：对方的泡泡被挤窄（“you climb?” 折成两行），原因是消息组没撑满宽度。
+- 跟交接包不一样、按 STYLE-SPEC 保留的：选中的筛选 chip 用浅主色（交接包是黑底）；未读数用红（交接包是紫）；Directions 用白色次按钮（交接包是紫）；群聊头像 32（交接包 28）。
+- 版本：versions/2026-12-02m-before-chat-handoff-full.html。
+
+## 2026-12-02 · 示范数据：默认已加入 Karaoke 和 Morning hike
+- Chats 的 Plans 筛选默认有内容（Today · Karaoke，Saturday · Morning hike）；Tacos 留着演示 Join，加入后也会出现。
+- 修：Chats 的 Plans 分组和 Plans 页的日期对不上（一个写 Saturday，一个写 Thu, Nov 12）。两边都按真正的日期（offOf）分组。
+- 修：Home 抽屉 “You’re going” 里每行标题后面的黑色 “You’re in” 标签被挤掉一半，而且跟分组标题重复，删掉。
+

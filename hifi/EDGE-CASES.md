@@ -34,12 +34,10 @@
 - 理由：房主有选择权，没被选上的人会怪他。
 - "Held" 只在房主自己留座时出现（RULES §4 留座），别处不写。
 
-### 4. 房主页 · B 原型已做；12/2 重新考虑（C：页面本身就能改，点哪改哪）
-- 房主的 plan 页分段 Details / Chat / Manage，只有房主有 Manage；有人等 Let in 时标签上红色数字。Details 和参加的人看到的一样。
-- Manage 从上到下：时间 / 地点 / 人数 / 谁能看到（点一行进编辑，没有单独 Edit）→ Wants to join（Let in、×；满了 Let in 变灰 “Full”）→ Invited（还没回的）→ Waitlist（满了才出现，“You invited · waiting since 7:02”，下面 “When a seat opens, they all get a ping. First to join gets it.”）→ Who’s in（你 · host 最上，别人右边 × 移出）→ Left（只有房主看得到，“Left at 6:35 PM”）→ Stop new people joining / Who can join → Call it off。
-- 移出一个人、有人排队时：toast “Noor removed · Theo and Bea got a ping”。
-- ⋯ 菜单里房主只剩 “Manage plan”。
-- 测试：`jump('host')`、`jump('manage')`。
+### 4. 房主页 · 已定（12/2，C，原型已做）
+- 见 RULES §14「房主页（12/2，C）」。B（Manage 标签）存在 `versions/2026-12-02e-before-host-c.html`。
+- 测试：`jump('host')`；`jump('manage')` 现在直接打开人员抽屉。
+- 待定：Who can join 和 Who can see it 要不要合成一行（12/2 提了，等 Dakota）。
 
 ### 5. 只剩房主自己 · 已有 + 补全
 - 卡片名字行："Just Jess so far"（已有），其余都是空位。
