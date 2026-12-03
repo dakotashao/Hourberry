@@ -443,3 +443,6 @@ hi-fi 从 `core/index.html` 复制而来，屏幕、逻辑、文案跟 core 一�
 - 修：Chats 的 Plans 分组和 Plans 页的日期对不上（一个写 Saturday，一个写 Thu, Nov 12）。两边都按真正的日期（offOf）分组。
 - 修：Home 抽屉 “You’re going” 里每行标题后面的黑色 “You’re in” 标签被挤掉一半，而且跟分组标题重复，删掉。
 
+
+## 2026-12-02 · 提交
+- 以上 12/2 下午的改动提交为 405ef95；给 Expo 的交接写在 hifi/HANDOFF-2026-12-02.md。
